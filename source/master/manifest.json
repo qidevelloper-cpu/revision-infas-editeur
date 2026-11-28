@@ -1,8 +1,8 @@
 {
  "format": 1,
  "source": "version de travail (dérivée de la référence 62caed85)",
- "taille": 130895174,
- "sha256": "089949f0cadcd7d9aa9a28145efc0688acfb748641069c58e7d6e5b60e1d474c",
+ "taille": 130971452,
+ "sha256": "309447059f9cef67e67da476af7175237970267a7d5e144e46255c1adf8084e3",
  "statistiques": {
   "blocs": 1160,
   "images_binaires": 1118,
@@ -70,8 +70,8 @@
   {
    "type": "bloc",
    "id": "app-js",
-   "octets": 889731,
-   "sha256": "62c8f9d41a2353394a357dacc0ec79bead2580820be18ba3a5880e6dc034eacc",
+   "octets": 890001,
+   "sha256": "4818c94dc3f16a40b24016939a72867790cc3546c5ef85869612e77bfb4c002c",
    "fichier": "engine/app-js.js",
    "codage": "brut"
   },
@@ -17250,6 +17250,32 @@
   },
   {
    "type": "html",
+   "texte": "</script>\n<script type=\"text/plain\" id=\"app-xdata-revisions-gyneco\">",
+   "sha256": "3edcb0ee8c75cd16966bc647f5bc6524b9d71966c214686036b274874eb2622d"
+  },
+  {
+   "type": "bloc",
+   "id": "app-xdata-revisions-gyneco",
+   "octets": 279739,
+   "sha256": "47fb01235e6085172b706956e01ad0dd5b778e798cbc6d6033cf06ced5e37d1e",
+   "fichier": "revisions/gyneco.json",
+   "codage": "brut"
+  },
+  {
+   "type": "html",
+   "texte": "</script>\n<script type=\"text/plain\" id=\"app-xdata-revisions-xprepade\">",
+   "sha256": "36222af1079d0d6302db463861ffe2a1dc48011c4d3f25e347b92365ef36a6d4"
+  },
+  {
+   "type": "bloc",
+   "id": "app-xdata-revisions-xprepade",
+   "octets": 1832262,
+   "sha256": "c1865a93beaae9afe684def31c28b9ca8096ee25494cda69d67c5c71b822df3b",
+   "fichier": "revisions/xprepade.json",
+   "codage": "brut"
+  },
+  {
+   "type": "html",
    "texte": "</script>\n<script type=\"text/plain\" id=\"app-xdata-ajout-xauxchir\">",
    "sha256": "5ee2659b3266c801db15f41f96f7a9ee53b7dff0ad90c55caaaaaa5cede68637"
   },
@@ -17510,6 +17536,32 @@
   },
   {
    "type": "html",
+   "texte": "</script>\n<script type=\"text/plain\" id=\"app-xdata-ajout-xchir2\">",
+   "sha256": "f1d2444303fbec5fbf7f74b8f8556b5f97f60094b653c246b8c19bf3d84c8ef9"
+  },
+  {
+   "type": "bloc",
+   "id": "app-xdata-ajout-xchir2",
+   "octets": 888,
+   "sha256": "30d5812b2699ce8fcc626dae08431720ab82ce8ff8b29ff470a708d25ea51113",
+   "fichier": "ajouts/xchir2.json",
+   "codage": "brut"
+  },
+  {
+   "type": "html",
+   "texte": "</script>\n<script type=\"text/plain\" id=\"app-xdata-xchir2\">",
+   "sha256": "2c66b9c370f93c9c956329070ce432f49a78f43b1cb8064709f14b48ae72aa89"
+  },
+  {
+   "type": "bloc",
+   "id": "app-xdata-xchir2",
+   "octets": 74998,
+   "sha256": "28af7307d0d1466aeebdd636011d04c6c8aef8297a0f842d789c5be102dc6f05",
+   "fichier": "ajouts/xchir2-questions.json",
+   "codage": "brut"
+  },
+  {
+   "type": "html",
    "texte": "</script>\n<script type=\"text/plain\" id=\"app-xdata-ajout-xmedann\">",
    "sha256": "d3c7b757c782547fc31a0152daac482c80237d8ee6c816467ca03a19ae324065"
   },
@@ -17597,32 +17649,6 @@
    "octets": 2417099,
    "sha256": "2cf58e7644698db27fa8a5927338b791bc5e48d4452416f461fff21dcf9b26e6",
    "fichier": "ajouts/xresped-questions.json",
-   "codage": "brut"
-  },
-  {
-   "type": "html",
-   "texte": "</script>\n<script type=\"text/plain\" id=\"app-xdata-revisions-gyneco\">",
-   "sha256": "3edcb0ee8c75cd16966bc647f5bc6524b9d71966c214686036b274874eb2622d"
-  },
-  {
-   "type": "bloc",
-   "id": "app-xdata-revisions-gyneco",
-   "octets": 279739,
-   "sha256": "47fb01235e6085172b706956e01ad0dd5b778e798cbc6d6033cf06ced5e37d1e",
-   "fichier": "revisions/gyneco.json",
-   "codage": "brut"
-  },
-  {
-   "type": "html",
-   "texte": "</script>\n<script type=\"text/plain\" id=\"app-xdata-revisions-xprepade\">",
-   "sha256": "36222af1079d0d6302db463861ffe2a1dc48011c4d3f25e347b92365ef36a6d4"
-  },
-  {
-   "type": "bloc",
-   "id": "app-xdata-revisions-xprepade",
-   "octets": 1832262,
-   "sha256": "c1865a93beaae9afe684def31c28b9ca8096ee25494cda69d67c5c71b822df3b",
-   "fichier": "revisions/xprepade.json",
    "codage": "brut"
   },
   {

@@ -2459,7 +2459,7 @@ const RIC={
 
  /* ---------- règles d'accès ---------- */
  async function refresh(force,quiet){
-  if(RIC.busy)return;if(!force&&Date.now()-(RIC.cfg.t||0)<5*60e3&&RIC.ready)return;
+  if(RIC.busy)return;if(!force&&Date.now()-(RIC.cfg.t||0)<60*60e3&&RIC.ready)return;   /* réglages (accès, offres, annonces) relus au plus une fois par heure : moins de données Supabase */
   if(!navigator.onLine)return;RIC.busy=true;
   try{
    const [rules,sets,plans,ann]=await Promise.all([
@@ -3509,7 +3509,7 @@ function riOuvrirResume(id){const m=MATI[id];if(!m)return;const key='matiere:'+i
    const revRows=[...box.querySelectorAll('.suj')].filter(r=>{const k=(String(r.getAttribute('onclick')||'').match(rx)||[])[1];return k!=null&&L[+k]&&L[+k].rev});
    const prep=riPrepDocHTML(m.id)+riPrepEpreuvesHTML(m.id);if(!prep&&!revRows.length)return;ch=true;
    const top=document.createElement('div');top.innerHTML=prep;
-   if(revRows.length){const t0=String(sujTitre(m.id,L.findIndex(x=>x.rev))||'').replace(/\s+sujet\s+\d+\s*$/i,'');const hd=document.createElement('div');hd.className='rc-sub';if(prep)hd.style.marginTop='12px';hd.textContent='📘 '+(t0||Tx('hsuj.rev','Sujets de révision'));top.appendChild(hd);revRows.forEach((r,n)=>{const no=r.querySelector('.no');if(no)no.innerHTML=`<small>${esc(Tx('sujets.no','SUJET'))}</small>${n+1}`;top.appendChild(r)})}   /* numérotés 1, 2, 3… comme leur titre */
+   if(revRows.length){const t0=String(sujTitre(m.id,L.findIndex(x=>x.rev))||'').replace(/\s+sujet\s+\d+\s*$/i,'').replace(/\s+·\s+.*$/,'');const hd=document.createElement('div');   /* « Chirurgie 2 · Brûlures » → en-tête « Chirurgie 2 » */hd.className='rc-sub';if(prep)hd.style.marginTop='12px';hd.textContent='📘 '+(t0||Tx('hsuj.rev','Sujets de révision'));top.appendChild(hd);revRows.forEach((r,n)=>{const no=r.querySelector('.no');if(no)no.innerHTML=`<small>${esc(Tx('sujets.no','SUJET'))}</small>${n+1}`;top.appendChild(r)})}   /* numérotés 1, 2, 3… comme leur titre */
    const hs=document.createElement('div');hs.className='rc-sub';hs.style.marginTop='12px';hs.innerHTML=T('hsuj.sujets','📝 Sujets');
    if(box.querySelector('.suj'))box.insertBefore(hs,box.firstChild);while(top.lastChild)box.insertBefore(top.lastChild,box.firstChild);   /* insérés à l'envers en tête : l'ordre est gardé */
    const sm=D.querySelector('summary small'),nc=prepDe(m.id).L.length,ne=epreuves(m.id).length;
@@ -3535,7 +3535,7 @@ function riOuvrirResume(id){const m=MATI[id];if(!m)return;const key='matiere:'+i
    Sujets des examens blancs (arbre matière › antenne › année, sujets J, et lancement depuis l'appli complète) :
    le sujet s'ouvre, puis une fenêtre demande « Dans l'ordre » ou « Ordre aléatoire » avant la première réponse. */
 (function(){const CN={xmvkq4zed:1};
- function choisir(){if(typeof FILS==='undefined'||!FILS||FILS.mode==='compo'||FILS.alea)return;const n=FILS.ids.length;if(n<2)return;
+ function choisir(){if(typeof FILS==='undefined'||!FILS||FILS.mode==='compo'||FILS.alea||window.__riLienSuj)return;   /* lien direct ?sujet= : pas de fenêtre */const n=FILS.ids.length;if(n<2)return;
   let o=$('#riordre');if(o)o.remove();o=document.createElement('div');o.id='riordre';o.className='pmod';const pref=S.ordre==='alea'?'alea':'ordre';
   o.innerHTML=`<div class="pbox"><h3>📝 ${esc(FILS.label||'')}</h3><div class="muted small">${n} ${esc(Tx('or.q','questions'))}</div>
    <div class="small" style="font-weight:700;margin:12px 0 6px">${T('or.h','Comment veux-tu composer ?')}</div>
