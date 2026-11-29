@@ -1021,11 +1021,28 @@ try{if(!localStorage.getItem('infas_calc_fab_v1'))localStorage.setItem('infas_ca
 .calc-grid .op{color:var(--green,#5b9bff);font-size:calc(18px * var(--cs));}
 .calc-grid .ac{color:var(--red,#ff6259);}
 .calc-grid .eq{background:var(--green,#5b9bff);color:var(--on-green,#000);border-color:transparent;}
+/* curseur ◀ ▶ ⌫ et résultats passés ‹ › */
+#calc-ov .calc-grid .cmv{color:#1C4F9C;font-size:calc(19px * var(--cs));}
+#calc-ov .calc-grid .cdel{grid-column:span 2;color:#C92A2A;font-size:calc(18px * var(--cs));}
+.calc-cur{display:inline-block;width:2px;height:1em;background:#E8590C;vertical-align:-.12em;margin:0 1px;animation:calcblink 1s steps(1) infinite;}
+@keyframes calcblink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.calc-cur{animation:none}}
+.calc-hnav{display:flex;align-items:center;justify-content:space-between;gap:calc(8px * var(--cs));margin:0 2px calc(6px * var(--cs));}
+.calc-hnav button{width:calc(40px * var(--cs));height:calc(32px * var(--cs));flex:none;border-radius:calc(11px * var(--cs));border:1px solid #CFD6E0;background:#fff;color:#1C4F9C;font-size:calc(20px * var(--cs));font-weight:700;line-height:1;cursor:pointer;padding:0;}
+.calc-hnav button[disabled]{opacity:.35;cursor:default;}
+.calc-hl{flex:1;text-align:center;font-family:var(--sans,system-ui,sans-serif);font-size:calc(12.5px * var(--cs));font-weight:600;color:#4B5563;line-height:1.2;}
+#calc-ov .calc-screen.vue{background:#FFF7E6;border-color:#F0B35A;}
+.calc-vx{font-family:var(--mono,ui-monospace,monospace);font-size:calc(14px * var(--cs));color:#4B5563;text-align:right;word-break:break-all;}
 `;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   let expr = '', ans = 0, deg = true, last = null, hist = [];
+  let pos = 0, hv = -1;   /* pos : place du curseur dans la saisie ; hv : résultat passé affiché (-1 = calcul en cours) */
+  const HK = 'infas_calc_hist_v1';
+  let H = []; try { H = JSON.parse(localStorage.getItem(HK) || '[]'); if (!Array.isArray(H)) H = []; H = H.filter(h => h && typeof h.e === 'string' && typeof h.v === 'number').slice(0, 20); } catch (e) { H = []; }
+  const saveH = () => { try { localStorage.setItem(HK, JSON.stringify(H)); } catch (e) {} };
   const KEYS = [   /* modèle « calculatrice de poche » : 4 colonnes, = sur deux rangées */
+    ['◀', 'LEFT', 'cmv'], ['▶', 'RIGHT', 'cmv'], ['⌫ Effacer', 'DEL', 'cdel'],
     ['AC', 'AC', 'ac'], ['%', '%', 'op'], ['×', '×', 'op'], ['÷', '÷', 'op'],
     ['7', '7'], ['8', '8'], ['9', '9'], ['−', '−', 'op'],
     ['4', '4'], ['5', '5'], ['6', '6'], ['+', '+', 'op'],
@@ -1116,11 +1133,13 @@ try{if(!localStorage.getItem('infas_calc_fab_v1'))localStorage.setItem('infas_ca
     ov.innerHTML = `<div class="calc-sheet" role="dialog" aria-label="Calculatrice scientifique">
       <div class="calc-drag" id="calc-drag"><span class="calc-grip"></span>
       <div class="calc-top"><span class="calc-title">🧮 Calculatrice</span><span class="calc-tools"><button class="calc-tool" id="calc-copy" aria-label="Copier le nombre affiché" title="Copier"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button><button class="calc-tool" id="calc-paste" aria-label="Coller une valeur" title="Coller"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/></svg></button><button class="calc-tool" id="calc-smaller" aria-label="Réduire la calculatrice" title="Réduire"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M7.5 10.5h6"/></svg></button><button class="calc-tool" id="calc-bigger" aria-label="Agrandir la calculatrice" title="Agrandir"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M7.5 10.5h6M10.5 7.5v6"/></svg></button><button class="calc-x" id="calc-x" aria-label="Fermer">✕</button></span></div></div>
-      <div class="calc-screen"><div class="calc-hist" id="calc-hist"></div><div class="calc-expr" id="calc-expr"></div><div class="calc-res" id="calc-res">0</div></div>
+      <div class="calc-hnav"><button id="calc-hp" aria-label="Résultat précédent" title="Résultat précédent">‹</button><span class="calc-hl" id="calc-hl"></span><button id="calc-hn" aria-label="Résultat suivant" title="Résultat suivant">›</button></div>
+      <div class="calc-screen"><div class="calc-hist" id="calc-hist"></div><div class="calc-vx" id="calc-vx" hidden></div><div class="calc-expr" id="calc-expr"></div><div class="calc-res" id="calc-res">0</div></div>
       <div class="calc-grid">${KEYS.map(k => `<button data-k="${k[1]}" class="${k[2] || ''}">${k[0]}</button>`).join('')}</div></div>`;
     document.body.appendChild(ov);
     exEl = ov.querySelector('#calc-expr'); resEl = ov.querySelector('#calc-res'); hiEl = ov.querySelector('#calc-hist'); modeEl = ov.querySelector('#calc-mode');
     ov.querySelector('#calc-x').onclick = close;
+    ov.querySelector('#calc-hp').onclick = () => voir(1); ov.querySelector('#calc-hn').onclick = () => voir(-1);
     /* copier le nombre affiché · coller une valeur (presse-papiers, sinon une petite fenêtre où la coller) */
     ov.querySelector('#calc-copy').onclick = async () => { const t = resEl.classList.contains('err') ? '' : String(resEl.textContent || '').trim(); if (!t) return;
       let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {}
@@ -1174,39 +1193,66 @@ try{if(!localStorage.getItem('infas_calc_fab_v1'))localStorage.setItem('infas_ca
     if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(x)) x = x.replace(/\./g, ''); else x = x.replace(/\./g, ',');
     x = x.replace(/\*/g, '×').replace(/[xX]/g, '×').replace(/\//g, '÷').replace(/[-–]/g, '−').replace(/[eE](?=[+−]?\d)/g, 'E').replace(/[^0-9,+×÷−()^!%E]/g, '');
     if (!x) { if (typeof toast === 'function') toast('Rien à coller : copie d’abord un nombre'); return; }
+    sortirVue();
     if (!expr && last != null && /^[0-9(]/.test(x)) last = null;
-    expr += x; last = null; preview(); }
-  function preview() {   /* un seul affichage, comme une calculatrice de poche : la saisie, puis le résultat */
+    expr = expr.slice(0, pos) + x + expr.slice(pos); pos += x.length; last = null; preview(); }
+  /* ‹ › : revoir un résultat passé (d = 1 plus ancien, -1 plus récent) */
+  function voir(d) { if (!H.length) return; hv = Math.max(-1, Math.min(H.length - 1, hv + d)); preview(); }
+  /* quitter l'affichage d'un résultat passé : il devient le résultat courant (une opération continue avec lui) */
+  function sortirVue() { if (hv < 0) return; const h = H[hv]; hv = -1; if (h) { ans = h.v; last = h.v; expr = ''; pos = 0; } }
+  /* curseur qui entre dans « Ans » (résultat précédent repris) : Ans devient ses chiffres, modifiables un par un */
+  function deplier() { if (expr.startsWith('Ans') && pos <= 3) { const A = ANSV(); expr = A + expr.slice(3); pos = pos - 3 + A.length; } }
+  const ANSV = () => last != null ? fmt(last) : (ans != null ? fmt(ans) : '0');
+  const escH = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  function nav() { const hp = ov.querySelector('#calc-hp'), hn = ov.querySelector('#calc-hn'), hl = ov.querySelector('#calc-hl'), n = H.length;
+    hp.disabled = !n || hv >= n - 1; hn.disabled = hv < 0;
+    hl.textContent = hv < 0 ? (n ? 'Calcul en cours' : '') : 'Résultat ' + (n - hv) + '/' + n + (n > 1 && hv === 0 ? ' · le plus récent' : n > 1 && hv === n - 1 ? ' · le plus ancien' : ''); }
+  function preview() {   /* un seul affichage, comme une calculatrice de poche : la saisie (avec le curseur), puis le résultat */
     exEl.textContent = '';
     resEl.classList.remove('err');
-    resEl.textContent = expr ? expr.replace(/^Ans/, last != null ? fmt(last) : (ans != null ? fmt(ans) : '0')) : (last != null ? fmt(last) : '0');
-    ajuster();
+    const vx = ov.querySelector('#calc-vx'), scr = ov.querySelector('.calc-screen');
+    if (hv >= 0 && H[hv]) { scr.classList.add('vue'); vx.hidden = false; vx.textContent = H[hv].e + ' ='; resEl.textContent = fmt(H[hv].v); nav(); ajuster(); return; }
+    scr.classList.remove('vue'); vx.hidden = true;
+    if (pos > expr.length) pos = expr.length;
+    if (!expr) resEl.textContent = last != null ? fmt(last) : '0';
+    else { const a = expr.slice(0, pos), b = expr.slice(pos), A = ANSV();
+      const g = pos === 0 ? '' : a.replace(/^Ans/, A), dr = pos === 0 ? b.replace(/^Ans/, A) : b;
+      resEl.innerHTML = escH(g) + '<span class="calc-cur" aria-hidden="true"></span>' + escH(dr); }
+    nav(); ajuster();
   }
+  function ajusterCur() { const c = resEl && resEl.querySelector('.calc-cur'); if (!c) return; const r = resEl.getBoundingClientRect(), q = c.getBoundingClientRect();
+    if (q.left < r.left + 8) resEl.scrollLeft -= (r.left + 8 - q.left); else if (q.right > r.right - 4) resEl.scrollLeft += q.right - r.right + 4; }
   function press(k) {
-    if (k === 'AC') { expr = ''; last = null; }
-    else if (k === 'NEG') {   /* +/- : change le signe du nombre en cours */
-      if (!expr && last != null) expr = fmt(last);
-      const m = expr.match(/(^|[×÷+−(])(−?)([0-9,]+%?)$/);
+    if (hv >= 0) { if (k === 'LEFT' || k === 'RIGHT' || k === 'DEL') { hv = -1; preview(); return; } sortirVue(); }
+    if (k === 'AC') { expr = ''; pos = 0; last = null; }
+    else if (k === 'LEFT') { if (!expr) return; deplier(); pos = Math.max(0, pos - 1); }
+    else if (k === 'RIGHT') { if (!expr) return; pos = Math.min(expr.length, pos + 1); }
+    else if (k === 'NEG') {   /* +/- : change le signe du nombre juste avant le curseur */
+      if (!expr && last != null) { expr = fmt(last); pos = expr.length; }
+      const a = expr.slice(0, pos), m = a.match(/(^|[×÷+−(])(−?)([0-9,]+%?)$/);
       if (!m) return;
-      expr = expr.slice(0, expr.length - m[2].length - m[3].length) + (m[2] ? '' : '−') + m[3];
+      const na = a.slice(0, a.length - m[2].length - m[3].length) + (m[2] ? '' : '−') + m[3];
+      expr = na + expr.slice(pos); pos = na.length;
       last = null;
     }
-    else if (k === 'DEL') { expr = expr.endsWith('Ans') ? expr.slice(0, -3) : expr.slice(0, -1); }
+    else if (k === 'DEL') { if (!pos) return; deplier(); expr = expr.slice(0, pos - 1) + expr.slice(pos); pos -= 1; }
     else if (k === '=') {
       if (!expr) return;
       try {
         const v = evaluate(balance(expr)); hist.unshift(expr + ' = ' + fmt(v)); hist = hist.slice(0, 2);
+        H.unshift({ e: expr.replace(/^Ans/, ANSV()), v }); H = H.slice(0, 20); saveH();
         hiEl.innerHTML = hist.map(h => String(h).replace(/</g, '&lt;')).join('<br>');
-        ans = v; last = v; expr = '';
-        exEl.textContent = ''; resEl.textContent = fmt(v); resEl.classList.remove('err'); ajuster(); return;
+        ans = v; last = v; expr = ''; pos = 0; hv = -1;
+        exEl.textContent = ''; resEl.textContent = fmt(v); resEl.classList.remove('err'); nav(); ajuster(); return;
       } catch (e) { resEl.textContent = e.message === 'Syntaxe' ? 'Erreur de saisie' : (e.message === 'Math' ? 'Erreur mathématique' : e.message); resEl.classList.add('err'); ajuster(); return; }
     } else {
-      if (!expr && last != null && /^[×÷+−^!%]/.test(k)) expr = 'Ans';
-      if (k === 'E' && !/[0-9]$/.test(expr)) return;
-      expr += k;
+      if (!expr && last != null && /^[×÷+−^!%]/.test(k)) { expr = 'Ans'; pos = 3; }
+      if (k === 'E' && !/[0-9]$/.test(expr.slice(0, pos))) return;
+      expr = expr.slice(0, pos) + k + expr.slice(pos); pos += k.length;
       last = null;
     }
     preview();
+    if (pos < expr.length) ajusterCur();
   }
   function open(force) { if (force !== true && typeof window.RI_CALC_GUARD === 'function' && !window.RI_CALC_GUARD()) return; if (!ov) build(); ov.classList.remove('hidden'); preview(); requestAnimationFrame(() => ov._applyP && ov._applyP()); }
   function close() { if (ov) ov.classList.add('hidden'); }
@@ -1218,9 +1264,11 @@ try{if(!localStorage.getItem('infas_calc_fab_v1'))localStorage.setItem('infas_ca
   document.addEventListener('keydown', e => {
     if (!ov || ov.classList.contains('hidden')) return;
     if ((e.ctrlKey || e.metaKey) && /^[cvx]$/i.test(e.key)) return;   /* copier / coller du navigateur */
-    const m = { '*': '×', '/': '÷', '-': '−', '.': ',', 'Enter': '=', '=': '=', 'Backspace': 'DEL', 'Escape': 'X' };
+    const m = { '*': '×', '/': '÷', '-': '−', '.': ',', 'Enter': '=', '=': '=', 'Backspace': 'DEL', 'Escape': 'X', 'ArrowLeft': 'LEFT', 'ArrowRight': 'RIGHT' };
     let k = m[e.key] || e.key;
     if (k === 'X') { close(); return; }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); voir(e.key === 'ArrowUp' ? 1 : -1); return; }
+    if (k === 'LEFT' || k === 'RIGHT') { e.preventDefault(); press(k); return; }
     if (/^[0-9+×÷−(),^!%]$/.test(k) || k === '=' || k === 'DEL') { e.preventDefault(); press(k); }
   });
   // bouton flottant « Calculatrice » : visible pendant le quiz, déplaçable en le glissant, un appui l'ouvre
