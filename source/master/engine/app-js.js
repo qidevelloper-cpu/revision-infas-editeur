@@ -4820,4 +4820,66 @@ function riVoletBouton(){const v=riVoletDOM(),on=VIEW==='home'&&!!S.onb;v.queryS
 {const _rV=render;render=function(){const r=_rV.apply(this,arguments);try{riVoletBouton();const v=document.getElementById('riVolet');if(v&&v.classList.contains('open')&&VIEW!=='home')riVoletFermer()}catch(e){}return r}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')riVoletFermer()});
 
+/* ---------- ÉNONCÉS COMMUNS DES ANCIENS CAS (Correction nationale 2024/2025) ----------
+   Anciens sujets dont l'énoncé du cas n'est écrit que dans une des questions : les autres questions du même patient reçoivent
+   « 📋 Relire le cas clinique » (aussi pour les sujets lancés depuis l'appli complète, qui s'ouvrent dans le portail). L'énoncé vient du texte déjà présent ;
+   le texte des questions, leurs réponses et leur situation (q.s) ne changent pas : la signature des questions identiques
+   (corrections du tableau de bord) reste la même. */
+const RI_CAS_COMMUNS=[
+ {t:'M. Koné (Daloa · Médecine 2024)',s:"M. Koné, 40 ans : anémie sévère, fièvre à 39 °C, pas de soins d'hygiène ; poids 50 kg, taille 1,65 m.",
+  rap:['xmvkq4zed.465','xmvkq4zed.466','xmvkq4zed.467'],ouv:['xmvkq4zed.461'],
+  q:["Selon l'indice de masse corporelle, M. Koné est-il","M. Koné (40 ans, anémie sévère, fièvre 39°C","Parmi les pathologies suivantes, deux sont à la base de l'anémie de M. Koné","Le médecin décide une transfusion sanguine de 360 ml à passer en 3 heures à M. Koné","Le médecin a prescrit de l'artéméther 80 mg/ml injectable"]},
+ {t:'M. Koné (Daloa · Médecine, session 2)',s:"Vous recevez M. Koné, planteur âgé de 40 ans. Il présente ce jour une anémie sévère, une fièvre de 39°C et n'a reçu aucun soin d'hygiène depuis la veille. M. Koné pèse 50 kg pour une taille de 1,65 m.",
+  rap:['xmvkq4zed.2816','xmvkq4zed.2817','xmvkq4zed.2818'],ouv:['xmvkq4zed.2812'],
+  q:["Vous recevez M. Koné, planteur âgé de 40 ans","Le médecin décide une transfusion sanguine de 360 ml à passer en 3h de temps à M. Koné","Dans le protocole, le médecin a prescrit de l'arthemeter 80mg/ml"]},
+ {t:'Nouveau-né BK',s:"BK, né à terme, est à J2 de vie et présente une infection bactérienne néonatale.",
+  rap:['xmvkq4zed.823','xmvkq4zed.824','xmvkq4zed.825','xmvkq4zed.1256','xmvkq4zed.1257','xmvkq4zed.1258','xmvkq4zed.3078','xmvkq4zed.3079','xmvkq4zed.3080'],ouv:[],
+  q:["BK né à terme est à J2 de vie","BK né à terme est à j2 de vie","Le nouveau-né BK a une température","Le nouveau-né BK à une température","Pour traiter l'hypothermie du nouveau-né BK","Pendant l'hospitalisation, le nouveau-né BK","BK, né à terme, à J2 de vie","BK a une température à 35°C","Pour traiter l'hypothermie de BK","BK présente une détresse respiratoire"]}];
+const RI_CASC={};RI_CAS_COMMUNS.forEach(g=>{g.rap.forEach(id=>RI_CASC[id]={s:g.s,o:0});g.ouv.forEach(id=>RI_CASC[id]={s:g.s,o:1})});
+{const _rcr=riCasRappel;riCasRappel=function(q,i,meme){const c=q&&RI_CASC[q.id];if(!c||q.s)return _rcr.apply(this,arguments);
+ if(c.o)return `<div class="scen">${riCasHTML(c.s,q.m)}</div>`;
+ return `<details class="ri-casrap" ${RI_CASOUV.has(q.id)?'open':''} ontoggle="riCasOuv('${jsq(q.id)}',this.open)"><summary>📋 ${T('fil.casrap','Relire le cas clinique')}</summary><div class="scen">${riCasHTML(c.s,q.m)}</div></details>`}}
+/* question « hors des cours fournis » (non notée) : sa carte affiche aussi l'énoncé commun */
+{const _fcC=filCarte;filCarte=function(q,i){if(q&&RI_CASC[q.id]&&!q.s&&!q._casRap&&typeof isNC==='function'&&isNC(q))return _fcC.call(this,Object.assign({},q,{_casRap:riCasRappel(q,i,false)}),i);return _fcC.apply(this,arguments)}}
+/* les sujets lancés depuis l'appli complète s'ouvrent dans cet affichage du portail : le rappel y apparaît aussi */
+
+/* ---------- PHOTOS PENDANT UNE COMPOSITION : l'appli ne se ferme plus, on reprend où on en était ----------
+   · « 📷 Prendre une photo » (Signaler une erreur) ouvre l'appareil photo DANS l'appli (pas d'autre appli : Android ne ferme
+     plus la page) ; si l'appareil n'est pas disponible ou refusé, on revient à l'appareil photo du téléphone ;
+   · avant d'ouvrir la galerie (ou l'appareil du téléphone), le sujet en cours et le texte du signalement sont gardés : si le
+     téléphone ferme l'appli pendant le choix de la photo, elle rouvre le sujet à la même question, avec le signalement et son
+     texte ; il ne reste qu'à choisir la photo à nouveau. */
+const RI_BROU='ri_brouillon_photo';
+function riBrouGarder(qid,o){try{const t=(o&&o.querySelector('#rirepT')||{}).value||'';let f=null;
+ if(FILS&&FILS.mid&&!FILS.fin)f={mid:FILS.mid,ids:FILS.ids.slice(),label:FILS.label,mode:FILS.mode,k:FILS.k,ans:FILS.ans||{},ms:FILS.ms||{},ok:FILS.ok||0,week:FILS.week,min:FILS.min||0,end:FILS.end||0,expire:!!FILS.expire};
+ localStorage.setItem(RI_BROU,JSON.stringify({qid,t,f,at:Date.now()}))}catch(e){}}
+function riBrouEffacer(){try{localStorage.removeItem(RI_BROU)}catch(e){}}
+function riBrouSurvie(){/* la page a survécu au choix de la photo : le brouillon ne sert plus */const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);setTimeout(riBrouEffacer,1500)}};document.addEventListener('visibilitychange',f)}
+function riBrouReprendre(){let d=null;try{d=JSON.parse(localStorage.getItem(RI_BROU)||'null')}catch(e){}if(!d)return;riBrouEffacer();
+ if(Date.now()-(d.at||0)>30*60000||!d.qid||!QI[d.qid])return;
+ const x=d.f;if(x&&x.ids&&MATI[x.mid]){const ids=x.ids.filter(id=>QI[id]);if(ids.length){FILS={mid:x.mid,ids,label:x.label,mode:x.mode,k:x.k,ans:x.ans||{},ms:x.ms||{},ok:x.ok||0,fin:false,week:x.week,min:x.min||0,end:x.end||0,expire:!!x.expire};
+  S.lastMat=x.mid;go('fil',{id:x.mid});if(typeof filChrono==='function')filChrono()}}
+ setTimeout(()=>{const el=document.getElementById('fq-'+d.qid);if(el)el.scrollIntoView({block:'start'});
+  if(typeof RIC!=='undefined'&&RIC.report){RIC.report(d.qid);const ta=document.getElementById('rirepT');if(ta&&d.t)ta.value=d.t}
+  toast(Tx('ph.rep','📷 Ton sujet et ton signalement sont gardés : choisis à nouveau ta photo.'))},250)}
+function riCamera(fini,repli){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){repli();return}
+ let o=document.createElement('div');o.id='riCam';o.style.cssText='position:fixed;inset:0;z-index:10050;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center';
+ o.innerHTML=`<video playsinline autoplay muted style="max-width:100%;max-height:78vh;background:#000"></video><div style="display:flex;gap:12px;margin-top:14px">
+ <button class="btn coral" id="riCamOk" style="min-width:150px">📸 ${esc(Tx('ph.prendre','Prendre la photo'))}</button><button class="btn light" id="riCamX">${esc(Tx('ph.annuler','Annuler'))}</button></div>
+ <div id="riCamM" class="small" style="color:#fff;margin-top:10px;text-align:center;padding:0 16px">${esc(Tx('ph.att','Ouverture de l’appareil photo…'))}</div>`;
+ document.body.appendChild(o);const v=o.querySelector('video');let flux=null;const fermer=()=>{try{flux&&flux.getTracks().forEach(t=>t.stop())}catch(e){}o.remove()};
+ o.querySelector('#riCamX').onclick=fermer;
+ navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false}).then(s=>{flux=s;v.srcObject=s;o.querySelector('#riCamM').textContent=''})
+  .catch(()=>{fermer();repli()});
+ o.querySelector('#riCamOk').onclick=()=>{if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+  c.toBlob(b=>{fermer();if(b)fini(new File([b],'photo.jpg',{type:'image/jpeg'}))},'image/jpeg',.9)}}
+(function(){if(typeof RIC==='undefined'||!RIC.report)return;const natif=HTMLInputElement.prototype.click;
+ const _rep=RIC.report;RIC.report=function(qid){const r=_rep.apply(this,arguments);const o=document.getElementById('rirep');if(!o)return r;
+  const fc=o.querySelector('#rirepFc'),fg=o.querySelector('#rirepFg');
+  if(fc)fc.click=function(){const inp=this;riCamera(f=>{try{const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files}catch(e){}if(inp.onchange)inp.onchange()},()=>{riBrouGarder(qid,o);riBrouSurvie();natif.call(inp)})};
+  if(fg)fg.click=function(){riBrouGarder(qid,o);riBrouSurvie();natif.call(this)};
+  const fin=()=>riBrouEffacer();['#rirepX','#rirepOk'].forEach(s=>{const b=o.querySelector(s);if(b)b.addEventListener('click',fin)});
+  return r}})();
+{const w=()=>{if(window.PORTAIL_READY){riBrouReprendre();return}setTimeout(w,200)};setTimeout(w,300)}
+
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
