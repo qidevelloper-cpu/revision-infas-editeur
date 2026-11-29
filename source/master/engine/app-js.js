@@ -4756,4 +4756,68 @@ const LIC_BIG=['xformules','xprepade','xpedexo'];
 .licb.ok{background:#D9F5E6;color:#0f7a47}.licb.chk{background:#FFF0CF;color:#8a5a00}
 .licf{margin:2px 0 6px}.licnote{margin:14px 4px;padding:10px;border:1px dashed var(--line,#E1DDD2);border-radius:14px;background:#fff}`;document.head.appendChild(st)}
 
+/* ---------- CORRECTION NATIONALE : « Configurer la session » descend tout seul vers les antennes ----------
+   Dès qu'on touche une matière, la page défile en douceur jusqu'au choix de l'antenne (dates des sujets) ;
+   si l'antenne n'est pas proposée (Préparation D.E « J »), jusqu'au bloc suivant visible. Ajouté depuis le portail : l'appli
+   (bloc protégé apps/) n'est pas modifiée. */
+function riCfgDefile(){var g=document.getElementById('cfg-mat');if(!g||g.dataset.riDef)return;g.dataset.riDef=1;
+ g.addEventListener('click',function(e){if(!e.target.closest('#cfg-mat > *'))return;
+  setTimeout(function(){var L=['cfg-ant-card','cfg-j-card'],c=null;for(var i=0;i<L.length;i++){var x=document.getElementById(L[i]);if(x&&x.offsetParent!==null&&getComputedStyle(x).display!=='none'){c=x;break}}
+   if(!c){var m=document.getElementById('cfg-mat-card');c=m&&m.nextElementSibling;while(c&&(c.offsetParent===null||c.classList.contains('hidden')))c=c.nextElementSibling}
+   if(!c)return;var h=document.querySelector('#screen-config .quiz-header'),dh=h&&getComputedStyle(h).position.indexOf('sticky')>-1?h.offsetHeight:0;
+   var y=c.getBoundingClientRect().top+window.pageYOffset-dh-12,lent=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   window.scrollTo({top:Math.max(0,y),behavior:lent?'auto':'smooth'})},60)},false)}
+{const _appExtraD=appExtra;appExtra=function(m,src){const r=_appExtraD(m,src);if(/id="cfg-mat"/.test(src)&&/function renderConfig/.test(src))r.js+='<script>document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){('+riCfgDefile.toString()+')()},0)})<'+'/script>';return r}}
+
+/* ---------- VOLET ⋮ « MON ESPACE » : Notions difficiles, Favoris, Glossaire ----------
+   · bouton ⋮ fixé en haut à gauche de l'accueil (même style que 🔍) ; étiquette « NOUVEAU » jusqu'à la 1re ouverture ;
+   · le volet glisse depuis la gauche, 3 onglets (une partie à la fois), contenu = les blocs habituels (home.diff, home.fav, home.gloss) ;
+   · sur l'accueil, ces 3 sections sont remplacées par la petite carte « 🧰 Mes outils de révision » (3 cases qui ouvrent le volet). */
+let RI_VOLET_IN=false,RI_VOLET_TAB='diff';
+['home.fav','home.diff','home.gloss'].forEach(id=>['html','oneui'].forEach(k=>{const b=BLK[id];const f=b&&b[k];if(!f)return;b[k]=function(){return RI_VOLET_IN?f.apply(this,arguments):''}}));
+function riVoletBloc(id){const b=BLK[id];if(!b||!b.html)return'';RI_VOLET_IN=true;try{return String(b.html())}catch(e){return''}finally{RI_VOLET_IN=false}}
+function riVoletN(){const diff=myMats().reduce((a,m)=>a+diffIds(m.id).length,0),fav=myMats().filter(m=>S.fav&&S.fav[m.id]).length;
+ let gl=0;try{const n=glossN();gl=glossMats(false).reduce((a,m)=>a+(n[m.id]||0),0)}catch(e){}return{diff,fav,gl}}
+B('home.outils','Mes outils de révision (ouvre le volet ⋮)',()=>{const n=riVoletN();
+ const c=(k,e,l,s)=>`<button class="rivo-c" onclick="riVoletOuvrir('${k}')"><span class="rivo-e">${e}</span><b>${l}</b><small>${s}</small></button>`;
+ return `<div class="card sf"><h3>${T('vo.h','🧰 Mes outils de révision')}</h3><div class="rivo-g">${c('diff','📌',T('vo.diff','Notions à revoir'),n.diff)}${c('fav','⭐',T('vo.fav','Favoris'),T('vo.favn','{n} cours',{n:n.fav}))}${c('gloss','🔤',T('vo.gl','Glossaire'),T('vo.gln','{n} termes',{n:n.gl}))}</div>
+ <div class="muted small" style="margin-top:10px">${T('vo.aussi','Aussi dans le volet ⋮ en haut à gauche.')}</div></div>`});
+(function(){const H=SCREENS.home.blocks;if(!H.includes('home.outils')){const i=H.indexOf('home.fav');H.splice(i<0?H.length:i,0,'home.outils')}
+ const _lo=layoutOf;layoutOf=function(sc){const L=_lo(sc);if(sc!=='home'||!Array.isArray(L)||L.some(b=>b.id==='home.outils'))return L;const C=L.slice(),i=C.findIndex(b=>b.id==='home.fav'),j=C.findIndex(b=>b.id==='home.commu');
+  C.splice(i>=0?i:(j<0?C.length:j),0,{id:'home.outils',inst:'home.outils'});return C}})();
+function riVoletDOM(){let v=document.getElementById('riVolet');if(v)return v;
+ const st=document.createElement('style');st.textContent=`
+.rivo-btn{position:fixed;top:12px;left:14px;z-index:96;width:44px;height:44px;border-radius:50%;display:none;align-items:center;justify-content:center;background:var(--card,#fff);color:var(--h1);border:2px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.15);font-size:24px;font-weight:900;line-height:1;cursor:pointer}
+.rivo-btn.on{display:flex}
+.rivo-new{position:fixed;top:22px;left:66px;z-index:96;background:#E8772E;color:#fff;font-size:11px;font-weight:800;border-radius:10px;padding:4px 8px;display:none;pointer-events:none;animation:rivoP 1.6s ease-in-out infinite}
+.rivo-new.on{display:block}@keyframes rivoP{50%{transform:translateX(4px)}}
+.rivo-veil{position:fixed;inset:0;background:rgba(11,30,60,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:300}
+.rivo-pan{position:fixed;top:0;bottom:0;left:0;width:min(86vw,420px);background:var(--bg,#fff);border-radius:0 24px 24px 0;box-shadow:6px 0 30px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .28s ease;z-index:301;display:flex;flex-direction:column}
+#riVolet.open .rivo-veil{opacity:1;pointer-events:auto}#riVolet.open .rivo-pan{transform:none}
+@media(prefers-reduced-motion:reduce){.rivo-pan,.rivo-veil{transition:none}.rivo-new{animation:none}}
+.rivo-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 14px 0}.rivo-hd b{font-size:20px;font-weight:900;color:var(--h1)}
+.rivo-x{width:38px;height:38px;border-radius:50%;border:0;background:var(--tint2,#eef3f8);color:var(--h1);font-weight:900;cursor:pointer}
+.rivo-tabs{display:flex;gap:6px;margin:12px 14px 4px}.rivo-tabs button{flex:1;font:inherit;font-size:12.5px;font-weight:800;border-radius:14px;padding:10px 4px;border:0;background:var(--tint2,#eef3f8);color:var(--h1);cursor:pointer}
+.rivo-tabs button.on{background:var(--coral);color:#fff}
+.rivo-body{flex:1;overflow-y:auto;padding:4px 10px 24px;-webkit-overflow-scrolling:touch}.rivo-body .card{margin:8px 0}
+.rivo-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.rivo-c{border:0;font:inherit;color:inherit;background:var(--tint2,#eef3f8);border-radius:16px;padding:12px 4px;text-align:center;cursor:pointer}
+.rivo-c:active{filter:brightness(.95)}.rivo-e{display:block;font-size:24px}.rivo-c b{display:block;font-size:13px;margin-top:4px;line-height:1.15}.rivo-c small{font-size:11.5px;color:var(--soft)}`;document.head.appendChild(st);
+ v=document.createElement('div');v.id='riVolet';
+ v.innerHTML=`<button class="rivo-btn" id="riVoBtn" aria-label="${esc(Tx('vo.aria','Ouvrir mon espace'))}" onclick="riVoletOuvrir()">⋮</button><span class="rivo-new" id="riVoNew">${esc(Tx('vo.new','NOUVEAU : ouvre ton volet'))}</span>
+ <div class="rivo-veil" onclick="riVoletFermer()"></div><aside class="rivo-pan" aria-label="${esc(Tx('vo.t','Mon espace'))}"><div class="rivo-hd"><b>${esc(Tx('vo.t','Mon espace'))}</b><button class="rivo-x" onclick="riVoletFermer()" aria-label="${esc(Tx('vo.close','Fermer'))}">✕</button></div>
+ <div class="rivo-tabs" id="riVoTabs"></div><div class="rivo-body" id="riVoBody"></div></aside>`;
+ document.body.appendChild(v);
+ /* un choix dans le volet (cours, notion, glossaire) ferme le volet avant d'ouvrir l'écran */
+ v.querySelector('#riVoBody').addEventListener('click',e=>{const t=e.target.closest('[onclick]');if(t)setTimeout(riVoletFermer,0)});
+ return v}
+function riVoletDessin(){const v=riVoletDOM(),T3=[['diff',Tx('vo.t1','📌 Notions')],['fav',Tx('vo.t2','⭐ Favoris')],['gloss',Tx('vo.t3','🔤 Glossaire')]];
+ v.querySelector('#riVoTabs').innerHTML=T3.map(([k,l])=>`<button class="${RI_VOLET_TAB===k?'on':''}" onclick="RI_VOLET_TAB='${k}';riVoletDessin()">${esc(l)}</button>`).join('');
+ const h=riVoletBloc('home.'+RI_VOLET_TAB);v.querySelector('#riVoBody').innerHTML=h||`<div class="empty">${esc(Tx('vo.vide','Rien à afficher pour le moment.'))}</div>`}
+function riVoletOuvrir(k){if(k)RI_VOLET_TAB=k;if(!S.voletVu){S.voletVu=1;save()}riVoletDessin();riVoletBouton();riVoletDOM().classList.add('open')}
+function riVoletFermer(){const v=document.getElementById('riVolet');if(v)v.classList.remove('open')}
+function riVoletBouton(){const v=riVoletDOM(),on=VIEW==='home'&&!!S.onb;v.querySelector('#riVoBtn').classList.toggle('on',on);v.querySelector('#riVoNew').classList.toggle('on',on&&!S.voletVu)}
+{const _rV=render;render=function(){const r=_rV.apply(this,arguments);try{riVoletBouton();const v=document.getElementById('riVolet');if(v&&v.classList.contains('open')&&VIEW!=='home')riVoletFermer()}catch(e){}return r}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')riVoletFermer()});
+
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
