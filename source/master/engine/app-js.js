@@ -3123,10 +3123,18 @@ function sujPrefixe(mid){const m=MATI[mid];return(m&&m.sujPrefixe)||SUJ_PREFIXE[
    <button class="btn light" data-rp="x" style="width:100%;margin-top:8px">${T('ui.cancel','Annuler')}</button></div>`;
   document.body.appendChild(o);o.onclick=e=>{if(e.target===o)o.remove()};
   $$('[data-rp]',o).forEach(b=>b.onclick=()=>{const v=b.dataset.rp;o.remove();if(v==='go')reprendreFil(mid+'|suj|'+k);else if(v==='new'){delete S.encours[mid+'|suj|'+k];save();_s.apply(this,a)}})};}
- /* étiquette « En cours » sur la liste des sujets */
- if(typeof render==='function'){const _r=render;render=function(){const x=_r.apply(this,arguments);try{$$('.suj[onclick^="startSujet"]').forEach(el=>{if(el.dataset.rp)return;el.dataset.rp=1;
-  const m=String(el.getAttribute('onclick')).match(/startSujet\('(.*?)',(\d+)\)/);if(!m)return;const e=encoursDe(m[1].replace(/\\'/g,"'"),+m[2]);if(!e)return;
-  const tx=$('.tx b',el)||el;tx.insertAdjacentHTML('beforeend',' <span class="ri-b f">'+esc(Tx('rp.badge','⏸ En cours {i}/{n}',compte(e)))+'</span>')})}catch(e){}return x}}
+ /* étiquettes de la liste des sujets : « ✅ Terminé (2 fois…) » dès qu'un sujet a été terminé ; « ⏸ En cours » seulement
+    pour un essai pas encore terminé (plus récent que la dernière fin). Un « en cours » plus ancien que la dernière fin est effacé. */
+ function fins(mid,k){const N=(S.notes||[]).filter(e=>e.mid===mid&&e.k===k),D=(S.done||[]).filter(e=>e.mid===mid&&e.k===k);
+  const L=N.length>=D.length?N:D;return{n:L.length,t:L.reduce((a,e)=>Math.max(a,e.t||0),0)}}
+ function nettoyer(){const E2=S.encours||{};let ch=0;Object.keys(E2).forEach(c=>{const x=E2[c];if(!x||x.k==null||x.mode!=='suj')return;const f=fins(x.mid,x.k);if(f.n&&f.t>=(x.t||0)){delete E2[c];ch=1}});if(ch)save()}
+ try{nettoyer()}catch(e){}
+ if(typeof render==='function'){const _r=render;render=function(){try{nettoyer()}catch(e){}const x=_r.apply(this,arguments);try{$$('.suj[onclick^="startSujet"]').forEach(el=>{if(el.dataset.rp)return;el.dataset.rp=1;
+  const m=String(el.getAttribute('onclick')).match(/startSujet\('(.*?)',(\d+)\)/);if(!m)return;const mid=m[1].replace(/\\'/g,"'"),k=+m[2],e=encoursDe(mid,k),f=fins(mid,k);
+  const tx=$('.tx b',el)||el;let h='';
+  if(f.n)h+=' <span class="ri-b ri-fini" style="background:#dcfce7;color:#166534">'+esc(f.n>1?Tx('rp.finiN','✅ Terminé {n} fois',{n:f.n}):Tx('rp.fini','✅ Terminé'))+'</span>';
+  if(e&&(!f.n||(e.t||0)>f.t))h+=' <span class="ri-b f">'+esc(Tx('rp.badge','⏸ En cours {i}/{n}',compte(e)))+'</span>';
+  if(h)tx.insertAdjacentHTML('beforeend',h)})}catch(e){}return x}}
  /* accueil : carte « Reprendre » */
  function dernier(){const E2=S.encours||{};const k=Object.keys(E2).filter(k=>E2[k]&&E2[k].ids&&MATI[E2[k].mid]).sort((a,b)=>E2[b].t-E2[a].t)[0];return k?{k,x:E2[k]}:null}
  const curOk=()=>{const c=S.cur;return !!(c&&c.ids&&c.idx<c.ids.length)};
