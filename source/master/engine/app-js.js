@@ -3598,8 +3598,14 @@ function riOuvrirResume(id){const m=MATI[id];if(!m)return;const key='matiere:'+i
   card.insertAdjacentHTML('beforeend',`<div class="fb neu"><div class="h">${T('fc.saved','📝 Réponse enregistrée · la correction s’affichera à la fin')}</div></div>`);return W.innerHTML};
  const _top=filTopHTML;filTopHTML=function(){const h=_top.apply(this,arguments);if(!FILS||FILS.fin||!fcOn())return h;return h.replace(/ · ✅ \d+/,'')};
  /* note de fin gardée dans « Mes notes » */
+ /* questions ratées d'une compo, avec ma réponse : [id, sel | [cases] | texte | null (sans réponse)] */
+ function koNote(){return vr().filter(id=>!(FILS.ans[id]&&FILS.ans[id].ok&&!FILS.ans[id].pending)).slice(0,300).map(id=>{const a=FILS.ans[id];
+  return [id,!a?null:a.ms?a.ms.slice():a.txt!=null?String(a.txt).slice(0,200):a.sel!=null?a.sel:null]})}
  function noter(){try{const n=vr().length;if(!n)return;const sc=Math.round(FILS.ok/n*200)/10,m=matOf(FILS.mid)||{};S.notes=S.notes||[];
-  const e={t:Date.now(),mid:FILS.mid,k:FILS.k,lab:String(FILS.label||'').slice(0,120),mat:String(m.short||m.title||'').slice(0,60),ok:FILS.ok,n,sc,mode:FILS.mode};FILS.__note=e;S.notes.push(e);if(S.notes.length>400)S.notes=S.notes.slice(-400);save()}catch(e){}}
+  const e={t:Date.now(),mid:FILS.mid,k:FILS.k,lab:String(FILS.label||'').slice(0,120),mat:String(m.short||m.title||'').slice(0,60),ok:FILS.ok,n,sc,mode:FILS.mode,ko:koNote()};
+  if(FILS.k==null&&FILS.ids.length<=300)e.ids=FILS.ids.slice();FILS.__note=e;S.notes.push(e);
+  /* compo terminée : elle n'est plus « en cours » (sinon « Reprendre » proposait de continuer une compo finie) */
+  const EC=S.encours||{};Object.keys(EC).forEach(c=>{const x=EC[c];if(x&&x.mid===FILS.mid&&x.mode===FILS.mode&&(FILS.k!=null?x.k===FILS.k:x.label===FILS.label))delete EC[c]});if(S.notes.length>400)S.notes=S.notes.slice(-400);save()}catch(e){}}
  const _fin=filFin;filFin=function(){const avant=FILS&&FILS.fin;const r=_fin.apply(this,arguments);if(FILS&&FILS.fin&&!avant)noter();return r};
  /* résultat final */
  const _bil=filBilanHTML;filBilanHTML=function(){if(!actif())return _bil.apply(this,arguments);return typeof sansNC==='function'?sansNC(bilan,this,arguments):bilan()};
@@ -3607,7 +3613,7 @@ function riOuvrirResume(id){const m=MATI[id];if(!m)return;const key='matiere:'+i
   if(!FILS.fin){const r=FILS.ids.filter(id=>FILS.ans[id]&&!FILS.ans[id].pending).length;
    return `<div class="card sf center"><div class="muted small">${r<n?T('fil.reste','Encore {k} question(s) à faire dans ce sujet.',{k:n-r}):T('fc.all','✅ Tu as répondu à toutes les questions.')}</div>
     <button class="btn coral" style="width:100%;margin-top:10px;font-size:16px" onclick="riFinCompo()">${T('fc.btn','🏁 Fin de ma composition')}</button></div>`}
-  if(FILS.__note){FILS.__note.ok=FILS.ok;FILS.__note.sc=Math.round(FILS.ok/n*200)/10;save()}
+  if(FILS.__note){FILS.__note.ok=FILS.ok;FILS.__note.sc=Math.round(FILS.ok/n*200)/10;FILS.__note.ko=koNote();save()}
   const sc=Math.round(FILS.ok/n*200)/10,rep=FILS.ids.filter(id=>FILS.ans[id]&&!FILS.ans[id].pending).length,faux=FILS.ids.filter(id=>!(FILS.ans[id]&&FILS.ans[id].ok&&!FILS.ans[id].pending)),col=sc>=14?'#16a34a':sc>=10?'#d97706':'#dc2626';
   return `<div class="card sf center"><h3>${T('fc.res','🏁 Résultat final')}</h3><div style="font-size:40px;font-weight:800;color:${col}">${String(sc).replace('.',',')}/20</div>
    <div class="muted">${T('fil.score','{ok} bonne(s) réponse(s) sur {n}',{ok:FILS.ok,n})}${n-rep?' · '+T('fc.sans','{k} sans réponse',{k:n-rep}):''}</div>
@@ -3632,13 +3638,66 @@ function riOuvrirResume(id){const m=MATI[id];if(!m)return;const key='matiere:'+i
    ${[0,10,20].map(v=>`<line x1="${P}" x2="${W-P}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".15"/><text x="2" y="${y(v)+4}" font-size="10" fill="currentColor" fill-opacity=".6">${v}</text>`).join('')}
    <polyline points="${pts}" fill="none" stroke="#6C3BF5" stroke-width="2.5" stroke-linejoin="round"/>${L.map((e,i)=>`<circle cx="${x(i)}" cy="${y(e.sc)}" r="3.5" fill="${e.sc>=10?'#16a34a':'#dc2626'}"/>`).join('')}</svg>`}
  SCREENS.notes={n:'Mes notes',hdr:()=>miniHeader(T('nt.small','📊 Mes notes'),T('nt.title','Mes compos et mes sujets terminés')),blocks:['notes.main']};
- B('notes.main','Mes notes',()=>{const L=notes();if(!L.length)return `<div class="card sf center"><div class="muted">${T('nt.vide','Pas encore de note : termine un sujet avec « 🏁 Fin de ma composition » et ta note apparaîtra ici.')}</div></div>`;
-  const moy=Math.round(L.reduce((a,e)=>a+e.sc,0)/L.length*10)/10,best=Math.max(...L.map(e=>e.sc)),der=L.slice(-20),R=L.slice().reverse(),f=v=>String(v).replace('.',',');
-  const c=L.filter(e=>e.mode==='compo').length;
-  return `<div class="card sf"><div class="row2" style="text-align:center"><div><div style="font-size:26px;font-weight:800">${f(moy)}/20</div><div class="muted small">${T('nt.moy','moyenne')}</div></div><div><div style="font-size:26px;font-weight:800">${f(best)}/20</div><div class="muted small">${T('nt.best','meilleure note')}</div></div></div>
+ /* une compo = même cours + même sujet (ou même titre) : ses essais successifs */
+ const cle=e=>e.mid+'|'+(e.k!=null?'k'+e.k:'l'+(e.lab||''));
+ function compos(){const L=notes(),G={};L.forEach(e=>{const c=cle(e);(G[c]=G[c]||{cle:c,L:[]}).L.push(e)});return Object.values(G).sort((a,b)=>b.L[b.L.length-1].t-a.L[a.L.length-1].t)}
+ window.riCompos=compos;
+ const fN=v=>String(v).replace('.',','),colN=v=>v>=10?'#16a34a':'#dc2626',jour=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+ function rateesParMat(){const G={};diffIds().forEach(id=>{const m=QI[id].m;(G[m]=G[m]||[]).push(id)});return Object.entries(G).map(([mid,ids])=>({mid,ids,m:matOf(mid)||{}})).sort((a,b)=>b.ids.length-a.ids.length)}
+ function carteRatees(){const n=diffIds().length,M=rateesParMat();
+  return `<div class="card sf ri-ratees" style="border:2px solid #fca5a5;background:#fff7f7"><h3 style="margin:0 0 4px">${T('nt.rat','❌ Mes questions ratées')}</h3>
+   ${n?`<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:34px;font-weight:900;color:#dc2626">${n}</span><span class="muted">${T('nt.rat.s','à revoir, dans {m} matière(s)',{m:M.length})}</span></div>
+   <button class="btn coral" style="width:100%;margin-top:10px" onclick="riRateesTout()">${T('nt.rat.b','🔁 Refaire mes questions ratées')}</button>
+   <button class="btn light" style="width:100%;margin-top:8px" onclick="go('ratees')">${T('nt.rat.v','📋 Voir par matière ›')}</button>`
+   :`<div class="muted">${T('nt.rat.0','Aucune question ratée à revoir pour l’instant. 💪')}</div>`}</div>`}
+ B('notes.main','Mes notes',()=>{const L=notes(),C=compos();const tete=carteRatees();
+  if(!L.length)return tete+`<div class="card sf center"><div class="muted">${T('nt.vide','Pas encore de note : termine un sujet avec « 🏁 Fin de ma composition » et ta note apparaîtra ici.')}</div></div>`;
+  const moy=Math.round(L.reduce((a,e)=>a+e.sc,0)/L.length*10)/10,best=Math.max(...L.map(e=>e.sc)),der=L.slice(-20),c=L.filter(e=>e.mode==='compo').length;
+  return tete+`<div class="card sf"><div class="row2" style="text-align:center"><div><div style="font-size:26px;font-weight:800">${fN(moy)}/20</div><div class="muted small">${T('nt.moy','moyenne')}</div></div><div><div style="font-size:26px;font-weight:800">${fN(best)}/20</div><div class="muted small">${T('nt.best','meilleure note')}</div></div></div>
     <div class="muted small center" style="margin-top:6px">${T('nt.nb','{n} note(s) · dont {c} compo(s)',{n:L.length,c})}</div></div>
    ${der.length>1?`<div class="card sf"><h3>${T('nt.evo','📈 Mon évolution')}</h3>${courbe(der)}<div class="muted small">${T('nt.evo.s','Mes {n} dernières notes, de la plus ancienne à la plus récente',{n:der.length})}</div></div>`:''}
-   <div class="card sf"><h3>${T('nt.hist','🗂️ Toutes mes notes')}</h3>${R.slice(0,150).map(e=>`<div class="li" style="cursor:default"><span class="em">${e.mode==='compo'?'📝':'🎯'}</span><span class="tx"><b>${esc(e.lab||e.mat||'')}</b><small>${esc(e.mat||'')} · ${new Date(e.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}${e.n?' · '+e.ok+'/'+e.n:''}${e.mode==='compo'?' · '+esc(Tx('nt.compo','Compo')):''}</small></span><span style="font-weight:800;color:${e.sc>=10?'#16a34a':'#dc2626'}">${f(e.sc)}/20</span></div>`).join('')}</div>`});
+   <div class="card sf"><h3>${T('nt.hist2','🗂️ Toutes mes compos')}</h3><div class="muted small" style="margin:-4px 0 8px">${T('nt.hist2.s','Touche une compo pour la reprendre et comparer tes notes')}</div>
+    ${C.slice(0,150).map(g=>{const e=g.L[g.L.length-1],n=g.L.length;
+     return `<div class="li ri-compo" role="button" tabindex="0" style="cursor:pointer" onclick="riCompoOuv(${esc(JSON.stringify(g.cle))})"><span class="em">${e.mode==='compo'?'📝':'🎯'}</span><span class="tx"><b>${esc(e.lab||e.mat||'')}</b><small>${esc(e.mat||'')} · ${n>1?T('nt.ess','{n} essais',{n}):T('nt.ess1','1 essai')} · ${jour(e.t)}</small>
+      ${n>1?`<span style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${g.L.slice(-6).map(x=>`<span style="border-radius:999px;padding:2px 9px;font-weight:800;font-size:12.5px;background:${x.sc>=10?'#dcfce7':'#fee2e2'};color:${colN(x.sc)}">${fN(x.sc)}</span>`).join('')}</span>`:''}</span>
+      <span style="font-weight:800;color:${colN(e.sc)};white-space:nowrap">${fN(e.sc)}/20</span><span style="color:#6C3BF5;font-weight:900;font-size:22px;margin-left:6px" aria-hidden="true">›</span></div>`}).join('')}</div>`});
+ /* ---------- 📝 une compo : reprendre, comparer mes notes, mes réponses ratées ---------- */
+ window.riCompoOuv=function(c){go('notecompo',{cle:c})};
+ function laCompo(){const c=(typeof ctx!=='undefined'&&ctx&&ctx.cle)||window.__riCompo;window.__riCompo=c;return compos().find(g=>g.cle===c)}
+ function txtRep(q,v){if(v==null)return Tx('nt.sansrep','(sans réponse)');if(q.t==='vf')return(v===true||v===1)?'Vrai':'Faux';
+  if(Array.isArray(v))return v.map(i=>(q.o||[])[i]).filter(x=>x!=null).join(' ; ')||'—';if(typeof v==='number')return(q.o||[])[v]!=null?q.o[v]:'—';return String(v)}
+ function bonne(q){if(q.t==='vf')return q.v?'Vrai':'Faux';if(q.am&&q.am.length)return q.am.map(i=>(q.o||[])[i]).join(' ; ');if(q.a!=null&&q.o)return q.o[q.a];return q.r||''}
+ SCREENS.notecompo={n:'Ma compo',hdr:()=>miniHeader(T('cp.small','📝 Ma compo'),T('cp.title','Reprendre et comparer mes notes')),blocks:['compo.main']};
+ B('compo.main','Ma compo',()=>{const g=laCompo();if(!g)return `<div class="card sf center"><div class="muted">${T('cp.vide','Compo introuvable.')}</div><button class="btn light" onclick="go('notes')">${T('fc.notes','📊 Mes notes')}</button></div>`;
+  const L=g.L,e=L[L.length-1],d=Math.round((e.sc-L[0].sc)*10)/10,ko=(e.ko||[]).filter(x=>QI[x[0]]),ord=i=>i===0?'1er':(i+1)+'e';
+  return `<div class="card sf"><div class="muted small">${e.mode==='compo'?'📝':'🎯'} ${esc(e.mat||'')}</div><h3 style="margin:2px 0 10px">${esc(e.lab||e.mat||'')}</h3>
+   <div style="display:grid;gap:8px">${L.slice(-10).map((x,i,A)=>{const j=L.length-A.length+i;return `<div style="display:grid;grid-template-columns:6em minmax(0,1fr) 3.2em;gap:8px;align-items:center"><span class="muted small">${ord(j)} · ${jour(x.t)}</span><span style="height:12px;border-radius:9px;background:#eef"><span style="display:block;height:12px;border-radius:9px;width:${Math.max(2,x.sc*5)}%;background:${colN(x.sc)}"></span></span><b style="color:${colN(x.sc)};text-align:right">${fN(x.sc)}</b></div>`}).join('')}</div>
+   ${L.length>1?`<div style="margin-top:10px;padding:10px;border-radius:12px;background:${d>=0?'#dcfce7':'#fee2e2'};color:${d>=0?'#14532d':'#7f1d1d'};font-weight:800;text-align:center">${d>=0?'📈 +':'📉 '}${fN(d)} ${T('cp.pts','point(s) depuis ton 1er essai')}</div>`:''}
+   <button class="btn coral" style="width:100%;margin-top:12px" onclick="riNoteReprendre()">${T('cp.rep','🔁 Reprendre cette compo')}</button>
+   ${ko.length?`<button class="btn" style="width:100%;margin-top:8px;background:#fff1f1;color:#dc2626;border:1.5px solid #fca5a5;font-weight:800" onclick="riNoteRatees()">${T('cp.rat','❌ Refaire mes {n} questions ratées',{n:ko.length})}</button>`:''}</div>
+   <div class="card sf"><h3>${T('cp.repr','❌ Mes réponses ratées')}${L.length>1?' ('+ord(L.length-1)+' essai)':''}</h3>
+   ${!e.ko?`<div class="muted">${T('cp.ancien','Cette note date d’avant le suivi des réponses : refais la compo pour voir tes questions ratées ici.')}</div>`
+    :!ko.length?`<div class="muted">${T('cp.parfait','Aucune question ratée à ce dernier essai. 🎉')}</div>`
+    :ko.map(([id,v])=>{const q=QI[id];return `<details class="li" style="display:block;cursor:pointer"><summary style="list-style:none"><b>${esc(String(q.q||'').slice(0,220))}</b>
+      <div style="margin-top:6px;color:#dc2626">✗ ${T('cp.ma','Ma réponse')} : ${esc(txtRep(q,v))}</div><div style="color:#16a34a">✓ ${T('cp.bonne','Bonne réponse')} : ${esc(bonne(q))}</div></summary>
+      ${q.x?`<div class="muted" style="margin-top:8px;white-space:pre-line">${esc(q.x)}</div>`:''}</details>`}).join('')}</div>`});
+ window.riNoteReprendre=function(){const g=laCompo();if(!g)return;const e=g.L[g.L.length-1];
+  if(e.k!=null&&typeof startSujet==='function'){startSujet(e.mid,e.k);return}
+  if(e.ids&&e.ids.length){startFil(e.mid,e.ids,e.lab||'',e.mode==='compo'?'suj':(e.mode||'suj'));return}
+  toast(Tx('cp.norep','Cette ancienne compo ne peut pas être reprise telle quelle : refais-la depuis sa matière.'))};
+ window.riNoteRatees=function(){const g=laCompo();if(!g)return;const e=g.L[g.L.length-1],ids=(e.ko||[]).map(x=>x[0]).filter(id=>QI[id]);if(!ids.length)return;
+  startFil(e.mid,ids,(e.lab||'')+' · '+Tx('fc.rates.l','questions ratées'),'diff',null)};
+ /* ---------- ❌ toutes mes questions ratées (S.diff : une question sort dès qu'elle est réussie) ---------- */
+ window.riRateesTout=function(mid){const ids=shuffle(diffIds(mid)).slice(0,20);if(!ids.length){toast(Tx('nt.rat.0','Aucune question ratée à revoir pour l’instant. 💪'));return}
+  const m=mid?matOf(mid)||{}:null;startFil(mid||(QI[ids[0]]||{}).m,ids,Tx('nt.rat.l','Mes questions ratées')+(m?' · '+(m.short||m.title||''):''),'diff',null)};
+ SCREENS.ratees={n:'Mes questions ratées',hdr:()=>miniHeader(T('rt.small','❌ Mes questions ratées'),T('rt.title','Toutes mes erreurs, par matière')),blocks:['ratees.main']};
+ B('ratees.main','Mes questions ratées',()=>{const n=diffIds().length,M=rateesParMat();
+  if(!n)return `<div class="card sf center"><div class="muted">${T('nt.rat.0','Aucune question ratée à revoir pour l’instant. 💪')}</div></div>`;
+  return `<div class="card sf" style="text-align:center"><div style="font-size:40px;font-weight:900;color:#dc2626">${n}</div><div class="muted">${T('rt.s','questions ratées à revoir')}</div>
+    <div class="muted small" style="margin-top:4px">${T('rt.aide','Une question sort de la liste dès que tu la réussis.')}</div>
+    <button class="btn coral" style="width:100%;margin-top:10px" onclick="riRateesTout()">${T('rt.tout','🔁 Tout refaire (par séries de 20)')}</button></div>
+   <div class="card sf"><h3>${T('rt.pm','Par matière')}</h3>${M.map(x=>`<div class="li"><span class="em">${esc(x.m.emo||'📘')}</span><span class="tx"><b>${esc(x.m.short||x.m.title||x.mid)}</b><small>${T('rt.n','{n} question(s) ratée(s)',{n:x.ids.length})}</small></span>
+    <button class="btn coral" style="flex:none;width:auto;padding:7px 14px;font-size:13px" onclick="riRateesTout(${esc(JSON.stringify(x.mid))})">${T('rt.ref','Refaire')}</button></div>`).join('')}</div>`});
  /* accès : accueil (carte « Bonjour ») et statistiques */
  /* sous le nom, sur la carte « Bonjour » de l'accueil (nouvelle et ancienne interface) */
  const _rn=render;render=function(){const r=_rn.apply(this,arguments);try{if(VIEW==='home'){const z=$('#app .ou-hi')||$('#app .hello .lv');if(z&&!$('.ri-notes',z.parentElement)){
@@ -3933,7 +3992,7 @@ function riOuvrirResume(id){const m=MATI[id];if(!m)return;const key='matiere:'+i
  if(typeof startDiff==='function'){const _sd=startDiff;startDiff=function(){if(!libre('erreurs')){OF.debloquer('erreurs','Refaire mes erreurs · Premium');return}return _sd.apply(this,arguments)}}
  const flou=(t,endroit,titre)=>`<div class="card sf riof-lock"><div class="riof-flou" aria-hidden="true">${'<div class="sbar"><span class="nmx">Sujet · 12/20</span><span class="tr"><i style="width:60%"></i></span></div>'.repeat(4)}</div>
    <div class="riof-sur"><b>🔒 ${esc(t)}</b><button class="btn coral" onclick="RIC.offres.debloquer('${endroit}','${jsq(titre)}')">⭐ Débloquer</button></div></div>`;
- ['notes.main','stats.notes'].forEach(id=>{const b=BLK[id];if(!b)return;const h=b.html;b.html=function(){if(!libre('suivi'))return flou('Ton suivi et tes notes sont réservés à Premium','notes','Mes notes et mon suivi · Premium');return h.apply(this,arguments)}});
+ ['notes.main','stats.notes','compo.main','ratees.main'].forEach(id=>{const b=BLK[id];if(!b)return;const h=b.html;b.html=function(){if(!libre('suivi'))return flou('Ton suivi et tes notes sont réservés à Premium','notes','Mes notes et mon suivi · Premium');return h.apply(this,arguments)}});
  /* calculatrice : « sujet » = gratuite dans un sujet gratuit, Premium dans un sujet Premium */
  window.RI_CALC_GUARD=function(){if(!actif()||vraiPrem())return true;const m=F().calc;if(m==='gratuit')return true;let ok=m!=='premium';
   if(m==='sujet'){let mid='',k=null;if(VIEW==='fil'&&typeof FILS!=='undefined'&&FILS){mid=FILS.mid;k=FILS.k}else if(typeof EX!=='undefined'&&EX&&VIEW==='exam'){mid=EX.mid;k=EX.k}

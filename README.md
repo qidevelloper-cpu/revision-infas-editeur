@@ -30,8 +30,8 @@ python3 tools/assembler_maitre.py source/master RI-editeur.html
 ```
 
 L'outil vérifie l'empreinte de chaque morceau puis celle du fichier complet ; il n'écrit rien en cas d'écart et
-n'écrase jamais un fichier existant. Résultat attendu : **130 971 452 octets**, SHA-256
-`309447059f9cef67e67da476af7175237970267a7d5e144e46255c1adf8084e3`. Ouvrir `RI-editeur.html` dans le navigateur.
+n'écrase jamais un fichier existant. Résultat attendu : **130 980 526 octets**, SHA-256
+`8f90abc788535f7223b22de13e332331b0ba5dc9d437c87363d3f9a7774fecc0`. Ouvrir `RI-editeur.html` dans le navigateur.
 
 ## À savoir
 
