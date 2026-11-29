@@ -4692,4 +4692,68 @@ function cnVuePatch(){var P=window.parent,vu=null,gen=-1;
   if(neuf&&typeof goHome==='function'){try{var h=document.getElementById('screen-home');if(!h||h.classList.contains('hidden'))goHome()}catch(e){}}}
  ap();setInterval(ap,300)}
 {const _appExtraV=appExtra;appExtra=function(m,src){const r=_appExtraV(m,src);if(/id="antennes-list"/.test(src)&&/function renderConfig/.test(src))r.js+='<script>document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){('+cnVuePatch.toString()+')();('+riRougeIdentique.toString()+')()},0)})<'+'/script>';return r}}
+/* ---------- SUJETS PAR LICENCE : « SUJET L1 » ET « SUJET L2 » (accueil, sous le bloc Sujets d'examen D.E) ----------
+   · raccourcis vers des sujets déjà dans l'appli (rien n'est recopié : mêmes identifiants, même progression) ;
+   · classement : niveau écrit dans le cours ou le titre (ok:1, badge « L1 ✓ / L2 ✓ ») ; sinon niveau habituel du cours (ok:0, sans badge) ;
+   · chapitres : liste ch (index), lvl (niveau par chapitre m.chLvl) ou rx (titre du chapitre) ;
+   · dans le bloc D.E, « Réviser les formules », « Tous les sujets prépa D.E » et « Pédiatrie — Exercices & Corrigés » passent en grand et en majuscules. */
+const LIC_RANGE=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const LIC={
+ L1:[{g:'Pédiatrie',mid:'xmvkq5cba',ch:LIC_RANGE(0,11),lab:'Santé infantile — partie L1',sub:'Cours Santé infantile L1',ok:1},
+  {g:'Chirurgie',mid:'chir',lvl:'L1',lab:'Chirurgie — chapitres L1',sub:'Chapitres classés L1 dans le cours',ok:1},
+  {g:'Anatomie & physiologie',mid:'xmvkq5pc5',ok:0},{g:'Anatomie & physiologie',mid:'xmvkq5tml',ok:0},
+  {g:'Anatomie & physiologie',mid:'xmvkq5y0h',ok:0},{g:'Anatomie & physiologie',mid:'xmvkq62d4',ok:0},
+  {g:'Médecine',mid:'pathotrop',ok:0}],
+ L2:[{g:'Contrôles & examens L2',mid:'xmedann',rx:/contr[ôo]le de connaissance l2/i,ok:1},
+  {g:'Médecine',mid:'xmvkq5l1e',ok:1},{g:'Médecine',mid:'vih',ok:1},
+  {g:'Gynéco · SONU (SF)',mid:'gyneco',ok:1},{g:'Gynéco · SONU (SF)',mid:'xmvkq580o',ok:1},{g:'Gynéco · SONU (SF)',mid:'sonu',ok:1},
+  {g:'Pédiatrie',mid:'xmvkq5cba',ch:LIC_RANGE(12,29),lab:'Santé infantile — partie L2',sub:'Livret Santé infantile L2 (2025)',ok:1},
+  {g:'Chirurgie',mid:'chir',lvl:'L2',lab:'Chirurgie — chapitres L2',sub:'Chapitres classés L2 dans le cours',ok:1},
+  {g:'Santé publique',mid:'xmvkq66ok',ok:0},{g:'Pharmacologie',mid:'xmvkq53re',ok:0}]};
+function licChs(x){const m=MATI[x.mid];if(!m)return null;if(x.ch)return x.ch;if(x.lvl)return(m.ch||[]).map((c,i)=>i).filter(i=>(m.chLvl||{})[i]===x.lvl);if(x.rx)return(m.ch||[]).map((c,i)=>i).filter(i=>x.rx.test(String(m.ch[i])));return null}
+function licIds(x){const L=licChs(x),Q=QBM[x.mid]||[];return(L?Q.filter(q=>L.includes(q.c)):Q).map(q=>q.id)}
+function licItems(L,f){return(LIC[L]||[]).filter(x=>{const m=MATI[x.mid];if(!m||m.off||!licIds(x).length)return false;if(f==='ok')return!!x.ok;if(f==='IDE'||f==='SF')return(m.fil||[]).includes(f);return true})}
+function licTot(L){const it=licItems(L,'all'),ms=new Set(it.map(x=>x.mid));return{m:ms.size,q:it.reduce((a,x)=>a+licIds(x).length,0)}}
+function licOpen(L,i){const x=(LIC[L]||[])[i];if(!x)return;const c=licChs(x);S.lastMat=x.mid;save();
+ if(c&&c.length===1){go('dech',{id:x.mid,c:c[0]});return}if(c){go('licch',{L,i});return}go('sujets',{id:x.mid})}
+B('home.lic','Sujets par licence (L1 / L2)',()=>{const a=licTot('L1'),b=licTot('L2');if(!a.q&&!b.q)return'';
+ const t=(L,e,cl,n)=>`<button class="lict ${cl}" onclick="go('lic',{L:'${L}'})">${S.niv===L?`<span class="licyou">${T('lic.you','TON ANNÉE')}</span>`:''}<span class="lice">${e}</span><b>${T('lic.'+L,'SUJET '+L)}</b><span class="licl">${T('lic.'+L+'.l',L==='L1'?'Licence 1':'Licence 2')}</span><small>${T('lic.n','{m} matières<br>{q} questions',{m:n.m,q:n.q})}</small><span class="licsoon">${T('lic.soon','✨ D’autres matières très bientôt disponibles')}</span></button>`;
+ return `<div class="card sf licbox"><h3>${T('lic.h','📘 SUJETS PAR LICENCE')} <span class="licnew">${T('lic.new','NOUVEAU')}</span></h3><div class="muted small">${T('lic.sub','Les sujets de ton année, rassemblés au même endroit.')}</div>
+ <div class="licgrid">${t('L1','🌱','l1',a)}${t('L2','📗','l2',b)}</div></div>`});
+SCREENS.lic={n:'Sujets par licence',ctx:1,hdr:()=>miniHeader(T('lic.small','📘 Sujets par licence'),ctx.L==='L1'?T('lic.L1t','🌱 SUJET L1'):T('lic.L2t','📗 SUJET L2')).replace('class="hdr mini"','class="hdr mini lichd '+(ctx.L==='L1'?'l1':'l2')+'"'),blocks:['lic.main']};
+B('lic.main','Liste des sujets L1 ou L2',()=>{const L=ctx.L==='L1'?'L1':'L2',f=ctx.f||'all',it=licItems(L,f);
+ const chip=(k,l)=>`<button class="${f===k?'on':''}" onclick="ctx.f='${k}';render()">${l}</button>`;
+ const by={};it.forEach(x=>{(by[x.g]=by[x.g]||[]).push(x)});
+ const row=x=>{const m=MATI[x.mid],i=LIC[L].indexOf(x),ids=licIds(x),c=licChs(x),ns=c?(x.rx?1:c.length):sujets(x.mid).length,dn=ids.filter(id=>S.qs[id]).length;
+  const nom=x.lab||(x.rx&&c&&c.length===1?chName(x.mid,c[0]):m.title),sub=x.sub?esc(x.sub)+' · ':'';
+  return `<div class="li" onclick="licOpen('${L}',${i})"><span class="em">${esc(m.emo||'📘')}</span><span class="tx"><b>${esc(nom)} ${x.ok?`<span class="licb ok">${L} ✓</span>`:''}</b><small>${sub}${c?T('lic.nch','{s} chapitre(s) · {q} questions · {d} déjà faites',{s:ns,q:ids.length,d:dn}):T('lic.ns','{s} sujets · {q} questions · {d} déjà faites',{s:ns,q:ids.length,d:dn})}</small></span><span class="go">›</span></div>`};
+ return `<div class="glchips licf">${chip('all',Tx('lic.all','Tout'))}${chip('IDE','IDE')}${chip('SF','SF')}</div>`+
+  (it.length?Object.keys(by).map(g=>`<div class="secT">${esc(g)}<span class="ln"></span></div><div class="card sf">${by[g].map(row).join('')}</div>`).join(''):`<div class="empty">${T('lic.none','Aucun sujet ici pour le moment.')}</div>`)+
+  `<div class="muted small licnote">${T('lic.note','Ces sujets restent aussi à leur place habituelle : ici ce sont des raccourcis, ta progression est la même.')}</div>`});
+SCREENS.licch={n:'Sujets par licence (chapitres)',ctx:1,hdr:()=>{const x=(LIC[ctx.L]||[])[ctx.i]||{};return miniHeader(T('lic.small','📘 Sujets par licence')+' · '+esc(ctx.L||''),esc(x.lab||((MATI[x.mid]||{}).title)||''))},blocks:['licch.main']};
+B('licch.main','Chapitres d’un sujet L1/L2',()=>{const x=(LIC[ctx.L]||[])[ctx.i];if(!x)return'';const c=licChs(x)||[];
+ return `<div class="card sf">${c.filter(i=>(QBM[x.mid]||[]).some(q=>q.c===i)).map(i=>{const n=(QBM[x.mid]||[]).filter(q=>q.c===i),d=n.filter(q=>S.qs[q.id]).length;return `<div class="li" onclick="go('dech',{id:'${jsq(x.mid)}',c:${i}})"><span class="em">${esc((MATI[x.mid]||{}).emo||'📘')}</span><span class="tx"><b>${esc(chName(x.mid,i))}</b><small>${T('sx.n','{n} questions · {d} déjà faites',{n:n.length,d})}</small></span><span class="go">›</span></div>`}).join('')}</div>`});
+/* place : juste après le bloc « Sujets d'examen (D.E) », donc avant « Sujets type examen » */
+(function(){const H=SCREENS.home.blocks;if(!H.includes('home.lic')){const i=H.indexOf('home.de');H.splice(i<0?H.length:i+1,0,'home.lic')}
+ const _lo=layoutOf;layoutOf=function(sc){const L=_lo(sc);if(sc!=='home'||!Array.isArray(L)||L.some(b=>b.id==='home.lic'))return L;const C=L.slice(),i=C.findIndex(b=>b.id==='home.de'),j=C.findIndex(b=>b.id==='home.sujexam');
+  C.splice(i>=0?i+1:(j<0?C.length:j),0,{id:'home.lic',inst:'home.lic'});return C}})();
+/* bloc D.E : trois cartes en grand et en majuscules */
+const LIC_BIG=['xformules','xprepade','xpedexo'];
+['html','oneui'].forEach(k=>{const f=BLK['home.de']&&BLK['home.de'][k];if(!f)return;BLK['home.de'][k]=function(){return String(f.apply(this,arguments)).replace(/<div class="li" onclick="openDE\('([^']+)'\)">([\s\S]*?)<b>/g,(t,id,mid)=>LIC_BIG.includes(id)?`<div class="li debig" onclick="openDE('${id}')">${mid}<b style="font-size:calc(21px*var(--gts,1))!important">`:t)}});   /* taille en ligne : passe devant les tailles réglées carte par carte dans le Studio */
+{const st=document.createElement('style');st.textContent=`
+.li.debig{padding:16px 14px}.li.debig .em{width:52px;height:52px;font-size:calc(28px*var(--gts,1))}
+.li.debig .tx small{font-size:calc(14px*var(--gts,1))}.li.debig .tx b{text-transform:uppercase;font-weight:900;font-size:calc(20px*var(--gts,1))!important;letter-spacing:.2px;line-height:1.15}
+.licbox h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.licnew{background:var(--coral,#E8772E);color:#fff;font-size:11px;font-weight:800;border-radius:20px;padding:3px 10px;letter-spacing:.3px}
+.licgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.lict{position:relative;border:0;font:inherit;text-align:left;color:#fff;border-radius:18px;padding:14px 12px;min-height:150px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.lict.l1{background:linear-gradient(150deg,#2BB39A,#17594C)}.lict.l2{background:linear-gradient(150deg,#E8772E,#B5521A)}
+.lict:active{filter:brightness(1.07)}.lice{font-size:26px}.lict b{font-size:28px;font-weight:900;line-height:1.02;letter-spacing:.4px}
+.licl{font-size:12px;font-weight:700;opacity:.92}.lict small{font-size:12px;margin-top:8px;opacity:.95;line-height:1.35;color:#fff}
+.licsoon{display:block;margin-top:8px;font-size:11.5px;font-weight:800;line-height:1.25;background:rgba(255,255,255,.2);border-radius:10px;padding:5px 7px}
+.licyou{position:absolute;top:9px;right:9px;background:#fff;color:var(--h1,#0E3B33);font-size:10px;font-weight:800;border-radius:12px;padding:2px 7px}
+.lichd.l1{background:linear-gradient(150deg,#2BB39A,#17594C)!important}.lichd.l2{background:linear-gradient(150deg,#E8772E,#B5521A)!important}
+.licb{display:inline-block;font-size:10px;font-weight:800;border-radius:10px;padding:2px 7px;vertical-align:2px;text-transform:none;letter-spacing:0}
+.licb.ok{background:#D9F5E6;color:#0f7a47}.licb.chk{background:#FFF0CF;color:#8a5a00}
+.licf{margin:2px 0 6px}.licnote{margin:14px 4px;padding:10px;border:1px dashed var(--line,#E1DDD2);border-radius:14px;background:#fff}`;document.head.appendChild(st)}
+
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
