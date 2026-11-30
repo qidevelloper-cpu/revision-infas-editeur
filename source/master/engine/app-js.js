@@ -2498,23 +2498,29 @@ const RIC={
  const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
  RIC.LS=LS;
  RIC.cfg=LS.get(RIC.CK,null)||{regles:{},defaut:'gratuit',version:0,plans:[],annonces:[],t:0};
+ RIC.TTL=3*3600e3;
  function device(){let d=LS.get(RIC.DK,'');if(!d){d='dev-'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36));LS.set(RIC.DK,d)}return d}
  RIC.device=device;
  const H=()=>({apikey:RIC.key,'Content-Type':'application/json'});
- async function get(path){const r=await fetch(RIC.url+'/rest/v1/'+path,{headers:H(),cache:'no-store'});if(!r.ok)throw new Error(r.status+' '+path);return r.json()}
- async function post(table,rows){const r=await fetch(RIC.url+'/rest/v1/'+table,{method:'POST',headers:Object.assign(H(),{Prefer:'return=minimal'}),body:JSON.stringify(rows)});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));return true}
+ /* 30/11/2026 : Supabase restreint (quota dépassé, réponse 402) : plus aucun envoi ni lecture pendant 1 h ; les statistiques attendent sur le téléphone */
+ RIC.P402='ri_cloud_402';RIC.pause=()=>Date.now()-LS.get(RIC.P402,0)<3600e3;const vu402=r=>{if(r&&r.status===402)LS.set(RIC.P402,Date.now());return r};
+ if(!window.__riF402){window.__riF402=1;const _f=window.fetch.bind(window);   /* tous les appels Supabase de l'appli (sauf les compos) : en pause 1 h après un 402 (réponse 402 locale, sans réseau) */
+  window.fetch=function(u,o){const a=typeof u==='string'?u:(u&&u.url)||'';if(!RIC.url||a.indexOf(RIC.url)!==0)return _f(u,o);
+   if(RIC.pause()&&a.indexOf('/rpc/compo_')<0)return Promise.resolve(new Response('{"message":"Supabase en pause (quota)"}',{status:402,headers:{'Content-Type':'application/json'}}));return _f(u,o).then(vu402)}}
+ async function get(path){const r=vu402(await fetch(RIC.url+'/rest/v1/'+path,{headers:H(),cache:'no-store'}));if(!r.ok)throw new Error(r.status+' '+path);return r.json()}
+ async function post(table,rows){const r=vu402(await fetch(RIC.url+'/rest/v1/'+table,{method:'POST',headers:Object.assign(H(),{Prefer:'return=minimal'}),body:JSON.stringify(rows)}));if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));return true}
  RIC.post=post;
 
  /* ---------- règles d'accès ---------- */
  async function refresh(force,quiet){
-  if(RIC.busy)return;if(!force&&Date.now()-(RIC.cfg.t||0)<60*60e3&&RIC.ready)return;   /* réglages (accès, offres, annonces) relus au plus une fois par heure : moins de données Supabase */
+  if(RIC.busy||RIC.pause())return;if(!force&&Date.now()-(RIC.cfg.t||0)<RIC.TTL)return;   /* 29/11/2026 (egress Supabase) : réglages (accès, offres, annonces) gardés sur le téléphone 3 h, même après fermeture de l'appli */
   if(!navigator.onLine)return;RIC.busy=true;
   try{
    const [rules,sets,plans,ann]=await Promise.all([
     get('access_rules?select=cle,acces,quota_gratuit'),
     get('app_settings?select=cle,valeur&cle=in.(public.access,public.paiement)'),
     get('plans?select=id,nom,jours,prix_xof&order=jours.asc'),
-    get('announcements?select=*')]);
+    get('announcements?select=id,titre,texte,couleur,du,au,cible,position')]);
    const regles={};rules.forEach(r=>{regles[r.cle]=r.quota_gratuit==null?{acces:r.acces}:{acces:r.acces,quotaGratuit:r.quota_gratuit}});
    const sv=k=>{const x=sets.find(r=>r.cle===k);return(x&&x.valeur)||{}};const pa=sv('public.access'),pay=sv('public.paiement');
    const old=JSON.stringify(RIC.cfg.regles)+RIC.cfg.defaut+JSON.stringify(RIC.cfg.annonces)+JSON.stringify(RIC.cfg.questions||{})+JSON.stringify(RIC.cfg.promo||null)+JSON.stringify(RIC.cfg.offres||null)+JSON.stringify(RIC.cfg.contact||null);
@@ -2556,7 +2562,7 @@ const RIC={
  RIC.qOk=qid=>{const q=QI[qid];if(!q)return true;return RIC.can('matiere:'+q.m+'/sujet:'+sujetNo(qid))};
 
  /* ---------- statistiques anonymes ---------- */
- function track(nom,props){if(RIC.off())return;try{const q=LS.get(RIC.QK,[]);q.push({nom,appareil:device(),props:Object.assign({fil:S&&S.fil||'',niv:S&&S.niv||''},S&&String(S.name||'').trim()?{nom:String(S.name).trim().slice(0,60)}:{},props||{}),created_at:new Date().toISOString()});LS.set(RIC.QK,q.slice(-300));flush()}catch(e){}}
+ function track(nom,props){if(RIC.off())return;try{const q=LS.get(RIC.QK,[]);q.push({nom,appareil:device(),props:Object.assign({fil:S&&S.fil||'',niv:S&&S.niv||''},S&&String(S.name||'').trim()?{nom:String(S.name).trim().slice(0,60)}:{},props||{}),created_at:new Date().toISOString()});LS.set(RIC.QK,q.slice(-300));flush(nom==='connexion')}catch(e){}}
  RIC.track=track;
  /* arrivée depuis le site vitrine revisioninfas.org (liens …?src=vitrine&via=…) : un événement « arrivee_vitrine », puis l'adresse est nettoyée */
  (function(){try{const u=new URL(location.href);if(u.searchParams.get('src')!=='vitrine')return;
@@ -2567,17 +2573,26 @@ const RIC={
   (function w(){if(++n>120)return;if(!window.PORTAIL_READY||typeof S==='undefined'){setTimeout(w,250);return}
    track('arrivee_vitrine',{via,j,nouveau:S&&S.onb?0:1})})()}catch(e){}})();
  let flushing=false;
- async function flush(){if(flushing||!navigator.onLine)return;const q=LS.get(RIC.QK,[]);if(!q.length)return;flushing=true;
-  try{await post('events',q.slice(0,100).map(e=>Object.assign({user_id:null},e)));LS.set(RIC.QK,LS.get(RIC.QK,[]).slice(Math.min(100,q.length)))}
-  catch(e){/* refus définitif (4xx) : une seule statistique refusée ne doit pas faire perdre tout le lot → on renvoie une par une
-     et on n'écarte que celles qui sont refusées ; coupure réseau : on réessaiera */
-   if(/^4\d\d /.test(e.message)){const lot=q.slice(0,100);let refus=0;for(const x of lot){try{await post('events',[Object.assign({user_id:null},x)])}catch(e2){if(!/^4\d\d /.test(e2.message))break;refus++}}
-    LS.set(RIC.QK,LS.get(RIC.QK,[]).slice(lot.length));if(refus)console.warn('RI cloud : '+refus+' statistique(s) refusée(s)')}else console.warn('RI cloud : statistiques en attente',e)}
+ /* 29/11/2026 (egress Supabase) : statistiques envoyées par lots (30 en attente, 5 min après la plus ancienne, ou quand l'élève quitte l'appli),
+    au lieu d'un envoi par statistique (« connexion » part tout de suite, avec celles en attente : nom changé visible au tableau de bord). Une statistique refusée par Supabase (401/403 : nom pas encore autorisé) est écartée,
+    et son nom est mis de côté 24 h : plus de renvois un par un. */
+ const RK='ri_cloud_ev_refus',refusL=()=>{const R=LS.get(RK,{}),t=Date.now();Object.keys(R).forEach(k=>{if(t-R[k]>24*3600e3)delete R[k]});return R};
+ async function flush(force){if(flushing||!navigator.onLine||RIC.pause())return;let q=LS.get(RIC.QK,[]);if(!q.length)return;
+  const R=refusL();if(q.some(e=>R[e.nom])){q=q.filter(e=>!R[e.nom]);LS.set(RIC.QK,q);if(!q.length)return}
+  const vieux=Date.parse(q[0].created_at)||0;if(force!==true&&q.length<30&&Date.now()-vieux<5*60e3)return;
+  flushing=true;const lot=q.slice(0,100);
+  try{await post('events',lot.map(e=>Object.assign({user_id:null},e)));LS.set(RIC.QK,LS.get(RIC.QK,[]).slice(lot.length))}
+  catch(e){if(/^4\d\d /.test(e.message)&&!/^402 /.test(e.message)){   /* lot refusé : un envoi par nom de statistique (quelques envois, pas un par ligne) */
+    const noms=[...new Set(lot.map(x=>x.nom))],R2=refusL();let refus=0;
+    for(const n of noms){const L=lot.filter(x=>x.nom===n);try{await post('events',L.map(x=>Object.assign({user_id:null},x)))}catch(e2){if(!/^4\d\d /.test(e2.message)||/^402 /.test(e2.message))break;R2[n]=Date.now();refus+=L.length}}
+    LS.set(RK,R2);if(!RIC.pause())LS.set(RIC.QK,LS.get(RIC.QK,[]).slice(lot.length));if(refus)console.warn('RI cloud : '+refus+' statistique(s) refusée(s)')}
+   else console.warn('RI cloud : statistiques en attente',e)}
   flushing=false}
  RIC.flush=flush;
- window.addEventListener('online',()=>{if(!RIC.off())refresh(true)});
+ window.addEventListener('online',()=>{if(!RIC.off()){refresh(false);flush(true)}});
  /* retour dans l'appli (téléphone rallumé, onglet revenu) : relire les réglages Gratuit / Premium du tableau de bord, sans redessiner l'écran en cours */
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!RIC.off())refresh(false,true)});
+ document.addEventListener('visibilitychange',()=>{if(RIC.off())return;if(document.visibilityState==='visible')refresh(false,true);else flush(true)});
+ setInterval(()=>{if(!RIC.off())flush()},60e3);
 
  /* ---------- écran « contenu Premium » ---------- */
  function fcfa(n){return new Intl.NumberFormat('fr-FR').format(n)+' FCFA'}
@@ -2873,7 +2888,7 @@ ${auto?`    <div class="ri-envoi"><div>Tu paies <b>${fcfa(P.prix_xof)}</b> direc
  document.head.appendChild(st);
 
  /* ---------- démarrage ---------- */
- setTimeout(()=>{if(RIC.off())return;const t=today();if(LS.get('ri_cloud_open','')!==t){LS.set('ri_cloud_open',t);track('ouverture',{})}refresh(true);flushReports();if(RIC.erreurGoogle)RIC.info('Connexion Google impossible',RIC.erreurGoogle);if(RIC.session)RIC.syncCompte().then(()=>{if(RIC.retourGoogle)toast('Connecté avec Google ✅')})},1200);
+ setTimeout(()=>{if(RIC.off())return;const t=today();if(LS.get('ri_cloud_open','')!==t){LS.set('ri_cloud_open',t);track('ouverture',{})}refresh(false);flushReports();if(RIC.erreurGoogle)RIC.info('Connexion Google impossible',RIC.erreurGoogle);if(RIC.session)RIC.syncCompte().then(()=>{if(RIC.retourGoogle)toast('Connecté avec Google ✅')})},1200);
  setInterval(()=>{if(RIC.off())return;refresh(false);flushReports();if(RIC.session)RIC.syncCompte()},10*60e3);
  /* paiement en attente : vérification légère toutes les 10 s (appli visible) et dès que l'élève revient dans l'appli */
  let payBusy=false;RIC.verifPaiement=async function(){if(payBusy||RIC.off()||!RIC.session||!navigator.onLine)return;const avant=(RIC.paiements||LS.get('ri_cloud_pay',[])).filter(x=>x.statut==='a_verifier').map(x=>x.id);if(!avant.length)return;payBusy=true;
@@ -2883,11 +2898,20 @@ ${auto?`    <div class="ri-envoi"><div>Tu paies <b>${fcfa(P.prix_xof)}</b> direc
    else{const r=fini.find(x=>x.statut==='refuse');if(r)RIC.info('Paiement non validé',(r.motif?r.motif+'. ':'')+'Si tu as bien envoyé l’argent, écris à l’administrateur avec le numéro qui a payé.')}}
   catch(e){}finally{payBusy=false}};
  setInterval(()=>{if(!document.hidden)RIC.verifPaiement()},10e3);
- /* « En ce moment » : petit signal de présence toutes les 90 s tant que l'appli est ouverte et visible */
- let lastPres=0;RIC.presence=async function(force){if(RIC.off()||document.hidden||!navigator.onLine)return;const now=Date.now();if(!force&&now-lastPres<80e3)return;lastPres=now;
+ /* « En ce moment » : 29/11/2026 (egress Supabase) : un seul signal de présence (je_suis_la_tout = je_suis_la + je_suis_la_nom),
+    toutes les 4 min tant que l'appli est ouverte et visible (le tableau de bord compte les 5 dernières minutes).
+    Fonction pas encore créée dans Supabase (SQL supabase/egress/1_un_seul_signal.sql) : les deux anciens signaux, 24 h avant de réessayer. */
+ let lastPres=0;const PV='ri_cloud_pres_ancien';
+ RIC.presence=async function(force){if(RIC.off()||RIC.pause()||document.hidden||!navigator.onLine)return;const now=Date.now();if(!force&&now-lastPres<220e3)return;lastPres=now;
   try{const h=H();if(RIC.session){try{const t=await token();if(t)h.Authorization='Bearer '+t}catch(e){}}
-   await fetch(RIC.url+'/rest/v1/rpc/je_suis_la',{method:'POST',headers:h,body:JSON.stringify({p_appareil:device(),p_filiere:S&&S.fil?filBase(S.fil):null,p_annee:S&&S.niv||null}),keepalive:true})}catch(e){}};
- setTimeout(()=>RIC.presence(true),3000);setInterval(()=>RIC.presence(),90e3);
+   const nom=String(S&&S.name||'').trim().slice(0,60)||null,fil=S&&S.fil||null,niv=S&&S.niv||null,fb=fil?filBase(fil):null,app=device();
+   const env=(fn,b,hh)=>fetch(RIC.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:hh||h,body:JSON.stringify(b),keepalive:true}).then(vu402);
+   if(now-LS.get(PV,0)>24*3600e3){let r=await env('je_suis_la_tout',{p_appareil:app,p_nom:nom,p_fil:fil,p_filiere:fb,p_niv:niv});
+    if(!r.ok&&h.Authorization&&r.status===401)r=await env('je_suis_la_tout',{p_appareil:app,p_nom:nom,p_fil:fil,p_filiere:fb,p_niv:niv},H());
+    if(r.ok||r.status!==404)return;LS.set(PV,now)}
+   if(RIC.pause())return;
+   await env('je_suis_la',{p_appareil:app,p_filiere:fb,p_annee:niv});await env('je_suis_la_nom',{p_appareil:app,p_nom:nom,p_fil:fil,p_niv:niv})}catch(e){}};
+ setTimeout(()=>RIC.presence(true),3000);setInterval(()=>RIC.presence(),240e3);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)RIC.presence()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)RIC.verifPaiement()});window.addEventListener('focus',()=>RIC.verifPaiement());
 })();
@@ -3417,7 +3441,8 @@ function riOuvrirResume(id){const m=MATI[id];if(!m)return;const key='matiere:'+i
  /* ---------- ouvrir un lien ---------- */
  async function ouvrir(code){C=C||{code};[0,800,1600,3000,5000].forEach(t=>setTimeout(cacherNote,t));boite(`<h3>${T('cp.load','⏳ Ouverture de la composition…')}</h3>`);let d;
   try{const P=PRE&&PRE.code===code?PRE.p:null;PRE=null;d=await (P||rpc('compo_lire',{p_code:code,p_appareil:RIC.device()}))}
-  catch(e){message(T('cp.err.h','📶 Composition indisponible'),T('cp.err','Impossible d’ouvrir la composition. Vérifie ta connexion Internet puis réessaie.'),code);return}
+  catch(e){if(/^402 /.test(e.message||''))message(T('cp.q.h','⏳ Composition momentanément indisponible'),T('cp.q','Le serveur des compositions est surchargé pour le moment. Réessaie un peu plus tard avec le même lien.'),code);
+   else message(T('cp.err.h','📶 Composition indisponible'),T('cp.err','Impossible d’ouvrir la composition. Vérifie ta connexion Internet puis réessaie.'),code);return}
   if(!d||!d.ok){LS.set(PK,'');
    if(d&&d.raison==='terminee')message(T('cp.fin.h','⏰ Composition terminée'),(d.titre?'<b>'+esc(d.titre)+'</b><br>':'')+T('cp.fin','Cette composition est close : il n’est plus possible de composer.'));
    else message(T('cp.inv.h','🔗 Lien invalide'),T('cp.inv','Cette composition n’existe pas. Vérifie le lien reçu.'));return}
@@ -3846,18 +3871,8 @@ function riOuvrirResume(id){const m=MATI[id];if(!m)return;const key='matiere:'+i
 /* =========================================================
    « EN CE MOMENT » AVEC LE NOM · toutes les 90 s, appli ouverte et visible : téléphone, nom, filière, licence (et compte s'il y en a un)
    ========================================================= */
-(function(){
- let der=0;
- async function ping(force){try{
-  if(typeof RIC==='undefined'||!RIC.url||!RIC.key||(RIC.off&&RIC.off())||document.hidden||!navigator.onLine)return;const t=Date.now();if(!force&&t-der<80e3)return;der=t;
-  const body=JSON.stringify({p_appareil:RIC.device(),p_nom:String(S&&S.name||'').trim().slice(0,60)||null,p_fil:S&&S.fil||null,p_niv:S&&S.niv||null});
-  const h={apikey:RIC.key,'Content-Type':'application/json'},tk=RIC.session&&RIC.session.access_token;
-  let r=await fetch(RIC.url+'/rest/v1/rpc/je_suis_la_nom',{method:'POST',headers:tk?Object.assign({},h,{Authorization:'Bearer '+tk}):h,body,keepalive:true});
-  if(!r.ok&&tk)await fetch(RIC.url+'/rest/v1/rpc/je_suis_la_nom',{method:'POST',headers:h,body,keepalive:true})}catch(e){}}
- window.riPresenceNom=ping;
- setTimeout(()=>ping(true),4000);setInterval(()=>ping(false),90e3);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping(false)});
-})();
+/* 29/11/2026 : le signal avec le nom est fusionné dans RIC.presence (un seul envoi) */
+window.riPresenceNom=f=>{try{return RIC.presence(f)}catch(e){}};
 
 /* =========================================================
    LECTURE (tableau de bord) · ?lecture=1 : l'appli sert seulement à lire les questions, aucune statistique envoyée
