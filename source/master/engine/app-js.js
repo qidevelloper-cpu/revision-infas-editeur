@@ -3905,11 +3905,14 @@ window.riPresenceNom=f=>{try{return RIC.presence(f)}catch(e){}};
   const A=tok(q);if(A.size<3)return[];const D=new Set(riDoublons(qid)),R=[];
   for(const id in TOK){if(id===qid||D.has(id))continue;const B=TOK[id];if(B.size<3)continue;let i=0;const p=A.size<B.size?A:B,g=p===A?B:A;p.forEach(w=>{if(g.has(w))i++});const j=i/(A.size+B.size-i);if(j>=seuil)R.push([id,j])}
   return R.sort((x,y)=>y[1]-x[1]).slice(0,max).map(([id,j])=>({id,score:Math.round(j*100)}))};
+ /* 30/11/2026 : la phrase « Correction validée par l'équipe au tableau de bord. » n'apparaît jamais dans les explications (demande de Daniel) */
+ const SANS_EQ=/\s*Correction valid[ée]e par l['’]équipe(?: au tableau de bord)?\.?/gi,netX=(k,v)=>k==='x'&&typeof v==='string'?v.replace(SANS_EQ,'').trim():v;
+ window.riNetX=v=>netX('x',v);
  function appliquer(){const L=CORR||lireC();if(!Array.isArray(L))return 0;let n=0;try{indexSig(true)}catch(e){}const own={};L.forEach(c=>{if(c&&c.qid)own[c.qid]=1});
   L.forEach(c=>{if(!c||!c.qid||!c.c||typeof c.c!=='object'||integree(c))return;const q=QI[c.qid];if(!q)return;
    let P=[];try{P=riDoublons(c.qid).filter(id=>!own[id]).map(id=>[id,riPropager(q,QI[id],c.c)])}catch(e){}
-   Object.keys(c.c).forEach(k=>{if(['id','m'].includes(k))return;const v=c.c[k];if(v===null)delete q[k];else q[k]=v});q.__corr=c.id;n++;
-   P.forEach(([id,o])=>{if(!o)return;const d=QI[id];Object.keys(o).forEach(k=>{const v=o[k];if(v===null)delete d[k];else d[k]=JSON.parse(JSON.stringify(v))});d.__corr=c.id;d.__corrDe=c.qid;n++})});return n}
+   Object.keys(c.c).forEach(k=>{if(['id','m'].includes(k))return;const v=netX(k,c.c[k]);if(v===null)delete q[k];else q[k]=v});q.__corr=c.id;n++;
+   P.forEach(([id,o])=>{if(!o)return;const d=QI[id];Object.keys(o).forEach(k=>{const v=netX(k,o[k]);if(v===null)delete d[k];else d[k]=JSON.parse(JSON.stringify(v))});d.__corr=c.id;d.__corrDe=c.qid;n++})});return n}
  window.riCorrections={appliquer,liste:()=>CORR||lireC()||[]};
  const _ac=applyContent;applyContent=function(){const r=_ac.apply(this,arguments);try{appliquer()}catch(e){}return r};
  async function charger(force){try{
