@@ -1,8 +1,8 @@
 {
  "format": 1,
  "source": "version de travail (dérivée de la référence 62caed85)",
- "taille": 131016057,
- "sha256": "0d260e491c585474b01136a255dfb6cce1992695741f9d48001c6d930a4157fe",
+ "taille": 131020357,
+ "sha256": "e75032a7e18b5ff1b27439308d8a25fed1805de30d577f1dd145fa45fdccb552",
  "statistiques": {
   "blocs": 1160,
   "images_binaires": 1118,
@@ -70,8 +70,8 @@
   {
    "type": "bloc",
    "id": "app-js",
-   "octets": 934599,
-   "sha256": "fc0d0a20293a101eba07e9f6b1e39c84bd7efc2ec16ab7154b1aa36d319415bf",
+   "octets": 938899,
+   "sha256": "f01a729b3b63e4432b3340470cec6010165c1236bc6d3e0f8163ca52afaa7d9c",
    "fichier": "engine/app-js.js",
    "codage": "brut"
   },
