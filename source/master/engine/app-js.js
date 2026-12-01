@@ -3459,6 +3459,8 @@ function riOuvrirResume(id){const m=MATI[id];if(!m)return;const key='matiere:'+i
   try{const p=typeof plusPret==='function'&&plusPret(d.mid);if(p)await p}catch(e){}
   const L=sujets(d.mid);let k=-1;
   if(d.sujet_titre){if(L[d.k]&&sujTitre(d.mid,d.k)===d.sujet_titre)k=d.k;else k=L.findIndex((x,i)=>sujTitre(d.mid,i)===d.sujet_titre)}else if(L[d.k])k=d.k;
+  /* 01/12/2026 : sujet renommé depuis la création du lien (« · j1 et j7 identiques », titre changé au tableau de bord) : le lien suit son numéro */
+  if(k<0&&L[d.k])k=d.k;
   if(k<0){message(T('cp.nos.h','📝 Sujet introuvable'),T('cp.nos','Le sujet de cette composition n’est plus dans l’appli.'));return}
   if(d.deja){LS.set(PK,'');C={code:d.code,mid:d.mid,k};message(T('cp.deja.h','✅ Compo déjà effectuée'),(d.titre?'<b>'+esc(d.titre)+'</b><br>':'')+T('cp.deja','Tu as déjà effectué cette composition sur ce téléphone.')+ouHTML(d.mid,k));return}
   const ids=L[k].filter(id=>QI[id]&&!(typeof isNC==='function'&&isNC(QI[id])));
