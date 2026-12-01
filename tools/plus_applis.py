@@ -99,6 +99,10 @@ def main():
                     c = len(N['ch'])
                     N['ch'].append('%s · %s' % (noms.get(a['slug'], a['name']), s['name'].upper()))
                     N['k'].append(a['slug'] + '/' + s['slug']); N['p'].append(pid)
+                    # « natif_dans » : les questions rejoignent le sujet « dans » (même chapitre) ; le chapitre reste, vide,
+                    # pour ne décaler aucun numéro de sujet (liens de compo). Sans ce drapeau : sujet à part, comme avant.
+                    if s.get('dans') and s.get('natif_dans') and (a['slug'] + '/' + s['dans']) in N['k']:
+                        c = N['k'].index(a['slug'] + '/' + s['dans'])
                     N['q'].extend(dict(natif(q), c=c) for q in s['questions'])
             index.setdefault(app, []).append({k: P.get(k) for k in ('id', 'titre', 'session', 'annee', 'nq', 'nsuj')} | {
                 'antennes': [{'slug': a['slug'], 'name': a['name'], 'existe': a.get('existe', False),

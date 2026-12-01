@@ -24,6 +24,7 @@
      "name": "J Médecine · Prépa D.E J10 (SF3) · question ajoutée",
      "slug": "prepa-med-j10-sf3-q57",
      "dans": "prepa-med-j10-sf3",
+          "natif_dans": true,
      "pages": "",
      "count": 1,
      "session": "J",

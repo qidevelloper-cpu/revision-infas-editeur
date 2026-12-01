@@ -1,8 +1,8 @@
 {
  "format": 1,
  "source": "version de travail (dérivée de la référence 62caed85)",
- "taille": 131174660,
- "sha256": "e9b1935b8989f035e345512d270df946a7af25dce10bdb5722b4ba55fe52e3b4",
+ "taille": 131174690,
+ "sha256": "6e7459c4070d6ceaffab5c80237145cef73483bfcf9e01b18196372da7e2c41c",
  "statistiques": {
   "blocs": 1160,
   "images_binaires": 1118,
@@ -16906,7 +16906,7 @@
    "type": "bloc",
    "id": "app-xdata-plusnat-xmvkq4zed",
    "octets": 4128565,
-   "sha256": "24dc117d3b3243020a91a08fe2a199892bfd93742b00443b14ae640bd26ca75f",
+   "sha256": "a9c64d2c4cc300dd76dc86ec03520149673edfcb558f8e061ebdf6bf204d89d7",
    "fichier": "plus-applis/xmvkq4zed-natif.json",
    "codage": "brut"
   },
@@ -17672,8 +17672,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzx-sj-prepa-med-j10-sf3-q57",
-   "octets": 3242,
-   "sha256": "855ad6ad73e55f984561f4ce0335a42b01812ac65f029af2ca30cdba4335fcca",
+   "octets": 3272,
+   "sha256": "508db9110c2fc09f3e0d6cdda9f715119430fefcb9420dfb440c41578694c4f1",
    "fichier": "plus-applis/xmvkq4zed/zzx-sj-prepa-med-j10-sf3-q57.json",
    "codage": "brut"
   },
