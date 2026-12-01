@@ -1,8 +1,8 @@
 {
  "format": 1,
  "source": "version de travail (dérivée de la référence 62caed85)",
- "taille": 131021183,
- "sha256": "856afb568a0a573c9ab39b6dd4f8cc8e25e8c56da94de607782d9c3ceafa1a71",
+ "taille": 131173802,
+ "sha256": "aea409e91e8e83066c78546ab375a8c09c512d6058b9c741c7b8946e1a3b9566",
  "statistiques": {
   "blocs": 1160,
   "images_binaires": 1118,
@@ -16892,8 +16892,8 @@
   {
    "type": "bloc",
    "id": "app-xdata-plusapp",
-   "octets": 21331,
-   "sha256": "dd16a63d6a8bf4bd85d7b7ba5d08372e658ead2c2497f6f58ed7e70672757b04",
+   "octets": 21958,
+   "sha256": "0b3ddf6ac6dd9f0ba2d9072441f5ac9164432b88d12e25feda3cb5db04b90aa9",
    "fichier": "plus-applis/index.json",
    "codage": "brut"
   },
@@ -16905,8 +16905,8 @@
   {
    "type": "bloc",
    "id": "app-xdata-plusnat-xmvkq4zed",
-   "octets": 4076433,
-   "sha256": "9257dc4a8f684f968559a5362ae9e6a7fdcef06faf71e70cdc887e563f1709ae",
+   "octets": 4128542,
+   "sha256": "baa4e56a6e69d055ee588ff317d83cfb84aa83f6355e8d1fe79e9e43c04a6754",
    "fichier": "plus-applis/xmvkq4zed-natif.json",
    "codage": "brut"
   },
@@ -17451,8 +17451,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzg-sj-prepa-med-j10-sf3",
-   "octets": 94891,
-   "sha256": "9ef405409d8432b7999eb26a7a2424cb9c6fdf0727e5e813fa5a8144e7dd4df5",
+   "octets": 94852,
+   "sha256": "ad97e6c25c073a82c7074c9159cf887e0666be857f7b3774534351aa75be7d85",
    "fichier": "plus-applis/xmvkq4zed/zzg-sj-prepa-med-j10-sf3.json",
    "codage": "brut"
   },
@@ -17649,6 +17649,32 @@
    "octets": 99693,
    "sha256": "8298290f1d0e17d2d70eb7b1f573525488656c041ebb593209754e1d8dde908a",
    "fichier": "plus-applis/xmvkq4zed/zzv-sj-prepa-chir-j9-ide3.json",
+   "codage": "brut"
+  },
+  {
+   "type": "html",
+   "texte": "</script>\n<script type=\"text/plain\" id=\"app-src-xmvkq4zed--zzw-deb2-2026-agboville-med\">",
+   "sha256": "e1f3f70b7e150ed77f60803bc313adf06e0d5a31ed4f1e22a34fc695e1afc80d"
+  },
+  {
+   "type": "bloc",
+   "id": "app-src-xmvkq4zed--zzw-deb2-2026-agboville-med",
+   "octets": 96503,
+   "sha256": "6ac4648517e30eb678d12f0701f1d152a7cfeb9284cdb2af83c7efcfe08a0ab2",
+   "fichier": "plus-applis/xmvkq4zed/zzw-deb2-2026-agboville-med.json",
+   "codage": "brut"
+  },
+  {
+   "type": "html",
+   "texte": "</script>\n<script type=\"text/plain\" id=\"app-src-xmvkq4zed--zzx-sj-prepa-med-j10-sf3-q57\">",
+   "sha256": "cd582083798e64bbfd19e6b032851a9997181d0b785d15c8cdede90e563a837b"
+  },
+  {
+   "type": "bloc",
+   "id": "app-src-xmvkq4zed--zzx-sj-prepa-med-j10-sf3-q57",
+   "octets": 3242,
+   "sha256": "855ad6ad73e55f984561f4ce0335a42b01812ac65f029af2ca30cdba4335fcca",
+   "fichier": "plus-applis/xmvkq4zed/zzx-sj-prepa-med-j10-sf3-q57.json",
    "codage": "brut"
   },
   {

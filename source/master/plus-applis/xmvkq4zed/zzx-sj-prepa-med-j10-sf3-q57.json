@@ -1,0 +1,74 @@
+{
+ "app": "xmvkq4zed",
+ "id": "zzx-sj-prepa-med-j10-sf3-q57",
+ "titre": "Préparation D.E (J) · Médecine · J10 (SF3) · question ajoutée (ascite)",
+ "session": "J",
+ "annee": 2026,
+ "nq": 1,
+ "nsuj": 1,
+ "origines": [
+  {
+   "fichier": "DEB_Medecine_Agboville_IDE_25-26.docx",
+   "sha256": "4e76ad4dfea1b5d8baba7484811a5958e5446bc1907db9359e84f3ea0f7ab743"
+  }
+ ],
+ "antennes": [
+  {
+   "name": "J DE PRÉPARATION AU D.E",
+   "slug": "j-preparation-de",
+   "session": "J",
+   "annee": 2026,
+   "existe": true,
+   "sujets": [
+    {
+     "name": "J Médecine · Prépa D.E J10 (SF3) · question ajoutée",
+     "slug": "prepa-med-j10-sf3-q57",
+     "dans": "prepa-med-j10-sf3",
+     "pages": "",
+     "count": 1,
+     "session": "J",
+     "annee": 2026,
+     "matiere": "Médecine",
+     "source": "DEB_Medecine_Agboville_IDE_25-26.docx",
+     "questions": [
+      {
+       "id": "j-preparation-de__prepa-med-j10-sf3-q57__0",
+       "num": "57",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": null,
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Dans l’étude de l’ascite, associez les termes suivants à leurs définitions respectives. Cochez la bonne combinaison. 1. Épanchement ; 2. Transsudat ; 3. Exsudat. a) Suintement d’un liquide sérofibrineux à travers une muqueuse enflammée. b) Suintement d’un liquide au niveau d’une surface non enflammée, obéissant à des lois mécaniques ; il résulte d’un déséquilibre entre pression hydrostatique et pression oncotique. c) Présence de liquide ou de gaz dans une partie du corps qui n’en renferme pas habituellement.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "(1-a) – (2-b) – (3-c)"
+        },
+        {
+         "letter": "B",
+         "text": "(1-c) – (2-b) – (3-a)"
+        },
+        {
+         "letter": "C",
+         "text": "(1-c) – (2-a) – (3-b)"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. (1-c) – (2-b) – (3-a)",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "L'épanchement est la présence de liquide ou de gaz dans une partie du corps qui n'en renferme pas habituellement (1-c) ; l'ascite en est un exemple : épanchement liquidien dans la cavité péritonéale. Le transsudat est un suintement de liquide à travers une surface non enflammée, obéissant à des lois mécaniques (déséquilibre entre pression hydrostatique et pression oncotique, ex. cirrhose, insuffisance cardiaque) (2-b). L'exsudat est un suintement de liquide sérofibrineux, riche en protéines, à travers une membrane enflammée (inflammation, infection, cancer) (3-a). La bonne combinaison est donc (1-c) – (2-b) – (3-a).\n\nSource : COURS MEDECINE IDE 2 INFAS ACTUALISE 2020.pdf, Sémiologie hépatique (5.4 L'ascite : épanchement liquidien intra-péritonéal, d'origine mécanique ou inflammatoire). Définitions de transsudat et d'exsudat hors cours du projet.",
+       "sourceDoc": "D.E blanc n° 2 · Agboville 2026 · Médecine",
+       "sourceFile": "DEB_Medecine_Agboville_IDE_25-26.docx",
+       "sourcePage": null,
+       "apres": "j-preparation-de__prepa-med-j10-sf3__55"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

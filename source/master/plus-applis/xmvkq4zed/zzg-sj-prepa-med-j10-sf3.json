@@ -639,16 +639,15 @@
        ],
        "mode": "mcq",
        "multi": true,
-       "answer": "C. L'arthrose ; F. La raideur",
+       "answer": "C. L'arthrose ; E. La scoliose",
        "answerLetters": [
         "C",
-        "F"
+        "E"
        ],
-       "explanation": "Les signes fondamentaux en rhumatologie sont des symptômes (douleur, instabilité, claudication…). L’arthrose est une maladie et non un symptôme, ce qui explique qu’elle soit à cocher. La correction nationale retient aussi « la raideur » comme non fondamentale. (explication hors cours du projet) Remarque : aucun cours du projet ne traite cette liste. En connaissance générale, la raideur est souvent comptée parmi les symptômes fondamentaux, et la scoliose (une déformation) aurait plutôt été attendue comme intrus. Coche reprise sans changement ; à faire confirmer.",
+       "explanation": "Les symptômes fondamentaux en rhumatologie sont la douleur, la raideur, l'instabilité et la claudication (gêne à la marche). L'arthrose est une maladie (atteinte dégénérative du cartilage) et la scoliose est une déformation du rachis : ce ne sont pas des symptômes. Réponse retenue d'après le corrigé du D.E blanc n° 2 Agboville 2026 (C et E). (explication hors cours du projet)",
        "sourceDoc": "Préparation D.E (J) · Médecine · Prépa D.E J10 (SF3)",
        "sourceFile": "J10_Medecine_SF3_corrige_explique.pdf",
-       "sourcePage": null,
-       "off": true
+       "sourcePage": null
       },
       {
        "id": "j-preparation-de__prepa-med-j10-sf3__14",
@@ -997,7 +996,7 @@
        "partieTitle": null,
        "caseTitle": null,
        "caseData": null,
-       "text": "[…] pour atteindre 39 à 40 °C à la fin du premier septénaire.",
+       "text": "Au cours du premier septénaire de la fièvre typhoïde, la fièvre augmente de 1 °C le soir et diminue de ½ °C le matin pour atteindre 39 à 40 °C à la fin du premier septénaire.",
        "options": [
         {
          "letter": "A",
@@ -1842,22 +1841,26 @@
        "options": [
         {
          "letter": "A",
-         "text": "B. 380 mL"
+         "text": "280 mL"
         },
         {
          "letter": "B",
-         "text": "C. 480 mL"
+         "text": "380 mL"
         },
         {
          "letter": "C",
-         "text": "D. 580 mL"
+         "text": "480 mL"
+        },
+        {
+         "letter": "D",
+         "text": "580 mL"
         }
        ],
        "mode": "mcq",
        "multi": false,
-       "answer": "B. C. 480 mL",
+       "answer": "C. 480 mL",
        "answerLetters": [
-        "B"
+        "C"
        ],
        "explanation": "Sur une durée de 8 heures (8 × 60 = 480 minutes), le nombre total de gouttes écoulées est de 20 gouttes/min × 480 min = 9 600 gouttes. Sachant que 20 gouttes = 1 mL, le volume administré est de 9 600 / 20 = 480 mL. Explication hors cours du projet (calcul de débit de perfusion).",
        "sourceDoc": "Préparation D.E (J) · Médecine · Prépa D.E J10 (SF3)",
