@@ -4375,6 +4375,11 @@ function riXtxt(s){return String(s==null?'':s).replace(/\[\/?(?:b|i|u|g|tg|p)\]/
  const _ac=applyContent;applyContent=function(){const r=_ac.apply(this,arguments);try{if(cache())Object.keys(QBM).forEach(m=>{const L=QBM[m];if(L&&L.some(cachee))QBM[m]=L.filter(q=>!cachee(q))})}catch(e){}return r};
  window.riQuestionOff=id=>!!(QI[id]&&QI[id].off);
  window.riQuestionCachee=id=>cache()&&cachee(QI[id]||{id});
+ /* 01/12/2026 : une question désactivée ne s'ouvre jamais chez l'élève, même quand une appli complète (Correction nationale…) envoie sa propre liste */
+ if(typeof startFil==='function'){const _sf=startFil;startFil=function(mid,ids){const a=[].slice.call(arguments);
+   if(cache()&&Array.isArray(ids)&&ids.some(id=>typeof id==='string'&&cachee(QI[id]||{id}))){a[1]=ids.filter(id=>!(typeof id==='string'&&cachee(QI[id]||{id})));
+    if(!a[1].length){try{toast(Tx('off.vide','Ces questions sont en cours de correction : reviens un peu plus tard.'),3500)}catch(e){}return}}
+   return _sf.apply(this,a)}}
  let derM=0;async function mises(force){try{if(typeof RIC==='undefined'||!RIC.url||!RIC.key||!navigator.onLine||!cache()||(RIC.off&&RIC.off()))return;const t=Date.now();if(!force&&t-derM<10*60e3)return;derM=t;
   const r=await fetch(RIC.url+'/rest/v1/rpc/questions_mises_de_cote',{method:'POST',headers:{apikey:RIC.key,'Content-Type':'application/json'},body:'{}'});if(!r.ok)return;const j=await r.json();
   const L=j&&Array.isArray(j.qids)?j.qids.filter(x=>typeof x==='string'):null;if(!L)return;const avant=[...MISE].sort().join('|');MISE=new Set(L);try{localStorage.setItem(MK,JSON.stringify(L))}catch(e){}
