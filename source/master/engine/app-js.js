@@ -3790,9 +3790,8 @@ function riOuvrirResume(id){const m=MATI[id];if(!m)return;const key='matiere:'+i
  /* accès : accueil (carte « Bonjour ») et statistiques */
  /* sous le nom, sur la carte « Bonjour » de l'accueil (nouvelle et ancienne interface) */
  const _rn=render;render=function(){const r=_rn.apply(this,arguments);try{if(VIEW==='home'){const z=$('#app .ou-hi')||$('#app .hello .lv');if(z&&!$('.ri-notes',z.parentElement)){
-   /* 01/12/2026 : bouton « 📊 MES NOTES » de la taille de « MEMBRE PREMIUM », juste dessous, avec la moyenne (arrondie à 0,5) */
-   let L=[];try{L=notes()}catch(e){}const moy=L.length?Math.round(L.reduce((a,e)=>a+e.sc,0)/L.length*2)/2:null;
-   const h=`<button class="ri-notes" onclick="go('notes')" title="${esc(Tx('nt.btn','📊 Mes notes et mon évolution'))}">${T('nt.btn2','📊 MES NOTES')}${moy!=null?`<span class="ri-nmoy">${String(moy).replace('.',',')}/20</span>`:''}<span class="ri-nch">›</span></button>`;
+   /* 01/12/2026 : bouton « 📊 MES NOTES » de la taille de « MEMBRE PREMIUM », juste dessous */
+   const h=`<button class="ri-notes" onclick="go('notes')" title="${esc(Tx('nt.btn','📊 Mes notes et mon évolution'))}">${T('nt.btn2','📊 MES NOTES')}<span class="ri-nch">›</span></button>`;   /* pas de note sur le bouton : les notes se voient en l'ouvrant */
    const pw=$('.ri-planw',z),nm=$(':scope > b',z)||$('.nm',z);if(pw)pw.insertAdjacentHTML('afterend',h);else if(nm)nm.insertAdjacentHTML('afterend',h);else z.insertAdjacentHTML('beforeend',h)}}}catch(e){}return r};
  {const st=document.createElement('style');st.textContent='.ri-notes{display:flex;width:max-content;max-width:100%;align-items:center;gap:8px;margin:4px 0 6px;border:0;background:linear-gradient(135deg,#7c4dff,#5b21b6);color:#fff;border-radius:99px;padding:7px 12px 7px 14px;font:inherit;font-weight:900;font-size:14px;letter-spacing:.2px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 16px -8px rgba(91,33,182,.8);line-height:1.1}.ri-nmoy{background:#fff;color:#5b21b6;border-radius:99px;padding:2px 9px;font-size:13px;text-transform:none}.ri-nch{font-size:18px;line-height:1;margin-left:2px}';document.head.appendChild(st)}
  B('stats.notes','Mes notes (statistiques)',()=>{const L=notes(),f=v=>String(v).replace('.',',');const moy=L.length?Math.round(L.reduce((a,e)=>a+e.sc,0)/L.length*10)/10:null;
