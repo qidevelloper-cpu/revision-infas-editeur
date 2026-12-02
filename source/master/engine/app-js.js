@@ -4951,3 +4951,17 @@ function riCamera(fini,repli){if(!(navigator.mediaDevices&&navigator.mediaDevice
  const st=document.createElement('style');st.textContent='.ri-nouv{background:#E6FAF8;border:2px solid #0EA5A4;border-radius:14px;padding:9px 11px}.ri-nouv input{accent-color:#0EA5A4}.ri-nv{color:#0B8A89;font-weight:800}.btn.ri-nouvb{background:#0EA5A4;color:#fff}[data-theme="dark"] .ri-nouv,.dark .ri-nouv{background:#0E2E30}';document.head.appendChild(st)})();
 
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+
+/* 02/12/2026 : Correction nationale › « Préparation D.E (J) » : cases des matières plus grandes et « J1 à J10 » en bas
+   (de J… à J… d'après les sujets J de la matière). Ajouté par-dessus l'appli (bloc apps/ intact). */
+(function(){const J=(function(d,w){ if(!d||!d.querySelector('.lq-sec.j .lq-c'))return 0;
+ if(!d.getElementById('ri-jbig')){const st=d.createElement('style');st.id='ri-jbig';st.textContent=
+ '.lq-sec.j .lq-grid{gap:12px}.lq-sec.j .lq-c{flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:132px;padding:14px 14px 13px;border-radius:18px}'+
+ '.lq-sec.j .lq-c .tx{min-width:0;width:100%}.lq-sec.j .lq-c .nm{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:19px;line-height:1.18;white-space:normal;overflow:visible;text-overflow:clip;word-break:normal;overflow-wrap:normal;hyphens:manual}'+
+ '.lq-sec.j .lq-c .nm .ic{font-size:30px;line-height:1}.lq-sec.j .lq-c .mt{font-size:14.5px;margin-top:5px;white-space:normal}'+
+ '.lq-sec.j .lq-c .ri-jr{margin-top:9px;display:inline-block;font-weight:900;font-size:15px;letter-spacing:.3px;color:var(--orange);background:rgba(var(--o-rgb),0.13);border-radius:999px;padding:4px 11px}';
+ d.head.appendChild(st)}
+ let R={};try{R=w.eval("(()=>{const R={};QUIZ_DATA.antennes.forEach(a=>(a.sujets||[]).forEach(s=>{if(!s.count)return;let m;try{m=matiereOf(a,s)}catch(e){return}if(!/^J /.test(m))return;const re=/\\bJ\\s*(\\d{1,2})\\b/g;let x;while((x=re.exec(s.name||''))){const n=+x[1];if(n<1||n>30)continue;const r=R[m]=R[m]||[99,0];r[0]=Math.min(r[0],n);r[1]=Math.max(r[1],n)}}));return R})()")}catch(e){}
+ d.querySelectorAll('.lq-sec.j .lq-c').forEach(c=>{if(c.querySelector('.ri-jr'))return;const r=R[c.dataset.go];if(!r||r[1]<1)return;const t=c.querySelector('.tx')||c;const e=d.createElement('div');e.className='ri-jr';e.textContent=r[0]===r[1]?'J'+r[0]:'J'+r[0]+' à J'+r[1];t.appendChild(e)});
+ return 1});
+ setInterval(function(){try{if(typeof VIEW==='undefined'||VIEW!=='appview')return;const f=document.querySelector('#appKeep.on')||document.querySelector('#appFrame:not(.hide)');const d=f&&f.contentDocument;if(d)J(d,f.contentWindow)}catch(e){}},900)})();
