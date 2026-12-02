@@ -4378,11 +4378,14 @@ function riXtxt(s){return String(s==null?'':s).replace(/\[\/?(?:b|i|u|g|tg|p)\]/
    sans nouvelle publication. Elle reste visible dans l'éditeur et dans le tableau de bord (?lecture=1) pour être réactivée.
    La désactivation ne passe pas aux questions identiques des autres sujets. */
 (function(){
- if(typeof window.riPropager==='function'){const _p=window.riPropager;window.riPropager=function(){const o=_p.apply(this,arguments);if(o&&typeof o==='object')delete o.off;return o}}
+ if(typeof window.riPropager==='function'){const _p=window.riPropager;window.riPropager=function(){const o=_p.apply(this,arguments);if(o&&typeof o==='object'){delete o.off;delete o.sup}return o}}
  const cache=()=>!(typeof EDITMODE!=='undefined'&&EDITMODE)&&!window.__RI_LECTURE;
  /* désactivation de secours : questions signalées par au moins N élèves différents (supabase/signalements/2_mise_de_cote.sql) */
  const MK='ri_mise';let MISE=new Set();try{MISE=new Set(JSON.parse(localStorage.getItem(MK)||'[]'))}catch(e){}
  const cachee=q=>!!(q&&(q.off||MISE.has(q.id)));
+ /* 02/12/2026 : question supprimée par l'administrateur (« sup: 1 ») : absente aussi du tableau de bord et de la page des correcteurs (?lecture=1) ; l'éditeur la garde */
+ const supprimee=q=>!!(q&&q.sup);
+ const _ac0=applyContent;applyContent=function(){const r=_ac0.apply(this,arguments);try{if(!(typeof EDITMODE!=='undefined'&&EDITMODE))Object.keys(QBM).forEach(m=>{const L=QBM[m];if(L&&L.some(supprimee))QBM[m]=L.filter(q=>!supprimee(q))})}catch(e){}return r};
  const _ac=applyContent;applyContent=function(){const r=_ac.apply(this,arguments);try{if(cache())Object.keys(QBM).forEach(m=>{const L=QBM[m];if(L&&L.some(cachee))QBM[m]=L.filter(q=>!cachee(q))})}catch(e){}return r};
  window.riQuestionOff=id=>!!(QI[id]&&QI[id].off);
  window.riQuestionCachee=id=>cache()&&cachee(QI[id]||{id});
