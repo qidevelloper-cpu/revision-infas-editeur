@@ -2516,7 +2516,7 @@ const RIC={
   window.fetch=function(u,o){const a=typeof u==='string'?u:(u&&u.url)||'';if(!RIC.url||a.indexOf(RIC.url)!==0)return _f(u,o);
    if(RIC.pause()&&a.indexOf('/rpc/compo_')<0)return Promise.resolve(new Response('{"message":"Supabase en pause (quota)"}',{status:402,headers:{'Content-Type':'application/json'}}));return _f(u,o).then(vu402)}}
  async function get(path){const r=vu402(await fetch(RIC.url+'/rest/v1/'+path,{headers:H(),cache:'no-store'}));if(!r.ok)throw new Error(r.status+' '+path);return r.json()}
- async function post(table,rows){const r=vu402(await fetch(RIC.url+'/rest/v1/'+table,{method:'POST',headers:Object.assign(H(),{Prefer:'return=minimal'}),body:JSON.stringify(rows)}));if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));return true}
+ async function post(table,rows){const body=JSON.stringify(rows);const r=vu402(await fetch(RIC.url+'/rest/v1/'+table,{method:'POST',headers:Object.assign(H(),{Prefer:'return=minimal'}),body,keepalive:body.length<60000}));if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));return true}
  RIC.post=post;
 
  /* ---------- règles d'accès ---------- */
@@ -2570,7 +2570,7 @@ const RIC={
  RIC.qOk=qid=>{const q=QI[qid];if(!q)return true;return RIC.can('matiere:'+q.m+'/sujet:'+sujetNo(qid))};
 
  /* ---------- statistiques anonymes ---------- */
- function track(nom,props){if(RIC.off())return;try{const q=LS.get(RIC.QK,[]);q.push({nom,appareil:device(),props:Object.assign({fil:S&&S.fil||'',niv:S&&S.niv||''},S&&String(S.name||'').trim()?{nom:String(S.name).trim().slice(0,60)}:{},props||{}),created_at:new Date().toISOString()});LS.set(RIC.QK,q.slice(-300));flush(nom==='connexion')}catch(e){}}
+ function track(nom,props){if(RIC.off())return;try{const q=LS.get(RIC.QK,[]);q.push({nom,appareil:device(),props:Object.assign({fil:S&&S.fil||'',niv:S&&S.niv||''},S&&String(S.name||'').trim()?{nom:String(S.name).trim().slice(0,60)}:{},props||{}),created_at:new Date().toISOString()});LS.set(RIC.QK,garderFile(q));flush(!ST_LEGERES[nom])}catch(e){}}
  RIC.track=track;
  /* arrivée depuis le site vitrine revisioninfas.org (liens …?src=vitrine&via=…) : un événement « arrivee_vitrine », puis l'adresse est nettoyée */
  (function(){try{const u=new URL(location.href);if(u.searchParams.get('src')!=='vitrine')return;
@@ -2581,20 +2581,27 @@ const RIC={
   (function w(){if(++n>120)return;if(!window.PORTAIL_READY||typeof S==='undefined'){setTimeout(w,250);return}
    track('arrivee_vitrine',{via,j,nouveau:S&&S.onb?0:1})})()}catch(e){}})();
  let flushing=false;
- /* 29/11/2026 (egress Supabase) : statistiques envoyées par lots (30 en attente, 5 min après la plus ancienne, ou quand l'élève quitte l'appli),
-    au lieu d'un envoi par statistique (« connexion » part tout de suite, avec celles en attente : nom changé visible au tableau de bord). Une statistique refusée par Supabase (401/403 : nom pas encore autorisé) est écartée,
-    et son nom est mis de côté 24 h : plus de renvois un par un. */
- const RK='ri_cloud_ev_refus',refusL=()=>{const R=LS.get(RK,{}),t=Date.now();Object.keys(R).forEach(k=>{if(t-R[k]>24*3600e3)delete R[k]});return R};
+ /* 04/12/2026 : plus aucune statistique perdue (le tableau de bord ne recevait plus qu'1 quiz terminé sur 5 depuis le 30/11).
+    - Seules les statistiques fréquentes (temps, activite…) attendent le lot (30 en attente ou 5 min) ; toutes les autres
+      (quiz terminé, signalement, paiement, connexion…) partent tout de suite, avec celles en attente.
+    - File du téléphone limitée à 300 : on retire d'abord les plus anciennes statistiques fréquentes, jamais un quiz terminé
+      tant qu'il en reste (au-delà de 300 importantes seulement, les plus anciennes).
+    - Lot refusé par Supabase (400, 401, 403, 409, 413, 422) : coupé en deux, puis encore en deux…, jusqu'à isoler la seule ligne
+      refusée ; seule celle-ci est écartée (plus aucun nom écarté 24 h). Réseau coupé, 402, 408, 429, 5xx : tout est gardé et renvoyé plus tard.
+    - Envoi au départ de l'appli avec keepalive (si le lot fait moins de 60 Ko) : il n'est plus coupé quand l'élève ferme l'appli. */
+ const ST_LEGERES={temps:1,activite:1,matiere_ouverte:1,reponse_lue:1,suggestion_vue:1,rappel_vu:1};
+ function garderFile(q){if(q.length<=300)return q;let trop=q.length-300;const g=[];
+  for(const e of q){if(trop>0&&ST_LEGERES[e.nom]){trop--;continue}g.push(e)}return g.length>300?g.slice(-300):g}
+ try{localStorage.removeItem('ri_cloud_ev_refus')}catch(e){}   /* anciens noms écartés 24 h : oubliés */
+ const refusDefinitif=m=>/^(400|401|403|404|409|413|422) /.test(m);
+ async function envoyerLot(L,refus){const rows=L.map(e=>Object.assign({user_id:null},e));
+  try{await post('events',rows);refus.fait+=L.length}catch(e){if(!refusDefinitif(e.message))throw e;
+   if(L.length===1){refus.n++;refus.fait++;return}const m=L.length>>1;await envoyerLot(L.slice(0,m),refus);await envoyerLot(L.slice(m),refus)}}
  async function flush(force){if(flushing||!navigator.onLine||RIC.pause())return;let q=LS.get(RIC.QK,[]);if(!q.length)return;
-  const R=refusL();if(q.some(e=>R[e.nom])){q=q.filter(e=>!R[e.nom]);LS.set(RIC.QK,q);if(!q.length)return}
   const vieux=Date.parse(q[0].created_at)||0;if(force!==true&&q.length<30&&Date.now()-vieux<5*60e3)return;
-  flushing=true;const lot=q.slice(0,100);
-  try{await post('events',lot.map(e=>Object.assign({user_id:null},e)));LS.set(RIC.QK,LS.get(RIC.QK,[]).slice(lot.length))}
-  catch(e){if(/^4\d\d /.test(e.message)&&!/^402 /.test(e.message)){   /* lot refusé : un envoi par nom de statistique (quelques envois, pas un par ligne) */
-    const noms=[...new Set(lot.map(x=>x.nom))],R2=refusL();let refus=0;
-    for(const n of noms){const L=lot.filter(x=>x.nom===n);try{await post('events',L.map(x=>Object.assign({user_id:null},x)))}catch(e2){if(!/^4\d\d /.test(e2.message)||/^402 /.test(e2.message))break;R2[n]=Date.now();refus+=L.length}}
-    LS.set(RK,R2);if(!RIC.pause())LS.set(RIC.QK,LS.get(RIC.QK,[]).slice(lot.length));if(refus)console.warn('RI cloud : '+refus+' statistique(s) refusée(s)')}
-   else console.warn('RI cloud : statistiques en attente',e)}
+  flushing=true;const lot=q.slice(0,100),refus={n:0,fait:0};
+  try{await envoyerLot(lot,refus);LS.set(RIC.QK,LS.get(RIC.QK,[]).slice(lot.length));if(refus.n)console.warn('RI cloud : '+refus.n+' statistique(s) refusée(s)');if(LS.get(RIC.QK,[]).length>=30)setTimeout(()=>flush(true),2000)}
+  catch(e){if(refus.fait)LS.set(RIC.QK,LS.get(RIC.QK,[]).slice(refus.fait));console.warn('RI cloud : statistiques en attente',e)}   /* déjà envoyées : retirées (pas de doublon) */
   flushing=false}
  RIC.flush=flush;
  window.addEventListener('online',()=>{if(!RIC.off()){refresh(false);flush(true)}});
