@@ -126,7 +126,7 @@
     {
      "q": "Les prolapsus génitaux sont des pathologies très fréquentes chez la nullipare jeune.",
      "t": "vf",
-     "x": "Les prolapsus génitaux touchent surtout la multipare âgée (accouchements difficiles, déchirures mal réparées, carence œstrogénique), rarement la nullipare jeune.\n\nSource : (réponse hors cours du projet)",
+     "x": "Les prolapsus génitaux touchent surtout la multipare âgée (accouchements difficiles, déchirures mal réparées, carence œstrogénique), rarement la nullipare jeune.",
      "v": 0
     },
     {
@@ -138,7 +138,7 @@
     {
      "q": "Le prolapsus génital est coté degré 2 quand le prolapsus génital est -extériorisé hors du vagin",
      "t": "vf",
-     "x": "Le prolapsus extériorisé hors du vagin (hors de la vulve) correspond au degré 3 ; au degré 2, il affleure la vulve.\n\nSource : (réponse hors cours du projet)",
+     "x": "Le prolapsus extériorisé hors du vagin (hors de la vulve) correspond au degré 3 ; au degré 2, il affleure la vulve.",
      "v": 0
     },
     {
@@ -150,7 +150,7 @@
     {
      "q": "La majorité des prolapsus se développent après la ménopause et au cours de l'âge avancé de la patiente à cause de la carence œstrogénique.",
      "t": "vf",
-     "x": "La carence œstrogénique de la ménopause affaiblit les tissus de soutien : la majorité des prolapsus apparaît après la ménopause.\n\nSource : (réponse hors cours du projet)",
+     "x": "La carence œstrogénique de la ménopause affaiblit les tissus de soutien : la majorité des prolapsus apparaît après la ménopause.",
      "v": 1
     },
     {
@@ -168,7 +168,7 @@
     {
      "q": "L’hématocolpos est l'accumulation de sang dans le col utérin en cas de malformation génitale",
      "t": "vf",
-     "x": "L'hématocolpos est l'accumulation de sang dans le vagin (hymen imperforé, cloison vaginale), et non dans le col.\n\nSource : (réponse hors cours du projet)",
+     "x": "L'hématocolpos est l'accumulation de sang dans le vagin (hymen imperforé, cloison vaginale), et non dans le col.",
      "v": 0
     },
     {
@@ -300,7 +300,7 @@
     {
      "q": "L'accouchement par voie basse n'est pas synonyme de l'accouchement par voie naturelle.",
      "t": "vf",
-     "x": "L'accouchement par voie basse et l'accouchement par voie naturelle (vaginale) désignent la même chose.\n\nSource : (réponse hors cours du projet)",
+     "x": "L'accouchement par voie basse et l'accouchement par voie naturelle (vaginale) désignent la même chose.",
      "v": 0
     },
     {
@@ -599,7 +599,7 @@
     {
      "q": "L'expulsion du méconium, responsable de la coloration verdâtre du liquide amniotique, n'est pas forcément un signe de souffrance fœtal aigue. B : FAUX",
      "t": "vf",
-     "x": "Le méconium n'est pas toujours un signe de souffrance fœtale aiguë : il peut être expulsé sans souffrance (siège, dépassement de terme) ; il faut le confronter aux BDCF.\n\nSource : (réponse hors cours du projet)",
+     "x": "Le méconium n'est pas toujours un signe de souffrance fœtale aiguë : il peut être expulsé sans souffrance (siège, dépassement de terme) ; il faut le confronter aux BDCF.",
      "v": 1
     },
     {
@@ -730,19 +730,19 @@
     {
      "q": "L’ablation du gland du clitoris associé à l’ablation des petites lèvres entières est une forme sévère de mutilation génitale féminine",
      "t": "vf",
-     "x": "L'ablation du clitoris et des petites lèvres (type II de l'OMS) est une forme sévère de mutilation génitale. Remarque : La forme la plus sévère est l'infibulation (type III).\n\nSource : (réponse hors cours du projet)",
+     "x": "L'ablation du clitoris et des petites lèvres (type II de l'OMS) est une forme sévère de mutilation génitale. Remarque : La forme la plus sévère est l'infibulation (type III).",
      "v": 1
     },
     {
      "q": "Les lésions des organes de voisinage comme l’urètre et l’utérus compliquent les mutilations génitales féminines",
      "t": "vf",
-     "x": "Les mutilations génitales peuvent léser l'urètre, la vessie ou le rectum, mais pas l'utérus, qui est un organe interne.\n\nSource : (réponse hors cours du projet)",
+     "x": "Les mutilations génitales peuvent léser l'urètre, la vessie ou le rectum, mais pas l'utérus, qui est un organe interne.",
      "v": 0
     },
     {
      "q": "Le harcèlement sexuel est une forme de viol",
      "t": "vf",
-     "x": "Le harcèlement sexuel (propos, avances ou actes imposés) est une violence sexuelle distincte du viol (rapport sexuel forcé).\n\nSource : (réponse hors cours du projet)",
+     "x": "Le harcèlement sexuel (propos, avances ou actes imposés) est une violence sexuelle distincte du viol (rapport sexuel forcé).",
      "v": 0
     },
     {
@@ -796,13 +796,13 @@
     {
      "q": "Le cancer de l’endomètre est peu fréquent chez la femme ménopausée et ses facteurs de risque sont dominés par l’hyper-æœstrogénie",
      "t": "vf",
-     "x": "Le cancer de l'endomètre est surtout un cancer de la femme ménopausée ; ses facteurs de risque sont dominés par l'hyperœstrogénie.\n\nSource : (réponse hors cours du projet)",
+     "x": "Le cancer de l'endomètre est surtout un cancer de la femme ménopausée ; ses facteurs de risque sont dominés par l'hyperœstrogénie.",
      "v": 0
     },
     {
      "q": "Le cancer de l'endomètre n'est pas un cancer hormono-dépendant",
      "t": "vf",
-     "x": "Le cancer de l'endomètre est hormono-dépendant (lié à l'hyperœstrogénie).\n\nSource : (réponse hors cours du projet)",
+     "x": "Le cancer de l'endomètre est hormono-dépendant (lié à l'hyperœstrogénie).",
      "v": 0
     },
     {
@@ -820,19 +820,19 @@
     {
      "q": "Le chancre mou ou la chancrelle est une infection sexuellement transmissible très contagieuse due au bacille de Ducrey",
      "t": "vf",
-     "x": "Le chancre mou (chancrelle) est une IST très contagieuse due au bacille de Ducrey (Haemophilus ducreyi).\n\nSource : (réponse hors cours du projet)",
+     "x": "Le chancre mou (chancrelle) est une IST très contagieuse due au bacille de Ducrey (Haemophilus ducreyi).",
      "v": 1
     },
     {
      "q": "L’herpès génital est responsable des lésions douloureuses à type d’érosions récidivantes, groupées en bouquet",
      "t": "vf",
-     "x": "L'herpès génital donne des vésicules puis des érosions douloureuses, groupées en bouquet, qui récidivent.\n\nSource : (réponse hors cours du projet)",
+     "x": "L'herpès génital donne des vésicules puis des érosions douloureuses, groupées en bouquet, qui récidivent.",
      "v": 1
     },
     {
      "q": "En cas de chancre mou, l’ulcération est non douloureuse et sa surface est purulente",
      "t": "vf",
-     "x": "L'ulcération du chancre mou est douloureuse, à fond sale et purulent ; c'est le chancre syphilitique qui est indolore.\n\nSource : (réponse hors cours du projet)",
+     "x": "L'ulcération du chancre mou est douloureuse, à fond sale et purulent ; c'est le chancre syphilitique qui est indolore.",
      "v": 0
     },
     {
@@ -844,7 +844,7 @@
     {
      "q": "L’Hystérosalpingographie (H.S.G.) et le spermogramme sont des examens complémentaires pour explorer la stérilité masculine",
      "t": "vf",
-     "x": "L'HSG explore l'utérus et les trompes (stérilité féminine) ; seul le spermogramme explore la stérilité masculine.\n\nSource : (réponse hors cours du projet)",
+     "x": "L'HSG explore l'utérus et les trompes (stérilité féminine) ; seul le spermogramme explore la stérilité masculine.",
      "v": 0
     },
     {
@@ -856,7 +856,7 @@
     {
      "q": "La probabilité pour un couple de procréer à chaque cycle menstruel en dehors de toute méthode de contraception est faible pour un couple stérile",
      "t": "vf",
-     "x": "Dans un couple stérile, la probabilité de grossesse à chaque cycle sans contraception est faible (voire nulle).\n\nSource : (réponse hors cours du projet)",
+     "x": "Dans un couple stérile, la probabilité de grossesse à chaque cycle sans contraception est faible (voire nulle).",
      "v": 1
     },
     {
@@ -892,7 +892,7 @@
     {
      "q": "L’aménorrhée secondaire est le seul signe constant durant la ménopause confirmée",
      "t": "vf",
-     "x": "L'aménorrhée secondaire (arrêt définitif des règles) est le seul signe constant de la ménopause ; les bouffées de chaleur et autres signes sont inconstants.\n\nSource : (réponse hors cours du projet)",
+     "x": "L'aménorrhée secondaire (arrêt définitif des règles) est le seul signe constant de la ménopause ; les bouffées de chaleur et autres signes sont inconstants.",
      "v": 1
     },
     {
@@ -957,7 +957,7 @@
     {
      "q": "Le PH normal du vagin est basique et il varie entre 4,5 et 5",
      "t": "vf",
-     "x": "Le pH vaginal normal est acide (environ 4 à 4,5), pas basique.\n\nSource : (réponse hors cours du projet)",
+     "x": "Le pH vaginal normal est acide (environ 4 à 4,5), pas basique.",
      "v": 0
     },
     {
@@ -999,7 +999,7 @@
     {
      "q": "Il est toujours préférable que la tétée ait lieu immédiatement après la prise médicamenteuse pour minimiser le passage de ce médicament chez le nouveau-né ou le nourrisson.",
      "t": "vf",
-     "x": "Pour réduire le passage du médicament dans le lait, on conseille de prendre le médicament juste après la tétée (et non de faire téter juste après la prise).\n\nSource : (réponse hors cours du projet)",
+     "x": "Pour réduire le passage du médicament dans le lait, on conseille de prendre le médicament juste après la tétée (et non de faire téter juste après la prise).",
      "v": 0
     },
     {
@@ -1041,7 +1041,7 @@
     {
      "q": "La gestité d’une femme est toujours égale à sa parité",
      "t": "vf",
-     "x": "La gestité (nombre de grossesses) n'est pas toujours égale à la parité (nombre d'accouchements) : avortements, GEU, grossesse en cours.\n\nSource : (réponse hors cours du projet)",
+     "x": "La gestité (nombre de grossesses) n'est pas toujours égale à la parité (nombre d'accouchements) : avortements, GEU, grossesse en cours.",
      "v": 0
     },
     {
@@ -1094,7 +1094,7 @@
     {
      "q": "La prise régulière d'importantes quantités d'aspirine au cours du dernier trimestre de la grossesse peut : une bonne réponse.",
      "t": "qcm",
-     "x": "L'aspirine inhibe les prostaglandines, qui interviennent dans le déclenchement du travail : à fortes doses, elle peut prolonger la grossesse.\n\nSource : (réponse hors cours du projet)",
+     "x": "L'aspirine inhibe les prostaglandines, qui interviennent dans le déclenchement du travail : à fortes doses, elle peut prolonger la grossesse.",
      "o": [
       "Accélérer le travail d'accouchement",
       "Déclencher le travail d'accouchement",
@@ -1106,7 +1106,7 @@
     {
      "q": "Voici une liste de noms commerciaux de médicaments : choisissez les quatre (04) qui sont contre-indiqués en cas d'allaitement.",
      "t": "qcm",
-     "x": "Les antibiotiques Alfatil (céfaclor) et Céfaloject (céfapirine) sont des céphalosporines compatibles avec l'allaitement ; les quatre autres (antihypertenseurs et hormones antiandrogènes) sont classés comme à éviter. Remarque : Aucun cours du projet ne donne cette liste ; l'Adalat et le captopril sont souvent jugés compatibles avec l'allaitement dans les références récentes. À vérifier avec le cours de pharmacologie.\n\nSource : (réponse hors cours du projet)",
+     "x": "Les antibiotiques Alfatil (céfaclor) et Céfaloject (céfapirine) sont des céphalosporines compatibles avec l'allaitement ; les quatre autres (antihypertenseurs et hormones antiandrogènes) sont classés comme à éviter. Remarque : Aucun cours du projet ne donne cette liste ; l'Adalat et le captopril sont souvent jugés compatibles avec l'allaitement dans les références récentes. À vérifier avec le cours de pharmacologie.",
      "o": [
       "Adalat",
       "Alfatil",
@@ -1462,7 +1462,7 @@
     {
      "q": "L'hydramnios chronique se caractérise par :",
      "t": "qcm",
-     "x": "L'hydramnios chronique s'installe progressivement au 3e trimestre et évolue lentement ; le début précoce, l'évolution rapide, la mauvaise tolérance et les malformations graves sont typiques de l'hydramnios aigu. Remarque : L'option d (bonne tolérance) est aussi souvent admise pour l'hydramnios chronique.\n\nSource : (réponse hors cours du projet)",
+     "x": "L'hydramnios chronique s'installe progressivement au 3e trimestre et évolue lentement ; le début précoce, l'évolution rapide, la mauvaise tolérance et les malformations graves sont typiques de l'hydramnios aigu. Remarque : L'option d (bonne tolérance) est aussi souvent admise pour l'hydramnios chronique.",
      "o": [
       "Un début précoce",
       "Une évolution lente",
@@ -1527,7 +1527,7 @@
     {
      "q": "Laquelle de ces fonctions n'est pas une fonction du placenta :",
      "t": "qcm",
-     "x": "Le placenta assure les échanges (nutrition, respiration) et une fonction endocrine (HCG, œstrogènes, progestérone) ; il n'a pas de fonction de reproduction.\n\nSource : (réponse hors cours du projet)",
+     "x": "Le placenta assure les échanges (nutrition, respiration) et une fonction endocrine (HCG, œstrogènes, progestérone) ; il n'a pas de fonction de reproduction.",
      "o": [
       "Fonction de reproduction",
       "Production des œstrogènes et de la progestérone",
@@ -1730,7 +1730,7 @@
     {
      "q": "Les phlébites puerpérales :",
      "t": "qcm",
-     "x": "La césarienne et l'alitement favorisent la thrombose ; la complication grave est l'embolie pulmonaire. Les phlébites sont plus fréquentes dans le post-partum, d'où le lever précoce ; leur traitement anticoagulant relève du médecin. Remarque : Les cours du projet citent la prévention (lever précoce, bas de contention) mais ne décrivent pas les phlébites.\n\nSource : (réponse hors cours du projet) ; SONU L3 SF, Soins post-opératoires et césarienne (prévention thrombo-embolique), p. 55, 58",
+     "x": "La césarienne et l'alitement favorisent la thrombose ; la complication grave est l'embolie pulmonaire. Les phlébites sont plus fréquentes dans le post-partum, d'où le lever précoce ; leur traitement anticoagulant relève du médecin. Remarque : Les cours du projet citent la prévention (lever précoce, bas de contention) mais ne décrivent pas les phlébites.\n\nSource : SONU L3 SF, Soins post-opératoires et césarienne (prévention thrombo-embolique), p. 55, 58",
      "o": [
       "Sont favorisées par la césarienne",
       "Peuvent se compliquer d'une embolie pulmonaire",
@@ -1980,7 +1980,7 @@
     {
      "q": "L'ulcération génitale peut être due à :",
      "t": "qcm",
-     "x": "Les ulcérations génitales sont surtout dues aux IST : syphilis (chancre induré), chancre mou, herpès génital (et lymphogranulomatose vénérienne, donovanose). Remarque : La tuberculose génitale peut exceptionnellement ulcérer la vulve : C est discutable.\n\nSource : (réponse hors cours du projet)",
+     "x": "Les ulcérations génitales sont surtout dues aux IST : syphilis (chancre induré), chancre mou, herpès génital (et lymphogranulomatose vénérienne, donovanose). Remarque : La tuberculose génitale peut exceptionnellement ulcérer la vulve : C est discutable.",
      "o": [
       "Une syphilis",
       "Un chancre mou",
@@ -1997,7 +1997,7 @@
     {
      "q": "Lors de l'ulcération génitale, l'adénopathie est :",
      "t": "qcm",
-     "x": "Une adénopathie inguinale accompagne souvent l'ulcération (unique dans la syphilis, inflammatoire voire fistulisée dans le chancre mou), mais pas toujours.\n\nSource : (réponse hors cours du projet)",
+     "x": "Une adénopathie inguinale accompagne souvent l'ulcération (unique dans la syphilis, inflammatoire voire fistulisée dans le chancre mou), mais pas toujours.",
      "o": [
       "Toujours présente",
       "Souvent présente",
@@ -2009,7 +2009,7 @@
     {
      "q": "La syphilis est :",
      "t": "qcm",
-     "x": "La syphilis est une IST due à Treponema pallidum ; son stade primaire est une ulcération génitale (chancre). Elle n'est pas immunisante (on peut la refaire) et n'est pas une fièvre éruptive. Remarque : Question sans numéro dans le document (entre Q232 et Q233).\n\nSource : (réponse hors cours du projet)",
+     "x": "La syphilis est une IST due à Treponema pallidum ; son stade primaire est une ulcération génitale (chancre). Elle n'est pas immunisante (on peut la refaire) et n'est pas une fièvre éruptive. Remarque : Question sans numéro dans le document (entre Q232 et Q233).",
      "o": [
       "Une ulcération génitale",
       "Une IST",
@@ -2025,7 +2025,7 @@
     {
      "q": "Le prolapsus génital peut être d'origine :",
      "t": "qcm",
-     "x": "Le prolapsus est surtout d'origine obstétricale (accouchements multiples, traumatiques, gros enfants) ; il peut aussi être congénital (faiblesse des tissus de soutien) ou traumatique (chirurgie, traumatisme pelvien).\n\nSource : (réponse hors cours du projet)",
+     "x": "Le prolapsus est surtout d'origine obstétricale (accouchements multiples, traumatiques, gros enfants) ; il peut aussi être congénital (faiblesse des tissus de soutien) ou traumatique (chirurgie, traumatisme pelvien).",
      "o": [
       "Congénital",
       "Traumatique",
@@ -2042,7 +2042,7 @@
     {
      "q": "Lors du prolapsus génital le ou les organes posés est ou sont :",
      "t": "qcm",
-     "x": "Le prolapsus est la descente des organes pelviens à travers le vagin : utérus (hystérocèle), vessie (cystocèle), parois vaginales, rectum (rectocèle). La vulve est l'orifice par lequel ils s'extériorisent.\n\nSource : (réponse hors cours du projet) CAS CLINIQUES – Questions 235 à 308",
+     "x": "Le prolapsus est la descente des organes pelviens à travers le vagin : utérus (hystérocèle), vessie (cystocèle), parois vaginales, rectum (rectocèle). La vulve est l'orifice par lequel ils s'extériorisent.\n\nSource : CAS CLINIQUES – Questions 235 à 308",
      "o": [
       "L'utérus",
       "La vessie",
@@ -2130,7 +2130,7 @@
     {
      "q": "La gestité antérieure à cette grossesse que porte Madame A.A.A. est : (Relever la bonne réponse).",
      "t": "qcm",
-     "x": "La gestité compte toutes les grossesses quelle que soit leur issue : 3 avortements provoqués + 1 GEU + 1 grossesse terminée par rupture utérine = 5. La myomectomie n'est pas une grossesse.\n\nSource : (réponse hors cours du projet)",
+     "x": "La gestité compte toutes les grossesses quelle que soit leur issue : 3 avortements provoqués + 1 GEU + 1 grossesse terminée par rupture utérine = 5. La myomectomie n'est pas une grossesse.",
      "o": [
       "1",
       "2",
@@ -2543,7 +2543,7 @@
     {
      "q": "En tant que sage-femme, vous la référez au gynécologue. Ce médecin a retenu l'un des diagnostics suivants : (choisir la réponse exacte)",
      "t": "qcm",
-     "x": "Une femme nulligeste (aucune grossesse antérieure) qui ne conçoit pas après au moins 12 mois de rapports sans contraception présente une stérilité (infertilité) primaire ; la stérilité secondaire survient après une ou plusieurs grossesses.\n\nSource : (réponse hors cours du projet)",
+     "x": "Une femme nulligeste (aucune grossesse antérieure) qui ne conçoit pas après au moins 12 mois de rapports sans contraception présente une stérilité (infertilité) primaire ; la stérilité secondaire survient après une ou plusieurs grossesses.",
      "o": [
       "Infécondité",
       "Virilité secondaire",
@@ -2892,14 +2892,14 @@
     {
      "q": "Une de vos étudiantes en 1re année de l'INFAS en stage dans votre maternité, estime que Madame Y.Y.Y. est ménopausée depuis novembre 2010 car cela fait au moins un (1) an que Madame Y.Y.Y. ne voit plus ses règles. Est-ce que cette étudiante a raison ? (Répondre par « vrai » ou par « faux ») attention c'est une QCD ; la réponse incorrecte vous retranche 0,50 point",
      "t": "vf",
-     "x": "L'absence de règles vient de l'ablation de l'utérus, pas de l'arrêt du fonctionnement des ovaires, qui ont été conservés. À 44 ans, ses ovaires fonctionnent encore : elle n'est pas ménopausée.\n\nSource : (réponse hors cours du projet) ; Cours Gynéco-Obstétrique L1 (1re année commune), Cycle menstruel (rôle de l'endomètre et des ovaires), p. 26-29",
+     "x": "L'absence de règles vient de l'ablation de l'utérus, pas de l'arrêt du fonctionnement des ovaires, qui ont été conservés. À 44 ans, ses ovaires fonctionnent encore : elle n'est pas ménopausée.\n\nSource : Cours Gynéco-Obstétrique L1 (1re année commune), Cycle menstruel (rôle de l'endomètre et des ovaires), p. 26-29",
      "v": 0,
      "s": "CAS CLINIQUE NUMÉRO 8 — Madame Y.Y.Y. née le 1er septembre 1966 est venue vous consulter ce jour en tant que sage-femme pour un problème gynécologique. L'interrogatoire révèle : nulligeste, antécédent de cycle menstruel irrégulier et long avec un syndrome prémenstruel. Après son opération chirurgicale le 10 septembre 2009 pour fibrome utérin compliqué d'anémie, elle ne voit plus ses règles, car son gynécologue a pratiqué une hystérectomie totale en conservant les annexes de son utérus."
     },
     {
      "q": "On suppose que madame Y.Y.Y. n'est pas ménopausée en novembre 2010 ; car : (relevez les deux explications qui sont justes parmi les propositions suivantes)",
      "t": "qcm",
-     "x": "La ménopause est l'arrêt définitif de la fonction ovarienne. Les ovaires ayant été conservés et contenant encore des follicules fonctionnels (à 44 ans), la sécrétion hormonale continue.\n\nSource : Cours Gynéco-Obstétrique L1 (1re année commune), Gamétogenèse (réserve folliculaire) et cycle menstruel, p. 26, 38 ; (réponse hors cours du projet)",
+     "x": "La ménopause est l'arrêt définitif de la fonction ovarienne. Les ovaires ayant été conservés et contenant encore des follicules fonctionnels (à 44 ans), la sécrétion hormonale continue.\n\nSource : Cours Gynéco-Obstétrique L1 (1re année commune), Gamétogenèse (réserve folliculaire) et cycle menstruel, p. 26, 38 ;",
      "o": [
       "Le gynécologue a enlevé toutes les parties de l'utérus",
       "Le gynécologue a pratiqué une hystérectomie totale",
@@ -2918,7 +2918,7 @@
     {
      "q": "Une de vos étudiantes de deuxième année de l'INFAS en stage dans votre maternité, estime que Madame Y.Y.Y. a une ménopause depuis septembre 2019, mais que cette ménopause est précoce à cause de l'âge de Madame Y.Y.Y. Est-ce que cette étudiante a raison ? (Répondre par « vrai » ou par « faux ») attention c'est une QCD ; la réponse incorrecte vous retranche 0,50 point",
      "t": "vf",
-     "x": "En septembre 2019, Madame Y.Y.Y. a 53 ans : c'est l'âge habituel de la ménopause (vers 50 ans). Une ménopause précoce survient avant 40 ans.\n\nSource : Cours Gynéco-Obstétrique L1 (1re année commune), Cycle menstruel (ménopause vers 50 ans), p. 26 ; (réponse hors cours du projet) pour le seuil de 40 ans",
+     "x": "En septembre 2019, Madame Y.Y.Y. a 53 ans : c'est l'âge habituel de la ménopause (vers 50 ans). Une ménopause précoce survient avant 40 ans.\n\nSource : Cours Gynéco-Obstétrique L1 (1re année commune), Cycle menstruel (ménopause vers 50 ans), p. 26 ;",
      "v": 0,
      "s": "CAS CLINIQUE NUMÉRO 8 — Madame Y.Y.Y. née le 1er septembre 1966 est venue vous consulter ce jour en tant que sage-femme pour un problème gynécologique. L'interrogatoire révèle : nulligeste, antécédent de cycle menstruel irrégulier et long avec un syndrome prémenstruel. Après son opération chirurgicale le 10 septembre 2009 pour fibrome utérin compliqué d'anémie, elle ne voit plus ses règles, car son gynécologue a pratiqué une hystérectomie totale en conservant les annexes de son utérus."
     },
@@ -2940,7 +2940,7 @@
     {
      "q": "En septembre 2019, Madame Y.Y.Y veut que vous lui indiquiez le seul signe constant qu'elle doit présenter, parmi les propositions de trouble du cycle menstruel ci-dessous : (relevez la seule réponse exacte)",
      "t": "qcm",
-     "x": "Le seul signe constant de la ménopause est l'aménorrhée secondaire (arrêt définitif des règles chez une femme auparavant réglée). Les bouffées de chaleur sont fréquentes mais pas constantes, et ne sont pas un trouble du cycle.\n\nSource : (réponse hors cours du projet) (suite du cas n° 8) Madame Y.Y.Y. vous demande de lui proposer le traitement de son état de santé en septembre 2019, compte tenu qu'elle ne voit plus ses règles avec de temps en temps des bouffées de chaleur passagères et surtout pour éviter une ostéoporose plus tard.",
+     "x": "Le seul signe constant de la ménopause est l'aménorrhée secondaire (arrêt définitif des règles chez une femme auparavant réglée). Les bouffées de chaleur sont fréquentes mais pas constantes, et ne sont pas un trouble du cycle.\n\nSource : (suite du cas n° 8) Madame Y.Y.Y. vous demande de lui proposer le traitement de son état de santé en septembre 2019, compte tenu qu'elle ne voit plus ses règles avec de temps en temps des bouffées de chaleur passagères et surtout pour éviter une ostéoporose plus tard.",
      "o": [
       "Ménométrorragie",
       "Bouffées de chaleur",
@@ -2955,7 +2955,7 @@
     {
      "q": "Parmi les propositions thérapeutiques suivantes, relevez celle qui est exacte pour Madame Y. Y. Y.",
      "t": "qcm",
-     "x": "Le traitement hormonal de la ménopause repose sur les œstrogènes. Le progestatif sert seulement à protéger l'endomètre : chez une femme sans utérus (hystérectomie), les œstrogènes seuls suffisent.\n\nSource : (réponse hors cours du projet)",
+     "x": "Le traitement hormonal de la ménopause repose sur les œstrogènes. Le progestatif sert seulement à protéger l'endomètre : chez une femme sans utérus (hystérectomie), les œstrogènes seuls suffisent.",
      "o": [
       "Œstrogène",
       "Androgène",
@@ -3164,7 +3164,7 @@
     {
      "q": "En fonction de l'histoire du travail d'accouchement de Madame C.C.C. ; relever les 2 affirmations exactes parmi les propositions ci-dessous :",
      "t": "qcm",
-     "x": "Membranes rompues avec cordon devant la présentation : c'est une procidence (le procubitus suppose des membranes intactes). Le cordon est encore dans le col, sans descendre dans le vagin ni à la vulve : 1er degré. Un Apgar de 8 (> 7) est bon. On apprécie au contraire la vitalité en palpant les battements du cordon. Remarque : La classification en degrés de la procidence n'est pas dans les cours du projet.\n\nSource : (réponse hors cours du projet) ; Cours de Soins obstétricaux 2e année SF, Soins au nouveau-né (si Apgar ≤ 7, réanimer), p. 102",
+     "x": "Membranes rompues avec cordon devant la présentation : c'est une procidence (le procubitus suppose des membranes intactes). Le cordon est encore dans le col, sans descendre dans le vagin ni à la vulve : 1er degré. Un Apgar de 8 (> 7) est bon. On apprécie au contraire la vitalité en palpant les battements du cordon. Remarque : La classification en degrés de la procidence n'est pas dans les cours du projet.\n\nSource : Cours de Soins obstétricaux 2e année SF, Soins au nouveau-né (si Apgar ≤ 7, réanimer), p. 102",
      "o": [
       "Devant toute procidence du cordon ombilical, il ne faut pas apprécier la vitalité du fœtus en palpant le cordon ombilical pour voir s'il bat",
       "Il y avait une procidence du cordon ombilical du 2e degré ou stade 2",
@@ -3695,7 +3695,7 @@
     {
      "q": "Lors de l'accouchement par cet instrument, en fonction de la variété de position, on distingue théoriquement : choisir la bonne réponse :",
      "t": "qcm",
-     "x": "La traction suit l'axe de la filière en fonction de la variété de position : une direction par variété (OP, OS, OIGA, OIDA, OIGT, OIDT, OIGP, OIDP), soit 8.\n\nSource : (réponse hors cours du projet)",
+     "x": "La traction suit l'axe de la filière en fonction de la variété de position : une direction par variété (OP, OS, OIGA, OIDA, OIGT, OIDT, OIGP, OIDP), soit 8.",
      "o": [
       "4 directions de traction",
       "2 directions de traction",
@@ -3710,7 +3710,7 @@
     {
      "q": "Lorsque cet instrument n'est pas utilisé avec délicatesse et compétence, il peut créer chez le nouveau-né une complication irréversible. Laquelle ?",
      "t": "qcm",
-     "x": "Une ventouse mal utilisée peut léser le crâne (fracture, hémorragie intracrânienne). Les hématomes des parties molles régressent ; la paralysie du plexus brachial relève de la dystocie des épaules ; la luxation congénitale de hanche n'a rien à voir.\n\nSource : (réponse hors cours du projet)",
+     "x": "Une ventouse mal utilisée peut léser le crâne (fracture, hémorragie intracrânienne). Les hématomes des parties molles régressent ; la paralysie du plexus brachial relève de la dystocie des épaules ; la luxation congénitale de hanche n'a rien à voir.",
      "o": [
       "Hématomes ou thromboses au niveau des parties molles",
       "Fracture de la voûte crânienne",

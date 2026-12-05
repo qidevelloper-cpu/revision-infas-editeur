@@ -21,7 +21,7 @@
   {
    "q": "La désinfection est l'ensemble des procédés visant à détruire les germes sur les objets et matières inertes.",
    "t": "vf",
-   "x": "La désinfection détruit les germes sur les objets et les surfaces inertes ; l'antisepsie, elle, porte sur les tissus vivants. Définition classique ; non définie dans le cours du projet (réponse hors cours du projet)",
+   "x": "La désinfection détruit les germes sur les objets et les surfaces inertes ; l'antisepsie, elle, porte sur les tissus vivants. Définition classique ; non définie dans le cours du projet",
    "c": 0,
    "v": 1
   },
@@ -140,7 +140,7 @@
   {
    "q": "Les exotoxines sont des poisons qui se répandent dans l'organisme à la mort du germe.",
    "t": "vf",
-   "x": "Les exotoxines sont sécrétées par le germe vivant et diffusent dans l'organisme. Ce sont les endotoxines qui sont libérées à la mort (lyse) du germe. Notion classique ; le cours cite exotoxines et endotoxines sans les définir (p. 14-15) (réponse hors cours du projet)",
+   "x": "Les exotoxines sont sécrétées par le germe vivant et diffusent dans l'organisme. Ce sont les endotoxines qui sont libérées à la mort (lyse) du germe. Notion classique ; le cours cite exotoxines et endotoxines sans les définir (p. 14-15)",
    "c": 0,
    "v": 0
   },
@@ -932,7 +932,7 @@
   {
    "q": "Les causes de la gangrène sèche sont :",
    "t": "qcm",
-   "x": "La gangrène sèche est une nécrose ischémique : obstruction artérielle (artérite, embolie), gelure, compression ou garrot prolongés. L'infection à Clostridium donne la gangrène gazeuse. Notion classique ; la gangrène sèche n'est pas traitée dans le cours du projet (réponse hors cours du projet)",
+   "x": "La gangrène sèche est une nécrose ischémique : obstruction artérielle (artérite, embolie), gelure, compression ou garrot prolongés. L'infection à Clostridium donne la gangrène gazeuse. Notion classique ; la gangrène sèche n'est pas traitée dans le cours du projet",
    "c": 0,
    "o": [
     "L'embolie artérielle",
@@ -1245,7 +1245,7 @@
   {
    "q": "En présence d'une tare associée, on ajoute 15 à l'indice de Baux.",
    "t": "vf",
-   "x": "L'énoncé est vrai d'après l'enseignant : on ajoute 15 en présence d'une tare (la question 145 l'utilise). Le cours dit seulement que toute tare préexistante altère le pronostic.\n\nSource : Pathologie chirurgicale – Sémiologie L1 (INFAS), Brûlures 1 – pronostic, p. 92 (réponse hors cours du projet)\n\nRemarque : Le chiffre « + 15 » ne figure pas dans le cours du projet.",
+   "x": "L'énoncé est vrai d'après l'enseignant : on ajoute 15 en présence d'une tare (la question 145 l'utilise). Le cours dit seulement que toute tare préexistante altère le pronostic.\n\nSource : Pathologie chirurgicale – Sémiologie L1 (INFAS), Brûlures 1 – pronostic, p. 92\n\nRemarque : Le chiffre « + 15 » ne figure pas dans le cours du projet.",
    "c": 1,
    "v": 1
   },

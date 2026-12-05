@@ -1,8 +1,8 @@
 {
  "format": 1,
  "source": "version de travail (dérivée de la référence 62caed85)",
- "taille": 131181830,
- "sha256": "c6aad32d06df795a90a739e3a22fd7cfab0dec4b95bc1a64591c1e3e573a52ef",
+ "taille": 131141448,
+ "sha256": "42aa98fd180c5447361987dea8cb475dcc4d1f0f7c466e9d29166e1597c04112",
  "statistiques": {
   "blocs": 1160,
   "images_binaires": 1118,
@@ -16489,8 +16489,8 @@
   {
    "type": "bloc",
    "id": "app-xdata-revisions-gyneco",
-   "octets": 279739,
-   "sha256": "47fb01235e6085172b706956e01ad0dd5b778e798cbc6d6033cf06ced5e37d1e",
+   "octets": 278033,
+   "sha256": "2b0b5373272ef4b8e994eb12f822ca6f87486909d2dfe347b1d26ca8b2ece2e7",
    "fichier": "revisions/gyneco.json",
    "codage": "brut"
   },
@@ -16788,8 +16788,8 @@
   {
    "type": "bloc",
    "id": "app-xdata-xchir2",
-   "octets": 74998,
-   "sha256": "28af7307d0d1466aeebdd636011d04c6c8aef8297a0f842d789c5be102dc6f05",
+   "octets": 74870,
+   "sha256": "c55ba7dcbbbbc8b02d540df7f487f2ebd9e4330d1b0059aa4263174672ba6cb3",
    "fichier": "ajouts/xchir2-questions.json",
    "codage": "brut"
   },
@@ -16905,8 +16905,8 @@
   {
    "type": "bloc",
    "id": "app-xdata-plusnat-xmvkq4zed",
-   "octets": 4128565,
-   "sha256": "a9c64d2c4cc300dd76dc86ec03520149673edfcb558f8e061ebdf6bf204d89d7",
+   "octets": 4109291,
+   "sha256": "731df3c8679c75194a4214aee098c225acd5fe3821c93e0fc678b8b25dfebddd",
    "fichier": "plus-applis/xmvkq4zed-natif.json",
    "codage": "brut"
   },
@@ -16931,8 +16931,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--s3-2026",
-   "octets": 2864906,
-   "sha256": "4f75aad3412d4a2c829018ee0d2ce3509c1f690c87b4ad48e926e6be74ec0826",
+   "octets": 2862082,
+   "sha256": "b2c85a32c4c29dde39800d09b73a50e5235315c660da555f588ef197bdd771e1",
    "fichier": "plus-applis/xmvkq4zed/s3-2026.json",
    "codage": "brut"
   },
@@ -16944,8 +16944,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--sj-prepa-2026",
-   "octets": 558868,
-   "sha256": "989008440b75bb2abe3472e1ec3e4dbf0d2fdf36926ca00beb77ca1f2a72db6d",
+   "octets": 558578,
+   "sha256": "c2f29ccb6d76f6f6d0e274c4019bbc86afe9003edfe31b673ed52a705fe39da6",
    "fichier": "plus-applis/xmvkq4zed/sj-prepa-2026.json",
    "codage": "brut"
   },
@@ -16957,8 +16957,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--t-s3-2026-bouake",
-   "octets": 300810,
-   "sha256": "6ef5032aeec1adc5181009c1ad5870aab65a4cec1cd092eca4f95df359ae388e",
+   "octets": 300592,
+   "sha256": "98cf9590256a32e635b5b56839cf51357b71095cfbf9895e186898c207d7b977",
    "fichier": "plus-applis/xmvkq4zed/t-s3-2026-bouake.json",
    "codage": "brut"
   },
@@ -16996,8 +16996,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--w-sj-prepa-med-j2-ide3",
-   "octets": 86643,
-   "sha256": "76dd409caa32ca4c5a68c0e106bbcf124969785e21c43f0f9399530c04758bdc",
+   "octets": 86398,
+   "sha256": "201a6ddbbab4dcfe7621252149555d35e05d7027b62292d4cf0864dab0ef169a",
    "fichier": "plus-applis/xmvkq4zed/w-sj-prepa-med-j2-ide3.json",
    "codage": "brut"
   },
@@ -17009,8 +17009,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--x-sj-prepa-gyneco-j2-sf3",
-   "octets": 81321,
-   "sha256": "30340b75c5b1a0bedb9b0a1be741bcae8d137d2de4297687b3f24e51db71b5a0",
+   "octets": 80977,
+   "sha256": "d22c150d0fb0dd651f293601b7f818f249da70e1df54d42246d83728b6909bf5",
    "fichier": "plus-applis/xmvkq4zed/x-sj-prepa-gyneco-j2-sf3.json",
    "codage": "brut"
   },
@@ -17022,8 +17022,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--y-sj-prepa-ped-j2-idesfm",
-   "octets": 82385,
-   "sha256": "3eaf89b30afcb803c532411e453bcc636b643649bf26898ec415721006fef653",
+   "octets": 82178,
+   "sha256": "5cf55eede696abcbc95ab6efa7d7beac2cb84e485efc85f38710dbf6e1d26f56",
    "fichier": "plus-applis/xmvkq4zed/y-sj-prepa-ped-j2-idesfm.json",
    "codage": "brut"
   },
@@ -17061,8 +17061,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zb-sj-prepa-chir-j1-ide",
-   "octets": 67594,
-   "sha256": "516f267b029bd32556f5713df68b50f39828c9d99a7b7a06c7a29e80cb086857",
+   "octets": 67385,
+   "sha256": "c94316e08da1fa0c3ce55dad57873a90dc9238de66034a0bbb3c2dc9f2092677",
    "fichier": "plus-applis/xmvkq4zed/zb-sj-prepa-chir-j1-ide.json",
    "codage": "brut"
   },
@@ -17087,8 +17087,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zd-sj-prepa-ssrpf-j1-sfm",
-   "octets": 61576,
-   "sha256": "88857304a4706756a21d8c95515e180bb5cf37913c65b28d782790ba8bb2f01f",
+   "octets": 60965,
+   "sha256": "14fbf42411895c4ff20cefb51d44ba79c0f9b20390a236996d57302955aeafa6",
    "fichier": "plus-applis/xmvkq4zed/zd-sj-prepa-ssrpf-j1-sfm.json",
    "codage": "brut"
   },
@@ -17100,8 +17100,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--ze-sj-prepa-sp-j1-idesfm",
-   "octets": 85558,
-   "sha256": "1e210d3e4dbf1203544f292f540543852f2893cef60c0aae6dcbffc4ccec9f3d",
+   "octets": 85509,
+   "sha256": "b3e4bef50482892842d1740c3735882cc60248f5ee6440124159d986f6f39033",
    "fichier": "plus-applis/xmvkq4zed/ze-sj-prepa-sp-j1-idesfm.json",
    "codage": "brut"
   },
@@ -17113,8 +17113,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zf-sj-prepa-ped-j1-idesfm",
-   "octets": 70599,
-   "sha256": "a8c1fc11661a34da602b6813e8b3cd1deb66605b402b231556a2f761326f11fa",
+   "octets": 70240,
+   "sha256": "210e2a5ec07cf349518586c7faf76a426536f73d6d6853c6c499d00416935ace",
    "fichier": "plus-applis/xmvkq4zed/zf-sj-prepa-ped-j1-idesfm.json",
    "codage": "brut"
   },
@@ -17126,8 +17126,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zg-sj-prepa-chir-j2-ide",
-   "octets": 106143,
-   "sha256": "8bf215ef7b7d965eb6d8df2c7b2ff694e4b4e791fabbc6467f22773b3d520643",
+   "octets": 105973,
+   "sha256": "1b2efbdafe752251a805988f8528d2ebd98537b6c93ffd56fe6eb2286ecd74f5",
    "fichier": "plus-applis/xmvkq4zed/zg-sj-prepa-chir-j2-ide.json",
    "codage": "brut"
   },
@@ -17139,8 +17139,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zh-sj-prepa-med-j3-ide",
-   "octets": 62932,
-   "sha256": "80ba5e7945d442b7f291d8c2727b7c1146c7e4ef1a70db3d4a2491d93f087970",
+   "octets": 62518,
+   "sha256": "1d276e77316e0ec896854a107e14727d19661545c34f1089a5f9203975aca9c5",
    "fichier": "plus-applis/xmvkq4zed/zh-sj-prepa-med-j3-ide.json",
    "codage": "brut"
   },
@@ -17152,8 +17152,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zi-sj-prepa-chir-j3-ide",
-   "octets": 80090,
-   "sha256": "37bf19623940f580b23622ee38d55e538c639aa7ed38a158b2fa271a9d1eb813",
+   "octets": 79957,
+   "sha256": "8e7f0935f334d03793a85e6d2cac6405397755b71e0e608b3375a96e55dd84e7",
    "fichier": "plus-applis/xmvkq4zed/zi-sj-prepa-chir-j3-ide.json",
    "codage": "brut"
   },
@@ -17165,8 +17165,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zj-sj-prepa-sp-j3-idesfm",
-   "octets": 101598,
-   "sha256": "30559f8713bc6dfe0621b2a226c168c5ea58d9353f67172db12268d89120e8d2",
+   "octets": 101549,
+   "sha256": "5f4dda399ffa2f03332c11259c2f58aaad95e8ba372a5e4d320cdb39c60af5d3",
    "fichier": "plus-applis/xmvkq4zed/zj-sj-prepa-sp-j3-idesfm.json",
    "codage": "brut"
   },
@@ -17178,8 +17178,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zk-sj-prepa-ped-j3-idesfm",
-   "octets": 73359,
-   "sha256": "8aa7001d040b2d3f1d4c4fdcd24a5aaa1f01cda43ed6e32fb78a37e3b4d8c213",
+   "octets": 73240,
+   "sha256": "81a24a519ab62f9e181cc58089ff7494456415bdf30d257da41cab919652a7d7",
    "fichier": "plus-applis/xmvkq4zed/zk-sj-prepa-ped-j3-idesfm.json",
    "codage": "brut"
   },
@@ -17191,8 +17191,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zl-sj-prepa-med-j4-ide",
-   "octets": 69193,
-   "sha256": "8b7f853d2dbaecfefea118279b5d67b0a69845a8bb1d0472a8c9f9de0be8de9b",
+   "octets": 68619,
+   "sha256": "a8dd009c9a0fb671824a1b60a9e2d4ce9e161aff4ad0d05aea8613ed0d0cfb06",
    "fichier": "plus-applis/xmvkq4zed/zl-sj-prepa-med-j4-ide.json",
    "codage": "brut"
   },
@@ -17204,8 +17204,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zm-sj-prepa-chir-j4-ide",
-   "octets": 97774,
-   "sha256": "02309fca41c5bc4ed49008d3c115ab3ffef6cbe162e42bc41d44ec75e205ef81",
+   "octets": 97413,
+   "sha256": "ec5a3ad28b51b411ca9c9b24673c704c13904e8fe271f1a38f57f28d6c732ed5",
    "fichier": "plus-applis/xmvkq4zed/zm-sj-prepa-chir-j4-ide.json",
    "codage": "brut"
   },
@@ -17217,8 +17217,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zn-sj-prepa-sp-j4-idesfm",
-   "octets": 62636,
-   "sha256": "8bdb474b4deb6d3279c7dda464f52785c0dd021a9e9e715a0b55efdbf5a48a18",
+   "octets": 61015,
+   "sha256": "b118686c8d29d413a6ef900d0989ce1d04ed09e587dde5221247127f34eeed92",
    "fichier": "plus-applis/xmvkq4zed/zn-sj-prepa-sp-j4-idesfm.json",
    "codage": "brut"
   },
@@ -17256,8 +17256,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zq-sj-prepa-ssrpf-j3-sf3",
-   "octets": 86235,
-   "sha256": "d019252743627ce082ab59c4ac9b58aceb9940f968daea733031f0ecff4d780b",
+   "octets": 86141,
+   "sha256": "32519b6efd878ef37ae44d1933931404ef527d68c11a6a8b6ac203365eaf1be3",
    "fichier": "plus-applis/xmvkq4zed/zq-sj-prepa-ssrpf-j3-sf3.json",
    "codage": "brut"
   },
@@ -17269,8 +17269,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zr-sj-prepa-gyneco-j4-sf3",
-   "octets": 86884,
-   "sha256": "4c0c1bdd4f228cb48fae2207ab35c1d7d42c76207d390046db8f6b0a451a95cb",
+   "octets": 86603,
+   "sha256": "4330927cddb9bb7d7de2ddbfef624b20059640e8b72c654f98e289726cb82673",
    "fichier": "plus-applis/xmvkq4zed/zr-sj-prepa-gyneco-j4-sf3.json",
    "codage": "brut"
   },
@@ -17295,8 +17295,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zt-sj-prepa-chir-j5-ide",
-   "octets": 88654,
-   "sha256": "3425b7da16a406de5488ebb191a7f552beb97aeeab44d1cfa34af1e8ac56ff18",
+   "octets": 88150,
+   "sha256": "7a168210a427c3def4c5a14c7ea2e7ddd0a597989631422f8519e6a59d99dcc7",
    "fichier": "plus-applis/xmvkq4zed/zt-sj-prepa-chir-j5-ide.json",
    "codage": "brut"
   },
@@ -17308,8 +17308,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zu-sj-prepa-gyneco-j5-sfm",
-   "octets": 78725,
-   "sha256": "5d11f3db272e05ddd87b466616a260bc60d46918d91c32aac50713aff0d3a3dc",
+   "octets": 78676,
+   "sha256": "b0c64ea4370c640b124e61cd3ed1d24180bd0320bce1db9133cbd7abb1898343",
    "fichier": "plus-applis/xmvkq4zed/zu-sj-prepa-gyneco-j5-sfm.json",
    "codage": "brut"
   },
@@ -17321,8 +17321,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zv-sj-prepa-med-j5-ide3",
-   "octets": 62224,
-   "sha256": "cbdc4c1b7c95736ebb10243b1df27b0cb37adcbebe79fd0976cb9a566d447762",
+   "octets": 61657,
+   "sha256": "c7b80daadbc4b0eda967d3b94c443763dc5a674983b68b1cdbec2b9031e163f8",
    "fichier": "plus-applis/xmvkq4zed/zv-sj-prepa-med-j5-ide3.json",
    "codage": "brut"
   },
@@ -17334,8 +17334,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zw-sj-prepa-ped-j5-idesfm",
-   "octets": 77498,
-   "sha256": "fbb83c29020cd01b50f93fb19c4d8626647d604918f6fd0e317bab744bb1ebc2",
+   "octets": 77074,
+   "sha256": "246e9fa2f54725de3319c84e570dfdac890588c1ee44151aca35abfb8b2e178d",
    "fichier": "plus-applis/xmvkq4zed/zw-sj-prepa-ped-j5-idesfm.json",
    "codage": "brut"
   },
@@ -17360,8 +17360,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zy-sj-prepa-ssrpf-j5-sfm",
-   "octets": 87495,
-   "sha256": "da1332e3c535991448514c6d10d4ced8ba561f4a25ea14bc0665434068381ac1",
+   "octets": 86670,
+   "sha256": "9b655fd87bf08290355b3d4cf25d984026d2ed360f22af2e23ec3282a9151a48",
    "fichier": "plus-applis/xmvkq4zed/zy-sj-prepa-ssrpf-j5-sfm.json",
    "codage": "brut"
   },
@@ -17373,8 +17373,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zza-sj-prepa-med-j6-ide3",
-   "octets": 63036,
-   "sha256": "2f9d015ea68a26334b4db6919c59893c848515c98fd4a0c1be92dc8cbe3b77d7",
+   "octets": 62469,
+   "sha256": "5c7f832f653aa0e09ded3e21daa4572fcd553171f820d181e3690ed6f867be83",
    "fichier": "plus-applis/xmvkq4zed/zza-sj-prepa-med-j6-ide3.json",
    "codage": "brut"
   },
@@ -17399,8 +17399,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzc-sj-prepa-ped-j6-idesfm",
-   "octets": 73227,
-   "sha256": "261903ef345cb9a540eeee9b313c2fd16dadb5c09349b7cf4c43ee5019959db0",
+   "octets": 73009,
+   "sha256": "08fb1c1a5dacbdb8a85ef7c130c6dee12762e5d939e5ec070e6e523e5ec03247",
    "fichier": "plus-applis/xmvkq4zed/zzc-sj-prepa-ped-j6-idesfm.json",
    "codage": "brut"
   },
@@ -17412,8 +17412,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzd-sj-prepa-chir-j6-ide",
-   "octets": 84658,
-   "sha256": "b750a4fddc09fc9987412312e979e79cb593368c451df592dc802e303b860ffb",
+   "octets": 84177,
+   "sha256": "fc24f61206d76017176e6baab63983bebf80d6294b9f913e076c0f2f4a90e326",
    "fichier": "plus-applis/xmvkq4zed/zzd-sj-prepa-chir-j6-ide.json",
    "codage": "brut"
   },
@@ -17438,8 +17438,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzf-sj-prepa-ssrpf-j6-sf3",
-   "octets": 66101,
-   "sha256": "a2f244a4746cace9cf8d669c029f90e49163d20e7ad925271b32003fe88f8e4b",
+   "octets": 65241,
+   "sha256": "daeb066d2f68b1fefe37d24fdc1d1d39119dd3163240c7f1612d83e91ccefcc0",
    "fichier": "plus-applis/xmvkq4zed/zzf-sj-prepa-ssrpf-j6-sf3.json",
    "codage": "brut"
   },
@@ -17451,8 +17451,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzg-sj-prepa-med-j10-sf3",
-   "octets": 94852,
-   "sha256": "ad97e6c25c073a82c7074c9159cf887e0666be857f7b3774534351aa75be7d85",
+   "octets": 93746,
+   "sha256": "a95c42a9c6210a80363f6a1a343eabcbff5b8839ca815f9454536f10c1126b96",
    "fichier": "plus-applis/xmvkq4zed/zzg-sj-prepa-med-j10-sf3.json",
    "codage": "brut"
   },
@@ -17477,8 +17477,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzi-sj-prepa-ssrpf-j7-sf3",
-   "octets": 75903,
-   "sha256": "38a87cdcd9d9c9578e40f9c3251eaf33a4c24f9ad3f84440cf6633773c17f0a3",
+   "octets": 75781,
+   "sha256": "e049f4762e0d10ee06f0b1518b992f9f10609c2b8994a7adcde10da686969be2",
    "fichier": "plus-applis/xmvkq4zed/zzi-sj-prepa-ssrpf-j7-sf3.json",
    "codage": "brut"
   },
@@ -17503,8 +17503,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzk-sj-prepa-ped-j7-sf3",
-   "octets": 70230,
-   "sha256": "1ac9032bb32bd68288816dab7a96f630fde47ef9f953c0126bf20582474265ac",
+   "octets": 69914,
+   "sha256": "dfd78b5240fdf518427e1f7b5f47933acbf688d9299e77d41af3df2ff4574121",
    "fichier": "plus-applis/xmvkq4zed/zzk-sj-prepa-ped-j7-sf3.json",
    "codage": "brut"
   },
@@ -17516,8 +17516,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzl-sj-prepa-ped-j8-idesfm",
-   "octets": 67375,
-   "sha256": "fbf0d753a194b52917c95c1bf02ade1dee5a9e2ea4d48fefdf7c83e5f27a5819",
+   "octets": 67221,
+   "sha256": "011222b68402c419b745fce2cb1dea6ff9d9a8b0d5cd5b0c6ffd549f73c31fd5",
    "fichier": "plus-applis/xmvkq4zed/zzl-sj-prepa-ped-j8-idesfm.json",
    "codage": "brut"
   },
@@ -17581,8 +17581,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzq-sj-prepa-ped-j9-idesfm",
-   "octets": 76326,
-   "sha256": "63648858ffc1f8026acd2f39ca22d1cdf9dd797f690d255e924b6652f6a13c28",
+   "octets": 76094,
+   "sha256": "efdfb6d8d6b55a08ad709c10202213200ed42416f6aaeecffa25cc8307e6b963",
    "fichier": "plus-applis/xmvkq4zed/zzq-sj-prepa-ped-j9-idesfm.json",
    "codage": "brut"
   },
@@ -17607,8 +17607,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzs-sj-prepa-med-j7-ide3",
-   "octets": 87071,
-   "sha256": "ad2706afc91c7a2466e950c1a616da8c88a175a0ed4f465fa5d6077f1e2eb69e",
+   "octets": 86272,
+   "sha256": "e87c8709a7927f7313ecc90ebc0b8ddcc9120e0060ad7055e6db3b0be4e76027",
    "fichier": "plus-applis/xmvkq4zed/zzs-sj-prepa-med-j7-ide3.json",
    "codage": "brut"
   },
@@ -17620,8 +17620,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzt-sj-prepa-med-j8-ide3",
-   "octets": 74194,
-   "sha256": "dbbf12d3e259744d647adfe43e59b2bb306e008eea9ad1cf79471db691937a95",
+   "octets": 73551,
+   "sha256": "5b1afb898f72652824380d3dc5b74f7911bedbdb6bb3b5c94e430767d1cc6e0f",
    "fichier": "plus-applis/xmvkq4zed/zzt-sj-prepa-med-j8-ide3.json",
    "codage": "brut"
   },
@@ -17633,8 +17633,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzu-sj-prepa-med-j9-idesfm",
-   "octets": 62631,
-   "sha256": "2d94059e69010f04139e788639732a45269ad42b23c2937f5fe9ead1aacf0518",
+   "octets": 62019,
+   "sha256": "061239c49488007ea726f293629b0e66da227a5e2e8e6d2550ea18012ec1166e",
    "fichier": "plus-applis/xmvkq4zed/zzu-sj-prepa-med-j9-idesfm.json",
    "codage": "brut"
   },
@@ -17646,8 +17646,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzv-sj-prepa-chir-j9-ide3",
-   "octets": 99693,
-   "sha256": "8298290f1d0e17d2d70eb7b1f573525488656c041ebb593209754e1d8dde908a",
+   "octets": 99300,
+   "sha256": "917ffd8be5b87b043da3e4dcf2adda9e4e61fdb88a57797f2d21736f8c8c0ad3",
    "fichier": "plus-applis/xmvkq4zed/zzv-sj-prepa-chir-j9-ide3.json",
    "codage": "brut"
   },
@@ -17659,8 +17659,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzw-deb2-2026-agboville-med",
-   "octets": 96503,
-   "sha256": "6ac4648517e30eb678d12f0701f1d152a7cfeb9284cdb2af83c7efcfe08a0ab2",
+   "octets": 95335,
+   "sha256": "732d84f7b3c35303549b49ab3d3809c4a9c9a5f4678d863092a8b57450f899d0",
    "fichier": "plus-applis/xmvkq4zed/zzw-deb2-2026-agboville-med.json",
    "codage": "brut"
   },
@@ -17672,8 +17672,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzx-sj-prepa-med-j10-sf3-q57",
-   "octets": 3272,
-   "sha256": "508db9110c2fc09f3e0d6cdda9f715119430fefcb9420dfb440c41578694c4f1",
+   "octets": 3210,
+   "sha256": "f9db195dccb5e5acd91326ad82e96326148044beb810a9fb21801f7f07315932",
    "fichier": "plus-applis/xmvkq4zed/zzx-sj-prepa-med-j10-sf3-q57.json",
    "codage": "brut"
   },

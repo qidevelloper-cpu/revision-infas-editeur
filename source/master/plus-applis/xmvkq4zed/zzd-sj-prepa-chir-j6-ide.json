@@ -204,7 +204,7 @@
         "D",
         "E"
        ],
-       "explanation": "Le sondage urinaire est indiqué dans la rétention d'urines (souvent par hypertrophie bénigne de la prostate) et dans l'incontinence. On ne sonde pas devant une infection urinaire (risque d'aggravation) ; une douleur sus-pubienne n'est pas en soi une indication. (explication hors cours du projet) en partie.\n\nSource : Cours de chirurgie traumatique et digestif.pptx, Rétention urinaire ; Traumatologie Complet-2.pdf, 8.2.4.1.9 (sonde si incontinence) IV. ÉTUDE DE CAS N°2",
+       "explanation": "Le sondage urinaire est indiqué dans la rétention d'urines (souvent par hypertrophie bénigne de la prostate) et dans l'incontinence. On ne sonde pas devant une infection urinaire (risque d'aggravation) ; une douleur sus-pubienne n'est pas en soi une indication..\n\nSource : Cours de chirurgie traumatique et digestif.pptx, Rétention urinaire ; Traumatologie Complet-2.pdf, 8.2.4.1.9 (sonde si incontinence) IV. ÉTUDE DE CAS N°2",
        "sourceDoc": "Préparation D.E (J) · Chirurgie · Prépa D.E J6 (IDE)",
        "sourceFile": "J6_Chirurgie_IDE_corrige_explique.pdf",
        "sourcePage": null
@@ -247,7 +247,7 @@
         "A",
         "E"
        ],
-       "explanation": "Le cours impose de « respecter rigoureusement les règles d'asepsie » lors du drainage vésical : cela passe par l'hygiène des mains du soignant (ou de son aide) et la toilette du méat, de la région génitale et périnéale avant la pose. Les autres propositions (prévention d'escarres, réfection du lit, douche du praticien) ne font pas partie de la préparation immédiate du sondage.\n\nSource : licence 2 ide.pdf, Rétention urinaire, 4. Traitement (N.B. asepsie, p. 174) — détail des gestes : explication en partie hors cours du projet",
+       "explanation": "Le cours impose de « respecter rigoureusement les règles d'asepsie » lors du drainage vésical : cela passe par l'hygiène des mains du soignant (ou de son aide) et la toilette du méat, de la région génitale et périnéale avant la pose. Les autres propositions (prévention d'escarres, réfection du lit, douche du praticien) ne font pas partie de la préparation immédiate du sondage.\n\nSource : licence 2 ide.pdf, Rétention urinaire, 4. Traitement (N.B. asepsie, p. 174)",
        "sourceDoc": "Préparation D.E (J) · Chirurgie · Prépa D.E J6 (IDE)",
        "sourceFile": "J6_Chirurgie_IDE_corrige_explique.pdf",
        "sourcePage": null
@@ -324,7 +324,7 @@
         "C",
         "D"
        ],
-       "explanation": "Le haut appareil urinaire comprend les reins (qui sécrètent l'urine) et les uretères (qui la conduisent vers la vessie). Vessie et urètre forment le bas appareil ; la prostate est une glande génitale. Le cours parle du « retentissement sur le haut appareil (distension des cavités, insuffisance rénale) ».\n\nSource : ANATOMIE LIVRE 2023-2024 OK.pdf, Chap. VI Appareil urinaire (p. 85) ; licence 2 ide.pdf, Rétention chronique, 2.2 (p. 171) — la répartition haut/bas est en partie hors cours du projet",
+       "explanation": "Le haut appareil urinaire comprend les reins (qui sécrètent l'urine) et les uretères (qui la conduisent vers la vessie). Vessie et urètre forment le bas appareil ; la prostate est une glande génitale. Le cours parle du « retentissement sur le haut appareil (distension des cavités, insuffisance rénale) ».\n\nSource : ANATOMIE LIVRE 2023-2024 OK.pdf, Chap. VI Appareil urinaire (p. 85) ; licence 2 ide.pdf, Rétention chronique, 2.2 (p. 171)",
        "sourceDoc": "Préparation D.E (J) · Chirurgie · Prépa D.E J6 (IDE)",
        "sourceFile": "J6_Chirurgie_IDE_corrige_explique.pdf",
        "sourcePage": null
@@ -401,7 +401,7 @@
        "answerLetters": [
         "C"
        ],
-       "explanation": "L'urine normale est habituellement de couleur jaune (pigment : l'urochrome) ; fraîchement émise, elle est claire et limpide. Une urine trouble évoque une anomalie (infection, dépôts).\n\nSource : ANATOMIE LIVRE 2023-2024 OK.pdf, Physiologie de l'appareil urinaire, caractéristiques physiques (p. 91) — « pâle, clair, limpide » : précision hors cours du projet",
+       "explanation": "L'urine normale est habituellement de couleur jaune (pigment : l'urochrome) ; fraîchement émise, elle est claire et limpide. Une urine trouble évoque une anomalie (infection, dépôts).\n\nSource : ANATOMIE LIVRE 2023-2024 OK.pdf, Physiologie de l'appareil urinaire, caractéristiques physiques (p. 91)",
        "sourceDoc": "Préparation D.E (J) · Chirurgie · Prépa D.E J6 (IDE)",
        "sourceFile": "J6_Chirurgie_IDE_corrige_explique.pdf",
        "sourcePage": null
@@ -469,7 +469,7 @@
        "answerLetters": [
         "B"
        ],
-       "explanation": "L'anurie est l'absence (ou quasi-absence) d'émission d'urines par arrêt de leur production. Une petite quantité d'urine correspond à l'oligurie ; une grande quantité à la polyurie.\n\nSource : (explication hors cours du projet) — le cours de sémiologie emploie le terme « anurie » dans les complications des brûlures, sans le définir.",
+       "explanation": "L'anurie est l'absence (ou quasi-absence) d'émission d'urines par arrêt de leur production. Une petite quantité d'urine correspond à l'oligurie ; une grande quantité à la polyurie.\n\nSource : le cours de sémiologie emploie le terme « anurie » dans les complications des brûlures, sans le définir.",
        "sourceDoc": "Préparation D.E (J) · Chirurgie · Prépa D.E J6 (IDE)",
        "sourceFile": "J6_Chirurgie_IDE_corrige_explique.pdf",
        "sourcePage": null
@@ -1286,7 +1286,7 @@
        "answerLetters": [
         "D"
        ],
-       "explanation": "La phlyctène est une protection naturelle de la surface brûlée : on ne la perce pas systématiquement, on ne l'arrache pas et on n'y met pas d'alcool ; on la protège (pansement propre) pour limiter le risque d'infection.\n\nSource : (explication en partie hors cours du projet)",
+       "explanation": "La phlyctène est une protection naturelle de la surface brûlée : on ne la perce pas systématiquement, on ne l'arrache pas et on n'y met pas d'alcool ; on la protège (pansement propre) pour limiter le risque d'infection.",
        "sourceDoc": "Préparation D.E (J) · Chirurgie · Prépa D.E J6 (IDE)",
        "sourceFile": "J6_Chirurgie_IDE_corrige_explique.pdf",
        "sourcePage": null,
@@ -1443,7 +1443,7 @@
        "answerLetters": [
         "A"
        ],
-       "explanation": "La localisation habituelle de l'appendice est la fosse iliaque droite. Le cours cite l'« appendicite à gauche » parmi les formes topographiques ; elle s'observe notamment en cas de situs inversus (inversion complète des viscères), d'où l'affirmation retenue. Remarque : Une appendicite à gauche peut aussi venir d'un cæcum mobile ou d'un appendice long ; le cours ne cite pas le terme « situs inversus ».\n\nSource : licence 2 ide.pdf, Appendicite, Formes topographiques (p. 116) — le lien avec le situs inversus est hors cours du projet",
+       "explanation": "La localisation habituelle de l'appendice est la fosse iliaque droite. Le cours cite l'« appendicite à gauche » parmi les formes topographiques ; elle s'observe notamment en cas de situs inversus (inversion complète des viscères), d'où l'affirmation retenue. Remarque : Une appendicite à gauche peut aussi venir d'un cæcum mobile ou d'un appendice long ; le cours ne cite pas le terme « situs inversus ».\n\nSource : licence 2 ide.pdf, Appendicite, Formes topographiques (p. 116)",
        "sourceDoc": "Préparation D.E (J) · Chirurgie · Prépa D.E J6 (IDE)",
        "sourceFile": "J6_Chirurgie_IDE_corrige_explique.pdf",
        "sourcePage": null,
@@ -1715,7 +1715,7 @@
        "answerLetters": [
         "B"
        ],
-       "explanation": "Faux : l'absence de douleur n'élimine pas une lésion grave. Même sans signe de souffrance cardio-respiratoire (simple contusion), le cours impose de surveiller le patient car des complications peuvent apparaître ; un blessé peut d'ailleurs être inconscient ou avoir d'autres lésions qui masquent la douleur.\n\nSource : licence 2 ide.pdf, Traumatisme du thorax, 2.2.1 (p. 10) — en partie hors cours du projet",
+       "explanation": "Faux : l'absence de douleur n'élimine pas une lésion grave. Même sans signe de souffrance cardio-respiratoire (simple contusion), le cours impose de surveiller le patient car des complications peuvent apparaître ; un blessé peut d'ailleurs être inconscient ou avoir d'autres lésions qui masquent la douleur.\n\nSource : licence 2 ide.pdf, Traumatisme du thorax, 2.2.1 (p. 10)",
        "sourceDoc": "Préparation D.E (J) · Chirurgie · Prépa D.E J6 (IDE)",
        "sourceFile": "J6_Chirurgie_IDE_corrige_explique.pdf",
        "sourcePage": null
@@ -1926,7 +1926,7 @@
        "answerLetters": [
         "B"
        ],
-       "explanation": "Faux : l'embarrure (enfoncement d'un fragment osseux) n'est qu'un type de lésion possible ; une fracture du crâne peut être une simple fissure (fracture linéaire) sans enfoncement.\n\nSource : NEUROCHIRURGIE L3.pptx, Traumatismes crâniens — explication en partie hors cours du projet",
+       "explanation": "Faux : l'embarrure (enfoncement d'un fragment osseux) n'est qu'un type de lésion possible ; une fracture du crâne peut être une simple fissure (fracture linéaire) sans enfoncement.\n\nSource : NEUROCHIRURGIE L3.pptx, Traumatismes crâniens",
        "sourceDoc": "Préparation D.E (J) · Chirurgie · Prépa D.E J6 (IDE)",
        "sourceFile": "J6_Chirurgie_IDE_corrige_explique.pdf",
        "sourcePage": null

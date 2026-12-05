@@ -1161,7 +1161,7 @@
         "E",
         "F"
        ],
-       "explanation": "En l'absence de l'infirmier, le stagiaire peut réaliser des actes simples et sans risque : préparation physique du malade, prélèvement sanguin prescrit et préparation de la chambre. La pose de sonde nasogastrique et de voie veineuse demande l'infirmier. Remarque : Le prélèvement sanguin est coché ici et la voie veineuse à la question 26 : les deux questions ne portent pas sur le même moment (avant / après l'arrivée de l'infirmier). (explication hors cours du projet)",
+       "explanation": "En l'absence de l'infirmier, le stagiaire peut réaliser des actes simples et sans risque : préparation physique du malade, prélèvement sanguin prescrit et préparation de la chambre. La pose de sonde nasogastrique et de voie veineuse demande l'infirmier. Remarque : Le prélèvement sanguin est coché ici et la voie veineuse à la question 26 : les deux questions ne portent pas sur le même moment (avant / après l'arrivée de l'infirmier).",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J2 Chirurgie)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null
@@ -1830,7 +1830,7 @@
        "answerLetters": [
         "B"
        ],
-       "explanation": "Salle de réveil → malade (A-2) ; salle d'eau, où se fait le lavage chirurgical des mains → chirurgien (B-3) ; salle de stérilisation, où le panseur prépare le matériel → panseur (C-1). Les autres associations attribuent un même destinataire à deux locaux ou inversent les rôles. (explication hors cours du projet)",
+       "explanation": "Salle de réveil → malade (A-2) ; salle d'eau, où se fait le lavage chirurgical des mains → chirurgien (B-3) ; salle de stérilisation, où le panseur prépare le matériel → panseur (C-1). Les autres associations attribuent un même destinataire à deux locaux ou inversent les rôles.",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J2 Chirurgie)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null
@@ -1996,7 +1996,7 @@
         "A",
         "B"
        ],
-       "explanation": "Dans un établissement de premier contact, avant évacuation, l'infirmier peut poser une sonde nasogastrique (décompression digestive) et effectuer la prémédication prescrite. La préparation du champ opératoire se fait dans le service qui opère. Remarque : La prémédication n'est pas citée dans les cours du projet pour ce contexte (partie hors cours du projet).\n\nSource : licence 2 ide (Prise en charge infirmière des pathologies chirurgicales L2), Occlusions intestinales aiguës, p. 121-128 ; Cours de chirurgie traumatique et digestif, diapos 223-231 (gestes d'urgence : sonde gastroduodénale en aspiration)",
+       "explanation": "Dans un établissement de premier contact, avant évacuation, l'infirmier peut poser une sonde nasogastrique (décompression digestive) et effectuer la prémédication prescrite. La préparation du champ opératoire se fait dans le service qui opère. Remarque : La prémédication n'est pas citée dans les cours du projet pour ce contexte.\n\nSource : licence 2 ide (Prise en charge infirmière des pathologies chirurgicales L2), Occlusions intestinales aiguës, p. 121-128 ; Cours de chirurgie traumatique et digestif, diapos 223-231 (gestes d'urgence : sonde gastroduodénale en aspiration)",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J2 Chirurgie)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null,
@@ -2065,7 +2065,7 @@
        "answerLetters": [
         "B"
        ],
-       "explanation": "Faux. Le lavement baryté est contre-indiqué en cas de perforation intestinale : la baryte passerait dans le péritoine et provoquerait une péritonite grave. Le cours le présente comme l'examen qui précise le siège d'un obstacle colique, pas comme un examen de la perforation. (explication hors cours du projet)",
+       "explanation": "Faux. Le lavement baryté est contre-indiqué en cas de perforation intestinale : la baryte passerait dans le péritoine et provoquerait une péritonite grave. Le cours le présente comme l'examen qui précise le siège d'un obstacle colique, pas comme un examen de la perforation.",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J2 Chirurgie)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null
@@ -2305,7 +2305,7 @@
        "answerLetters": [
         "A"
        ],
-       "explanation": "Vrai. Le colostomisé doit apprendre à faire lui-même ses soins de stomie (changement de poche, soins de la peau, alimentation) : le soin a un caractère éducatif, ce qui justifie le besoin d'apprendre. (explication hors cours du projet)",
+       "explanation": "Vrai. Le colostomisé doit apprendre à faire lui-même ses soins de stomie (changement de poche, soins de la peau, alimentation) : le soin a un caractère éducatif, ce qui justifie le besoin d'apprendre.",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J2 Chirurgie)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null

@@ -219,7 +219,7 @@
        "answerLetters": [
         "B"
        ],
-       "explanation": "Poids = IMC × taille² = 17,30 × (1,70)² = 17,30 × 2,89 ≈ 50 kg. (explication hors cours du projet : calcul)\n\nSource : Calcul de l'IMC (poids / taille²)",
+       "explanation": "Poids = IMC × taille² = 17,30 × (1,70)² = 17,30 × 2,89 ≈ 50 kg.\n\nSource : Calcul de l'IMC (poids / taille²)",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J3 Médecine)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null
@@ -262,7 +262,7 @@
         "B",
         "D"
        ],
-       "explanation": "M. Sangaré a 40 °C de fièvre : le besoin de maintenir la température du corps dans les limites de la normale est perturbé en priorité. Très affaibli, il est exposé aux chutes et aux complications : besoin d'éviter les dangers. Le refus de manger est réel mais secondaire face à ces deux urgences.\n\nSource : Modèle de V. Henderson (explication en partie hors cours du projet)",
+       "explanation": "M. Sangaré a 40 °C de fièvre : le besoin de maintenir la température du corps dans les limites de la normale est perturbé en priorité. Très affaibli, il est exposé aux chutes et aux complications : besoin d'éviter les dangers. Le refus de manger est réel mais secondaire face à ces deux urgences.\n\nSource : Modèle de V. Henderson",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J3 Médecine)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null
@@ -475,7 +475,7 @@
        "answerLetters": [
         "B"
        ],
-       "explanation": "Selon l'approche actuelle « tester et traiter », toute personne dépistée positive est mise sous TARV sans attendre le bilan initial, qui est réalisé en parallèle (il n'est pas facultatif). Les cas d'étude du cours montrent une mise sous TARV le jour même du dépistage.\n\nSource : Documents de révision L3 Médecine, étude de cas (mère mise sous TARV le jour du dépistage) ; complément hors cours du projet",
+       "explanation": "Selon l'approche actuelle « tester et traiter », toute personne dépistée positive est mise sous TARV sans attendre le bilan initial, qui est réalisé en parallèle (il n'est pas facultatif). Les cas d'étude du cours montrent une mise sous TARV le jour même du dépistage.\n\nSource : Documents de révision L3 Médecine, étude de cas (mère mise sous TARV le jour du dépistage)",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J3 Médecine)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null
@@ -647,7 +647,7 @@
        "answerLetters": [
         "A"
        ],
-       "explanation": "Chez le nourrisson infecté mis sous TARV, la charge virale est contrôlée de façon rapprochée, tous les 3 mois au cours du premier semestre, pour vérifier rapidement l'efficacité du traitement. (explication hors cours du projet)\n\nSource : Aucun passage trouvé dans les cours du projet",
+       "explanation": "Chez le nourrisson infecté mis sous TARV, la charge virale est contrôlée de façon rapprochée, tous les 3 mois au cours du premier semestre, pour vérifier rapidement l'efficacité du traitement.\n\nSource : Aucun passage trouvé dans les cours du projet",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J3 Médecine)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null
@@ -853,7 +853,7 @@
        "answerLetters": [
         "C"
        ],
-       "explanation": "10 mg dans 2 ml, soit 5 mg/ml. Volume = 3,5 mg ÷ 5 mg/ml = 0,7 ml. (explication hors cours du projet : calcul)\n\nSource : Calcul de dose (règle de trois)",
+       "explanation": "10 mg dans 2 ml, soit 5 mg/ml. Volume = 3,5 mg ÷ 5 mg/ml = 0,7 ml.\n\nSource : Calcul de dose (règle de trois)",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J3 Médecine)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null
@@ -973,7 +973,7 @@
         "A",
         "D"
        ],
-       "explanation": "La correction nationale de la Prépa DE (les J) retient 1,26 g/l et 11 mmol/l. (explication hors cours du projet) Remarque : 1,26 g/l correspond à environ 7 mmol/l, et non à 11 mmol/l : les deux valeurs cochées ne sont pas équivalentes. Dans les tables usuelles, une HbA1c de 7 % correspond à une glycémie moyenne d'environ 1,54 g/l (8,6 mmol/l). Question à revoir.\n\nSource : Aucun tableau de correspondance HbA1c/glycémie dans les cours du projet",
+       "explanation": "La correction nationale de la Prépa DE (les J) retient 1,26 g/l et 11 mmol/l.Remarque : 1,26 g/l correspond à environ 7 mmol/l, et non à 11 mmol/l : les deux valeurs cochées ne sont pas équivalentes. Dans les tables usuelles, une HbA1c de 7 % correspond à une glycémie moyenne d'environ 1,54 g/l (8,6 mmol/l). Question à revoir.\n\nSource : Aucun tableau de correspondance HbA1c/glycémie dans les cours du projet",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J3 Médecine)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null
@@ -1234,7 +1234,7 @@
        "answerLetters": [
         "B"
        ],
-       "explanation": "La pollakiurie porte sur la fréquence des mictions (mictions trop nombreuses), et non sur la quantité d'urine. (explication hors cours du projet)\n\nSource : Cours sur les adénomes de la prostate, signes fonctionnels (pollakiurie nocturne et/ou diurne) ; définition hors cours du projet",
+       "explanation": "La pollakiurie porte sur la fréquence des mictions (mictions trop nombreuses), et non sur la quantité d'urine.\n\nSource : Cours sur les adénomes de la prostate, signes fonctionnels (pollakiurie nocturne et/ou diurne)",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J3 Médecine)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null
@@ -1264,7 +1264,7 @@
        "answerLetters": [
         "B"
        ],
-       "explanation": "La correction nationale de la Prépa DE (les J) retient « Faux ». (explication hors cours du projet)\n\nSource : Documents de révision L3 Médecine, Diabète, QCM 1 : « Polyurie (excrétion excessive d'urine) »",
+       "explanation": "La correction nationale de la Prépa DE (les J) retient « Faux ».\n\nSource : Documents de révision L3 Médecine, Diabète, QCM 1 : « Polyurie (excrétion excessive d'urine) »",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J3 Médecine)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null,
@@ -1295,7 +1295,7 @@
        "answerLetters": [
         "B"
        ],
-       "explanation": "L'incontinence urinaire est une perte involontaire d'urine, à tout âge. L'énurésie est une forme particulière : miction involontaire, surtout nocturne, chez l'enfant après l'âge de la propreté. Les deux termes ne sont pas synonymes. (explication hors cours du projet)\n\nSource : Aucune définition trouvée dans les cours du projet",
+       "explanation": "L'incontinence urinaire est une perte involontaire d'urine, à tout âge. L'énurésie est une forme particulière : miction involontaire, surtout nocturne, chez l'enfant après l'âge de la propreté. Les deux termes ne sont pas synonymes.\n\nSource : Aucune définition trouvée dans les cours du projet",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J3 Médecine)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null
@@ -1355,7 +1355,7 @@
        "answerLetters": [
         "A"
        ],
-       "explanation": "Les corticoïdes figurent sur la liste des substances interdites en compétition (dopage) lorsqu'ils sont pris par voie générale sans justification médicale. (explication hors cours du projet)\n\nSource : Aucun passage trouvé dans les cours du projet",
+       "explanation": "Les corticoïdes figurent sur la liste des substances interdites en compétition (dopage) lorsqu'ils sont pris par voie générale sans justification médicale.\n\nSource : Aucun passage trouvé dans les cours du projet",
        "sourceDoc": "Révision J1 à J4 IDE/SFM — corrigé expliqué (J3 Médecine)",
        "sourceFile": "REVISION_J1_a_J4_IDE_SFM_Corrige_explique.docx",
        "sourcePage": null

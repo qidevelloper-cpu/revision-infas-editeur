@@ -254,7 +254,7 @@
        "answerLetters": [
         "D"
        ],
-       "explanation": "L'infection tardive (après J7) est due surtout à des germes de l'environnement (staphylocoques, bacilles Gram négatif) ; on utilise une céphalosporine de 3e génération associée à un aminoside. L'ampicilline + aminoside vise surtout les germes de l'infection précoce (streptocoque B, E. coli). Remarque : le module de néonatologie propose une trithérapie ampicilline + céfotaxime + gentamycine ; le choix « ceftriaxone + aminoside » relève de la pratique (explication partiellement hors cours du projet).\n\nSource : Module de néonatologie (Néonatalogie), Chapitre XII « Infections néonatales », Germes et Traitement",
+       "explanation": "L'infection tardive (après J7) est due surtout à des germes de l'environnement (staphylocoques, bacilles Gram négatif) ; on utilise une céphalosporine de 3e génération associée à un aminoside. L'ampicilline + aminoside vise surtout les germes de l'infection précoce (streptocoque B, E. coli). Remarque : le module de néonatologie propose une trithérapie ampicilline + céfotaxime + gentamycine ; le choix « ceftriaxone + aminoside » relève de la pratique.\n\nSource : Module de néonatologie (Néonatalogie), Chapitre XII « Infections néonatales », Germes et Traitement",
        "sourceDoc": "Préparation D.E (J) · Pédiatrie · Prépa D.E J7 (SF3)",
        "sourceFile": "J1_a_J10_SFM_IDE_fusionne_corrige_explique.pdf",
        "sourcePage": null,
@@ -636,7 +636,7 @@
        "answerLetters": [
         "C"
        ],
-       "explanation": "L'échographie du 1er trimestre sert à confirmer la grossesse, la dater et vérifier l'activité cardiaque de l'embryon ; la recherche des malformations se fait surtout au 2e trimestre et le RCIU au 3e trimestre. (explication hors cours du projet)",
+       "explanation": "L'échographie du 1er trimestre sert à confirmer la grossesse, la dater et vérifier l'activité cardiaque de l'embryon ; la recherche des malformations se fait surtout au 2e trimestre et le RCIU au 3e trimestre.",
        "sourceDoc": "Préparation D.E (J) · Pédiatrie · Prépa D.E J7 (SF3)",
        "sourceFile": "J1_a_J10_SFM_IDE_fusionne_corrige_explique.pdf",
        "sourcePage": null
@@ -1016,7 +1016,7 @@
        "answerLetters": [
         "B"
        ],
-       "explanation": "La maladie hémorragique est due à une carence en vitamine K1. Le lait maternel est pauvre en vitamine K, ce qui fait de l'allaitement exclusif un facteur favorisant ; c'est la race noire (et non blanche) qui est citée, ainsi que l'accouchement dystocique (et non facile). Remarque : le cours ne cite pas l'allaitement parmi les facteurs ; la pauvreté du lait maternel en vitamine K relève de connaissances générales (explication partiellement hors cours du projet). Remarque : dans le sujet, l'option C est coupée sur deux lignes ; elle a été réunie.\n\nSource : L'essentiel en pédiatrie tropicale (Dr Asse), « Maladie hémorragique du nouveau-né », Facteurs étiologiques",
+       "explanation": "La maladie hémorragique est due à une carence en vitamine K1. Le lait maternel est pauvre en vitamine K, ce qui fait de l'allaitement exclusif un facteur favorisant ; c'est la race noire (et non blanche) qui est citée, ainsi que l'accouchement dystocique (et non facile). Remarque : le cours ne cite pas l'allaitement parmi les facteurs ; la pauvreté du lait maternel en vitamine K relève de connaissances générales. Remarque : dans le sujet, l'option C est coupée sur deux lignes ; elle a été réunie.\n\nSource : L'essentiel en pédiatrie tropicale (Dr Asse), « Maladie hémorragique du nouveau-né », Facteurs étiologiques",
        "sourceDoc": "Préparation D.E (J) · Pédiatrie · Prépa D.E J7 (SF3)",
        "sourceFile": "J1_a_J10_SFM_IDE_fusionne_corrige_explique.pdf",
        "sourcePage": null,
@@ -1107,7 +1107,7 @@
        "answerLetters": [
         "A"
        ],
-       "explanation": "Vers 9 mois, le nourrisson imite les gestes : il fait « bravo » et « au revoir », pointe du doigt et a la pince pouce-index. (explication partiellement hors cours du projet)\n\nSource : L'essentiel en pédiatrie tropicale (Dr Asse), Annexes, « Principales étapes du développement psychomoteur »",
+       "explanation": "Vers 9 mois, le nourrisson imite les gestes : il fait « bravo » et « au revoir », pointe du doigt et a la pince pouce-index.\n\nSource : L'essentiel en pédiatrie tropicale (Dr Asse), Annexes, « Principales étapes du développement psychomoteur »",
        "sourceDoc": "Préparation D.E (J) · Pédiatrie · Prépa D.E J7 (SF3)",
        "sourceFile": "J1_a_J10_SFM_IDE_fusionne_corrige_explique.pdf",
        "sourcePage": null
@@ -1137,7 +1137,7 @@
        "answerLetters": [
         "A"
        ],
-       "explanation": "La correction nationale retient « Vrai » : l'échographie du 1er trimestre mesure la clarté nucale, qui sert au dépistage de la trisomie 21. (explication hors cours du projet) Remarque : la clarté nucale estime un risque ; le diagnostic de certitude de la trisomie nécessite un caryotype.",
+       "explanation": "La correction nationale retient « Vrai » : l'échographie du 1er trimestre mesure la clarté nucale, qui sert au dépistage de la trisomie 21.Remarque : la clarté nucale estime un risque ; le diagnostic de certitude de la trisomie nécessite un caryotype.",
        "sourceDoc": "Préparation D.E (J) · Pédiatrie · Prépa D.E J7 (SF3)",
        "sourceFile": "J1_a_J10_SFM_IDE_fusionne_corrige_explique.pdf",
        "sourcePage": null
@@ -1257,7 +1257,7 @@
        "answerLetters": [
         "A"
        ],
-       "explanation": "L'ictère néonatal est fréquent : il touche tous les prématurés et une grande partie des nouveau-nés à terme (environ 30 à 40 % ; le chiffre n'est pas lisible dans le texte du cours). (explication partiellement hors cours du projet)\n\nSource : L'essentiel en pédiatrie tropicale (Dr Asse), « Ictère du nouveau-né », Intérêt",
+       "explanation": "L'ictère néonatal est fréquent : il touche tous les prématurés et une grande partie des nouveau-nés à terme (environ 30 à 40 % ; le chiffre n'est pas lisible dans le texte du cours).\n\nSource : L'essentiel en pédiatrie tropicale (Dr Asse), « Ictère du nouveau-né », Intérêt",
        "sourceDoc": "Préparation D.E (J) · Pédiatrie · Prépa D.E J7 (SF3)",
        "sourceFile": "J1_a_J10_SFM_IDE_fusionne_corrige_explique.pdf",
        "sourcePage": null
@@ -1467,7 +1467,7 @@
        "answerLetters": [
         "B"
        ],
-       "explanation": "Au centre de santé, le paludisme simple se confirme au lit du malade par le test de diagnostic rapide (TDR). La goutte épaisse et le frottis sont des examens de laboratoire, pas des tests réalisés au lit. Faux. (explication partiellement hors cours du projet)\n\nSource : L'essentiel en pédiatrie tropicale (Dr Asse), « Paludisme de l'enfant », Examen para clinique",
+       "explanation": "Au centre de santé, le paludisme simple se confirme au lit du malade par le test de diagnostic rapide (TDR). La goutte épaisse et le frottis sont des examens de laboratoire, pas des tests réalisés au lit. Faux.\n\nSource : L'essentiel en pédiatrie tropicale (Dr Asse), « Paludisme de l'enfant », Examen para clinique",
        "sourceDoc": "Préparation D.E (J) · Pédiatrie · Prépa D.E J7 (SF3)",
        "sourceFile": "J1_a_J10_SFM_IDE_fusionne_corrige_explique.pdf",
        "sourcePage": null

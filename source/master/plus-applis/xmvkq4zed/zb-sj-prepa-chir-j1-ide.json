@@ -205,7 +205,7 @@
        "answerLetters": [
         "A"
        ],
-       "explanation": "Le signe de Rovsing (douleur en fosse iliaque droite à la palpation du flanc gauche) oriente vers l'appendicite. Le cours le cite parmi les signes de l'appendicite. (explication hors cours du projet) pour le caractère « pathognomonique ». Remarque : Le cours cite le signe de Rovsing sans le qualifier de pathognomonique.\n\nSource : Cours L2 IDE « Prise en charge infirmière des pathologies chirurgicales » (licence 2 ide.pdf), Appendicite aiguë, formes cliniques (Guinard, Rovsing, Blumberg)",
+       "explanation": "Le signe de Rovsing (douleur en fosse iliaque droite à la palpation du flanc gauche) oriente vers l'appendicite. Le cours le cite parmi les signes de l'appendicite.. Remarque : Le cours cite le signe de Rovsing sans le qualifier de pathognomonique.\n\nSource : Cours L2 IDE « Prise en charge infirmière des pathologies chirurgicales » (licence 2 ide.pdf), Appendicite aiguë, formes cliniques (Guinard, Rovsing, Blumberg)",
        "sourceDoc": "Préparation D.E (J) · J1 Chirurgie IDE",
        "sourceFile": "J1_CHIRURGIE_IDE_corrige_explique.pdf",
        "sourcePage": null
@@ -595,7 +595,7 @@
        "answerLetters": [
         "A"
        ],
-       "explanation": "L'hématome extradural est une collection de sang entre la dure-mère et la face interne de l'os du crâne. (explication hors cours du projet) pour la définition exacte ; le cours décrit l'intervalle libre et les signes.\n\nSource : Cours de chirurgie traumatique et digestif.pptx, Traumatismes crâniens, VI. Hématome extradural ; ANATOMIE LIVRE 2023-2024 OK.pdf (dure-mère accolée à l'os)",
+       "explanation": "L'hématome extradural est une collection de sang entre la dure-mère et la face interne de l'os du crâne.; le cours décrit l'intervalle libre et les signes.\n\nSource : Cours de chirurgie traumatique et digestif.pptx, Traumatismes crâniens, VI. Hématome extradural ; ANATOMIE LIVRE 2023-2024 OK.pdf (dure-mère accolée à l'os)",
        "sourceDoc": "Préparation D.E (J) · J1 Chirurgie IDE",
        "sourceFile": "J1_CHIRURGIE_IDE_corrige_explique.pdf",
        "sourcePage": null
@@ -1175,7 +1175,7 @@
         "A",
         "E"
        ],
-       "explanation": "Avant de poser la poche : faire le test de compatibilité (contrôle ultime) et s'assurer que le patient n'a pas un besoin urgent à satisfaire, car il restera longtemps perfusé. (explication hors cours du projet)\n\nSource : —",
+       "explanation": "Avant de poser la poche : faire le test de compatibilité (contrôle ultime) et s'assurer que le patient n'a pas un besoin urgent à satisfaire, car il restera longtemps perfusé.\n\nSource : —",
        "sourceDoc": "Préparation D.E (J) · J1 Chirurgie IDE",
        "sourceFile": "J1_CHIRURGIE_IDE_corrige_explique.pdf",
        "sourcePage": null
@@ -1784,7 +1784,7 @@
        "answerLetters": [
         "B"
        ],
-       "explanation": "Débit (gouttes/min) = volume (mL) × 20 gouttes / durée (min). Sur 24 heures (1 440 min) : 6 110 × 20 / 1 440 = 84,86 gouttes/minute. Remarque : Le calcul suppose une perfusion régulière sur 24 h. Le cours (règle d'Evans) indique que la moitié doit passer dans les 8 premières heures, ce qui donnerait un débit plus élevé au début.\n\nSource : COURS PATHOLOGIE CHIRURGICALE SEMIOLOGIE (L1 IDE-SF), chapitre Brûlures, p. 85-101 (5.3) ; formule du débit : (explication hors cours du projet)",
+       "explanation": "Débit (gouttes/min) = volume (mL) × 20 gouttes / durée (min). Sur 24 heures (1 440 min) : 6 110 × 20 / 1 440 = 84,86 gouttes/minute. Remarque : Le calcul suppose une perfusion régulière sur 24 h. Le cours (règle d'Evans) indique que la moitié doit passer dans les 8 premières heures, ce qui donnerait un débit plus élevé au début.\n\nSource : COURS PATHOLOGIE CHIRURGICALE SEMIOLOGIE (L1 IDE-SF), chapitre Brûlures, p. 85-101 (5.3) ; formule du débit :",
        "sourceDoc": "Préparation D.E (J) · J1 Chirurgie IDE",
        "sourceFile": "J1_CHIRURGIE_IDE_corrige_explique.pdf",
        "sourcePage": null
