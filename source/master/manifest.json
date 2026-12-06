@@ -1,8 +1,8 @@
 {
  "format": 1,
  "source": "version de travail (dérivée de la référence 62caed85)",
- "taille": 132028641,
- "sha256": "dbed231b5c22b3a8b1272aba583fb30fa39efa6634ae5aeee75caed4bce6b37b",
+ "taille": 132030650,
+ "sha256": "0971ca8cb6c68f2751e8bb7ee4cb662e2f4b0d5378799afa31a4e041520da377",
  "statistiques": {
   "blocs": 1160,
   "images_binaires": 1118,
@@ -70,8 +70,8 @@
   {
    "type": "bloc",
    "id": "app-js",
-   "octets": 945234,
-   "sha256": "c44850be6b9b86590b9a752da7f4d1dfba31cdf7bf9eefa7174cf5236ca2709b",
+   "octets": 947271,
+   "sha256": "20a27a8c4872c8f9158784f596713c10560444f9b851bf16d00b3eb050d2166b",
    "fichier": "engine/app-js.js",
    "codage": "brut"
   },
@@ -16905,8 +16905,8 @@
   {
    "type": "bloc",
    "id": "app-xdata-plusnat-xmvkq4zed",
-   "octets": 4383791,
-   "sha256": "32cfcac753b49ff4788c4f3087a6b79d099da0ea153a935845d81854ee2f0481",
+   "octets": 4383783,
+   "sha256": "d877d196eeda12e96993e2ef51cb1b753e7e7653e281a3c83ebfa26ad00c4dbd",
    "fichier": "plus-applis/xmvkq4zed-natif.json",
    "codage": "brut"
   },
@@ -17776,8 +17776,8 @@
   {
    "type": "bloc",
    "id": "app-src-xmvkq4zed--zzz-s3-2026-bouake-ssrpf",
-   "octets": 80634,
-   "sha256": "992b56634ae7ffdac34cce132a98f64513a54a1394d68f59e7930ac2050c33b1",
+   "octets": 80614,
+   "sha256": "c757f5873da7f42102a4e5b6845f59ff5f3cbe940c9d68db51bac3e3b04b32ea",
    "fichier": "plus-applis/xmvkq4zed/zzz-s3-2026-bouake-ssrpf.json",
    "codage": "brut"
   },
