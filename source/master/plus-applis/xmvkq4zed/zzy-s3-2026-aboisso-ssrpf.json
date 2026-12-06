@@ -1,0 +1,1893 @@
+{
+ "app": "xmvkq4zed",
+ "id": "zzy-s3-2026-aboisso-ssrpf",
+ "titre": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+ "session": "S3",
+ "annee": 2026,
+ "nq": 55,
+ "nsuj": 1,
+ "origines": [
+  {
+   "fichier": "DEB_SR-PF_ABS_SFM_25-26.docx",
+   "sha256": "cf466b1ad243e2a5595776f8880253b51af7c23eb90e26d0a4e130abcb00644a"
+  }
+ ],
+ "antennes": [
+  {
+   "name": "ABOISSO (S3 : 2026)",
+   "slug": "aboisso-3",
+   "session": "S3",
+   "annee": 2026,
+   "existe": true,
+   "sujets": [
+    {
+     "name": "SSR / PF",
+     "slug": "ssr-pf",
+     "pages": "",
+     "count": 55,
+     "session": "S3",
+     "annee": 2026,
+     "source": "DEB_SR-PF_ABS_SFM_25-26.docx",
+     "questions": [
+      {
+       "id": "aboisso-3__ssr-pf__0",
+       "num": "1",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Une patiente allaite exclusivement son nouveau-né âgé de 18 jours. Elle souhaite débuter une contraception oestro-progestative combinée car elle craint les autres méthodes. A ce stade l'OMS? Préconise la catégorie 3",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Faux",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "Chez la femme allaitante à moins de 6 semaines (42 jours) du post-partum (ici 18 jours), les contraceptifs œstro-progestatifs combinés (COC) sont classés en catégorie 4 (contre-indication absolue) selon les critères d'éligibilité médicale de l'OMS, et non en catégorie 3, car les œstrogènes altèrent la sécrétion lactée.\n\nSource : Cours SR/PF L2 — Chap. 4 & 12 : Critères médicaux d'éligibilité de l'OMS des CHC.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__1",
+       "num": "2",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Les pilules de quatrième génération contiennent du DIENOGEST",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Vrai",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Les contraceptifs oraux combinés de quatrième génération associent un œstrogène à des progestatifs de synthèse récents tels que le diénogest, la drospirénone, le nomégestrol ou la chlormadinone.\n\nSource : Cours SR/PF L2 — Chap. 12 : Contraceptifs hormonaux combinés (CHC).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__2",
+       "num": "3",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "On parle de génération des contraceptifs hormonaux combinés selon le type de progestérone utilisée",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Vrai",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Les différentes générations (1re, 2e, 3e et 4e générations) des contraceptifs hormonaux combinés sont définies en fonction de la molécule progestative (progestérone de synthèse) associée à l'éthinylestradiol ou à l'estradiol.\n\nSource : Cours SR/PF L2 — Chap. 12 : Contraceptifs hormonaux combinés (CHC).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__3",
+       "num": "4",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Le préservatif, la cape cervicale, le spermicide et le diaphragme sont des méthodes de barrières",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Vrai",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Les méthodes contraceptives de barrière bloquent physiquement ou chimiquement l'ascension des spermatozoïdes vers l'utérus ; elles comprennent les barrières mécaniques (préservatifs masculin et féminin, diaphragme, cape cervicale) et les barrières chimiques (spermicides).\n\nSource : Cours SR/PF L2 — Chap. 11 : Méthodes de barrière (p. 40).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__4",
+       "num": "5",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "La palpation du sein se fait en position couchée, le bras du sein examiné replié sur la tête",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Vrai",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Lors de l'examen clinique des seins en consultation de planification familiale, la palpation s'effectue chez la cliente allongée sur le dos (décubitus dorsal) avec le bras du côté examiné replié sur/sous la tête afin d'étaler uniformément la glande mammaire sur le gril costal.\n\nSource : Cours SR/PF L2 — Chap. 7 : Consultation en planification familiale (examen des seins).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__5",
+       "num": "6",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Mme KY désire avoir des rapports sexuels non protégés avec son conjoint après la pose d’implant. Alors, elle ne doit pas attendre 24 heures pour tout rapport sexuel après la pose",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Vrai",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Lorsque l'implant contraceptif sous-cutané est posé dans les conditions requises (dans les 7 premiers jours du cycle menstruel ou en relais direct d'une contraception hormonale active), son efficacité contraceptive est immédiate, sans nécessité d'attendre 24 heures avant d'avoir des rapports sexuels.\n\nSource : Cours SR/PF L2 — Chap. 13 : Contraceptifs hormonaux progestatifs (implants).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__6",
+       "num": "7",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Le counseling se définit comme étant un entretien, une tête à tête qui a lieu dans un endroit calme au cours duquel une personne aide une autre personne à trouver et choisir une solution à son problème",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Faux",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "La correction nationale de la Prépa DE (les J) retient « F » car cette formulation générale omet les spécificités du counseling en planification familiale (communication interpersonnelle interactive entre un prestataire qualifié et un client pour l'aider à prendre une décision libre et éclairée en matière de contraception ou de santé reproductive).\n\nSource : Cours SR/PF L2 — Chap. 6 : Counseling en planification familiale (p. 21).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__7",
+       "num": "8",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "La consultation en planification familiale est le processus par lequel un prestataire de services de planification familiale interagit avec un client pour choisir et utiliser une méthode contraceptive ou pour trouver une solution à un problème de santé sexuelle",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Faux",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "Selon le cours SR/PF (chap. 7, p. 25), cette définition s'applique au processus relationnel d'aide (« trouver une solution à un problème de santé de la reproduction » / counseling), alors que la consultation de PF englobe également l'anamnèse complète, l'examen général, physique et gynécologique ainsi que l'application des critères médicaux d'éligibilité.\n\nSource : Cours SR/PF L2 — Chap. 7 : Consultation en planification familiale (p. 25).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__8",
+       "num": "9",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Mme RIA Sage-femme réfère une cliente qui présente un avortement provoqué septique avec un désire de contraception le DIU",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Vrai",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "L'avortement septique constitue une contre-indication absolue (catégorie 4 de l'OMS) à la pose immédiate d'un DIU en raison du risque d'aggravation de l'infection utérine et pelvienne ; la sage-femme doit référer la cliente pour prise en charge médicale de l'infection avant d'envisager ultérieurement la pose du DIU après guérison complète.\n\nSource : Cours SR/PF L2 — Chap. 14 & 17 : DIU et contraception du post-abortum.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__9",
+       "num": "10",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "L’examen des seins se fait méthodiquement quadrant par quadrant",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Vrai",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "L'inspection et la palpation des deux seins doivent se pratiquer avec méthode, quadrant par quadrant (supéro-externe, inféro-externe, inféro-interne, supéro-interne), complétées par la recherche d'un écoulement mamelonnaire et la palpation des aires ganglionnaires axillaires et sus-claviculaires.\n\nSource : Cours SR/PF L2 — Chap. 7 : Examen clinique des seins en consultation de PF.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__10",
+       "num": "11",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Les autres antécédents sont constitués des antécédents gynécologiques, obstétricaux et familiaux",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Faux",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "Dans la fiche individuelle de consultation en PF, les antécédents gynécologiques, obstétricaux et familiaux constituent des rubriques majeures et distinctes de l'anamnèse ; les « autres antécédents » regroupent le mode de vie (tabac, alcool), les allergies et les traitements en cours.\n\nSource : Cours SR/PF L2 — Chap. 7 & Annexe 3 : Fiche individuelle de consultation en PF.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__11",
+       "num": "12",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "L’échographie est indiquée lorsque survient une infection après la pose d’un DIU",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Faux",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "Devant une infection génitale haute survenant après la pose d'un DIU, la conduite repose sur le diagnostic clinique, les prélèvements bactériologiques et l'antibiothérapie (avec retrait du DIU si absence d'amélioration sous 48-72 h) ; l'échographie pelvienne est indiquée lorsque les fils du DIU sont introuvables au spéculum ou en cas de suspicion de grossesse sur DIU.\n\nSource : Cours SR/PF L2 — Chap. 14 : Dispositif intra-utérin (DIU) et gestion des complications (p. 85).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__12",
+       "num": "13",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Une patiente oublie deux pilules oestro-progestatives consécutives (jours dix huit et dix neuf de sa plaquette de vingt un comprimés). Elle a eu un rapport non protégé au seizième jour du cycle. il faut jeter les comprimés restants de la période d'arrêt et enchaîner sans pause",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Vrai",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "En cas d'oubli de 2 comprimés actifs ou plus au cours de la 3e semaine (jours 15 à 21) d'une plaquette de COC, la patiente doit prendre immédiatement le dernier comprimé oublié, achever les comprimés actifs restants de la plaquette en cours puis enchaîner directement une nouvelle plaquette sans observer la pause habituelle de 7 jours (ou en jetant les comprimés inactifs).\n\nSource : Cours SR/PF L2 — Chap. 12 : Gestion des oublis de contraceptifs oraux combinés.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null,
+       "off": true
+      },
+      {
+       "id": "aboisso-3__ssr-pf__13",
+       "num": "14",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Le DIU entraine les infections",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Faux",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "Le stérilet (DIU) en soi ne crée pas d'infection pelvienne : le faible risque infectieux observé dans les 20 premiers jours suivant la pose provient uniquement de l'introduction ascendante de germes cervicaux préexistants (IST non dépistée) ou d'une faute d'asepsie lors de l'insertion.\n\nSource : Cours SR/PF L2 — Chap. 14 : Dispositif intra-utérin (DIU) : rumeurs et prévention des infections.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__14",
+       "num": "15",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "La pose du DIU est indiquée si à l’examen vous constatez un col sain",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Vrai",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "L'examen au spéculum avant l'insertion d'un DIU permet de vérifier que le col utérin est sain (absence de cervicite purulente, d'ulcération ou de lésion suspecte de cancer du col) ; un col sain autorise la pose du DIU après vérification de l'absence de grossesse.\n\nSource : Cours SR/PF L2 — Chap. 14 : Examen gynécologique et insertion du DIU.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__15",
+       "num": "16",
+       "type": "QCD",
+       "typeLabel": "QCD",
+       "partieTitle": "Questions à choix double (QCD)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Le premier volet de la fiche de référence et contre référence est rempli par le médecin",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Vrai"
+        },
+        {
+         "letter": "B",
+         "text": "Faux"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Faux",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "Le premier volet (bulletin de référence) est rempli par l'agent de santé périphérique (sage-femme, maïeuticien ou infirmier) qui adresse la cliente vers le centre de référence ; le médecin du centre d'accueil remplit le volet de contre-référence après la prise en charge.\n\nSource : Cours de Gynéco-Obstétrique L3 — Chap. 31 : Organisation de la référence et contre-référence (p. 125). SUJET 2 : QCM (Questions à Choix Multiple)",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__16",
+       "num": "17",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "En quoi consiste principalement une approche « transformatrice de genre » appliquée à la GHM en milieu scolaire ?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Réserver l'enseignement de l'hygiène menstruelle exclusivement aux enseignants de mathématiques."
+        },
+        {
+         "letter": "B",
+         "text": "Déconstruire les tabous culturels en éduquant l'ensemble de la communauté scolaire."
+        },
+        {
+         "letter": "C",
+         "text": "Interdire strictement aux élèves de prononcer le mot « règles » dans l'enceinte de l'établissement."
+        },
+        {
+         "letter": "D",
+         "text": "Limiter l'accès aux toilettes propres uniquement aux élèves ayant les meilleures notes académiques."
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Déconstruire les tabous culturels en éduquant l'ensemble de la communauté scolaire.",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "L'approche transformatrice de genre appliquée à la gestion de l'hygiène menstruelle (GHM) en milieu scolaire vise à briser les normes et tabous socioculturels autour des menstruations en sensibilisant et en impliquant tous les acteurs de l'école (filles, garçons, enseignants et personnel éducatif).\n\nSource : Cours SR/PF L2 — Chap. 17 : Santé sexuelle et reproductive des adolescents et approche genre.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__17",
+       "num": "18",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Cocher le principe de base du counseling chez le client",
+       "options": [
+        {
+         "letter": "A",
+         "text": "La liberté de la méthode contraceptive"
+        },
+        {
+         "letter": "B",
+         "text": "La liberté de s’éclairé"
+        },
+        {
+         "letter": "C",
+         "text": "Le consentement exprimé"
+        },
+        {
+         "letter": "D",
+         "text": "Les droits du client"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "D. Les droits du client",
+       "answerLetters": [
+        "D"
+       ],
+       "explanation": "",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null,
+       "off": true
+      },
+      {
+       "id": "aboisso-3__ssr-pf__18",
+       "num": "19",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Une patiente de 29 ans fait retirer son implant à l'étonogestrel car elle souhaite planifier une grossesse avec son conjoint. Elle s'inquiète du temps nécessaire pour retrouver une fertilité normale. Que lui indiquez-vous ?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "6 à 12 mois"
+        },
+        {
+         "letter": "B",
+         "text": "Immédiat"
+        },
+        {
+         "letter": "C",
+         "text": "2 ans"
+        },
+        {
+         "letter": "D",
+         "text": "3 cycles"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Immédiat",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "Après le retrait d'un implant sous-cutané (Implanon NXT à l'étonogestrel ou Jadelle au lévonorgestrel), l'élimination de l'hormone est rapide et le retour à la fertilité est immédiat (sans délai de latence, contrairement aux injectables progestatifs).\n\nSource : Cours SR/PF L2 — Chap. 13 : Contraceptifs hormonaux progestatifs (implants).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__19",
+       "num": "20",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Cocher le principe de base du counseling chez le prestataire",
+       "options": [
+        {
+         "letter": "A",
+         "text": "La maîtrise du débat"
+        },
+        {
+         "letter": "B",
+         "text": "Le fait de tirer les leçons de l’exemple"
+        },
+        {
+         "letter": "C",
+         "text": "Demeurer positif, constructif"
+        },
+        {
+         "letter": "D",
+         "text": "L’éducation du passé"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "C. Demeurer positif, constructif",
+       "answerLetters": [
+        "C"
+       ],
+       "explanation": "Chez le prestataire, l'attitude professionnelle de base en counseling consiste à adopter une écoute active, bienveillante et respectueuse, en demeurant positif et constructif sans jamais juger ni imposer un choix au client.\n\nSource : Cours SR/PF L2 — Chap. 6 : Principes et qualités du conseiller en PF.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__20",
+       "num": "21",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Quelle affirmation concernant la contraception d'urgence hormonale chez l'adolescente est exacte ?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Elle peut remplacer une contraception régulière et être utilisée toutes les semaines sans risque."
+        },
+        {
+         "letter": "B",
+         "text": "Elle nécessite obligatoirement une prescription médicale préalable par un spécialiste."
+        },
+        {
+         "letter": "C",
+         "text": "Elle provoque systématiquement une interruption médicale de grossesse en cas d'œuf déjà implanté."
+        },
+        {
+         "letter": "D",
+         "text": "Elle doit être administrée le plus tôt possible après le rapport non protégé"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "D. Elle doit être administrée le plus tôt possible après le rapport non protégé",
+       "answerLetters": [
+        "D"
+       ],
+       "explanation": "L'efficacité de la contraception d'urgence hormonale (pilules contraceptives d'urgence) décroît avec le temps écoulé depuis le rapport sexuel non protégé : elle doit donc être prise le plus précocement possible (idéalement dans les 24 premières heures et jusqu'à 72-120 heures). Elle n'est pas abortive et ne doit pas se substituer à une contraception régulière.\n\nSource : Cours SR/PF L2 — Chap. 17 : Contraception d'urgence et contraception des adolescents.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__21",
+       "num": "22",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Nommer la phase du counseling où toutes les méthodes sont décrites",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Counseling initial"
+        },
+        {
+         "letter": "B",
+         "text": "Counseling spécifique à la méthode"
+        },
+        {
+         "letter": "C",
+         "text": "Counseling de suivi"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Counseling initial",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Le counseling initial (ou général) consiste à présenter brièvement l'ensemble des méthodes contraceptives disponibles afin d'aider la cliente à faire un choix éclairé, avant de passer au counseling spécifique portant uniquement sur la méthode retenue.\n\nSource : Cours SR/PF L2 — Chap. 6 : Les trois phases du counseling en PF (p. 21).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__22",
+       "num": "23",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Cocher les deux étapes du counseling qui se suivent",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Rendez-vous"
+        },
+        {
+         "letter": "B",
+         "text": "Choix de méthode"
+        },
+        {
+         "letter": "C",
+         "text": "Renseignements"
+        },
+        {
+         "letter": "D",
+         "text": "Explication"
+        }
+       ],
+       "mode": "mcq",
+       "multi": true,
+       "answer": "B. Choix de méthode ; D. Explication",
+       "answerLetters": [
+        "B",
+        "D"
+       ],
+       "explanation": "",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null,
+       "off": true
+      },
+      {
+       "id": "aboisso-3__ssr-pf__23",
+       "num": "24",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Une patiente de 39 ans, en bonne santé par ailleurs, souhaite débuter une pilule oestro-progestative combinée. Elle fume activement 18 cigarettes par jour depuis l'âge de vingt ans. Quelle est la conduite à tenir selon l'OMS ?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Prescription possible sous surveillance tensionnelle rapprochée."
+        },
+        {
+         "letter": "B",
+         "text": "Prescription autorisée si la patiente s'engage à réduire sa consommation de moitié."
+        },
+        {
+         "letter": "C",
+         "text": "Contre-indication absolue."
+        },
+        {
+         "letter": "D",
+         "text": "Utilisation sans restriction."
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "C. Contre-indication absolue.",
+       "answerLetters": [
+        "C"
+       ],
+       "explanation": "Selon les critères d'éligibilité médicale de l'OMS (et l'annexe 3 du cours SR/PF), l'association d'un âge ≥ 35 ans (39 ans) et d'un tabagisme important (≥ 15 cigarettes/jour, ici 18 cigarettes/jour) classe les contraceptifs œstro-progestatifs combinés en catégorie 4 (contre-indication absolue) en raison du risque thromboembolique et cardiovasculaire majeur.\n\nSource : Cours SR/PF L2 — Chap. 4 & Annexe 3 : Critères d'éligibilité médicale de l'OMS (CHC).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__24",
+       "num": "25",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Cocher le but de la consultation en planification familiale",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Ne pas s’assurer que la cliente est enceinte"
+        },
+        {
+         "letter": "B",
+         "text": "Dépister les infections sexuelles"
+        },
+        {
+         "letter": "C",
+         "text": "Identifier les indications médicales"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Ne pas s’assurer que la cliente est enceinte",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null,
+       "off": true
+      },
+      {
+       "id": "aboisso-3__ssr-pf__25",
+       "num": "26",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Il existe combien de groupes de contraceptifs hormonaux combinés",
+       "options": [
+        {
+         "letter": "A",
+         "text": "03"
+        },
+        {
+         "letter": "B",
+         "text": "04"
+        },
+        {
+         "letter": "C",
+         "text": "10"
+        },
+        {
+         "letter": "D",
+         "text": "14"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. 04",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "Les contraceptifs hormonaux combinés (CHC) se répartissent en 04 groupes selon leur voie d'administration : les contraceptifs oraux combinés (COC), les contraceptifs injectables combinés (CIC), le patch contraceptif transdermique et l'anneau vaginal combiné.\n\nSource : Cours SR/PF L2 — Chap. 12 : Contraceptifs hormonaux combinés (CHC) (p. 47).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__26",
+       "num": "27",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Mme GRO est sous contraceptif injectable contenant deux types d’hormones. Cocher le prochain rendez-vous.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Rendez-vous dans quatre semaines"
+        },
+        {
+         "letter": "B",
+         "text": "Rendez-vous dans huit semaines"
+        },
+        {
+         "letter": "C",
+         "text": "Rendez-vous dans douze semaines"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Rendez-vous dans quatre semaines",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Un contraceptif injectable contenant deux hormones (œstrogène + progestatif) est un contraceptif injectable combiné (CIC), qui s'administre tous les mois : le prochain rendez-vous est donc fixé à quatre semaines (contrairement au Noristérat à 8 semaines et au Depo-Provera à 12 semaines).\n\nSource : Cours SR/PF L2 — Chap. 12 : Les contraceptifs injectables combinés (CIC).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__27",
+       "num": "28",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Cocher l’éléments de l’identité du client dans la consultation en planification familiale",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Age en mois"
+        },
+        {
+         "letter": "B",
+         "text": "Niveau d’éducation"
+        },
+        {
+         "letter": "C",
+         "text": "Fonction"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Niveau d’éducation",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null,
+       "off": true
+      },
+      {
+       "id": "aboisso-3__ssr-pf__28",
+       "num": "29",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Une patiente de 32 ans, tabagique sevré, consulte pour une contraception hormonale combinée. Elle présente des migraines avec aura survenant deux fois par mois. Selon les critères d'éligibilité médicale de l'OMS, quelle est la classification de la CHC pour cette patiente ?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Catégorie 1"
+        },
+        {
+         "letter": "B",
+         "text": "Catégorie 2"
+        },
+        {
+         "letter": "C",
+         "text": "Catégorie 4"
+        },
+        {
+         "letter": "D",
+         "text": "Catégorie 3"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "C. Catégorie 4",
+       "answerLetters": [
+        "C"
+       ],
+       "explanation": "La présence de migraines avec aura (signes neurologiques focaux précédant la céphalée) constitue, à tout âge, une contre-indication absolue (Catégorie 4 de l'OMS) aux contraceptifs hormonaux combinés (CHC) en raison du risque élevé d'accident vasculaire cérébral ischémique.\n\nSource : Cours SR/PF L2 — Chap. 4 & 12 : Critères médicaux d'éligibilité de l'OMS (CHC).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__29",
+       "num": "30",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "La méthode contraceptive spécifique pour l’adolescent est :",
+       "options": [
+        {
+         "letter": "A",
+         "text": "MAMA"
+        },
+        {
+         "letter": "B",
+         "text": "Condom"
+        },
+        {
+         "letter": "C",
+         "text": "Méthode chirurgicale volontaire"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Condom",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "Chez l'adolescent(e) sexuellement actif(ve), particulièrement exposé(e) au risque d'IST/VIH et de grossesses précoces, le préservatif (condom) est la méthode de choix recommandée car il assure la double protection. La stérilisation chirurgicale n'est pas adaptée et la MAMA ne concerne que la femme allaitante en post-partum.\n\nSource : Cours SR/PF L2 — Chap. 17 : La contraception des adolescents (p. 125).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__30",
+       "num": "31",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Cocher l’élément qui figure sur la fiche de référence et contre référence.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "La date"
+        },
+        {
+         "letter": "B",
+         "text": "Le nom et la signature"
+        },
+        {
+         "letter": "C",
+         "text": "La conduite à tenir infirmière"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. La date",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null,
+       "off": true
+      },
+      {
+       "id": "aboisso-3__ssr-pf__31",
+       "num": "32",
+       "type": "CAS_CLINIQUE",
+       "typeLabel": "Étude de cas / Cas clinique",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": "Cas clinique",
+       "caseData": "Une utilisatrice d'une pilule oestro-progestative monophasique oublie de prendre sa pilule du troisième jour de sa plaquette. Elle s'en aperçoit trente six heures plus tard (au moment de prendre la pilule suivante). Elle a eu un rapport sexuel non protégé 48 heures avant l'oubli.",
+       "text": "Quelle est la conduite immédiate à tenir ?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Prendre immédiatement la pilule oubliée."
+        },
+        {
+         "letter": "B",
+         "text": "Jeter la plaquette en cours et recommencer un nouveau cycle immédiatement"
+        },
+        {
+         "letter": "C",
+         "text": "Ne rien faire de particulier"
+        },
+        {
+         "letter": "D",
+         "text": "Attendre les prochaines règles."
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Prendre immédiatement la pilule oubliée.",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Face à un oubli de plus de 12 heures (ici 36 heures) au 3e jour de la plaquette, le premier geste consiste à prendre immédiatement le comprimé oublié dès la constatation de l'oubli (en plus du comprimé du jour à l'heure habituelle).\n\nSource : Cours SR/PF L2 — Chap. 12 : Conduite à tenir devant un oubli de COC.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__32",
+       "num": "33",
+       "type": "CAS_CLINIQUE",
+       "typeLabel": "Étude de cas / Cas clinique",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": "Cas clinique",
+       "caseData": "Une utilisatrice d'une pilule oestro-progestative monophasique oublie de prendre sa pilule du troisième jour de sa plaquette. Elle s'en aperçoit trente six heures plus tard (au moment de prendre la pilule suivante). Elle a eu un rapport sexuel non protégé 48 heures avant l'oubli.",
+       "text": "Doit-elle continuer la plaquette ?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Oui"
+        },
+        {
+         "letter": "B",
+         "text": "Non"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Oui",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Après avoir pris le comprimé oublié, la cliente doit poursuivre normalement la prise d'un comprimé par jour jusqu'à la fin de sa plaquette.\n\nSource : Cours SR/PF L2 — Chap. 12 : Conduite à tenir devant un oubli de COC.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__33",
+       "num": "34",
+       "type": "CAS_CLINIQUE",
+       "typeLabel": "Étude de cas / Cas clinique",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": "Cas clinique",
+       "caseData": "Une utilisatrice d'une pilule oestro-progestative monophasique oublie de prendre sa pilule du troisième jour de sa plaquette. Elle s'en aperçoit trente six heures plus tard (au moment de prendre la pilule suivante). Elle a eu un rapport sexuel non protégé 48 heures avant l'oubli.",
+       "text": "Doit elle utiliser une contraception d’urgence ?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Oui"
+        },
+        {
+         "letter": "B",
+         "text": "Non"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Oui",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Comme l'oubli (> 12 heures) a lieu durant la 1re semaine de la plaquette (J3) et qu'un rapport sexuel non protégé est survenu dans les 5 jours précédant l'oubli (48 heures avant), il existe un risque de fécondation justifiant la prise d'une contraception d'urgence.\n\nSource : Cours SR/PF L2 — Chap. 12 & 17 : Oubli de pilule en 1re semaine et contraception d'urgence.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__34",
+       "num": "35",
+       "type": "CAS_CLINIQUE",
+       "typeLabel": "Étude de cas / Cas clinique",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": "Cas clinique",
+       "caseData": "Une utilisatrice d'une pilule oestro-progestative monophasique oublie de prendre sa pilule du troisième jour de sa plaquette. Elle s'en aperçoit trente six heures plus tard (au moment de prendre la pilule suivante). Elle a eu un rapport sexuel non protégé 48 heures avant l'oubli.",
+       "text": "En cas de rapports sexuelles doit elle se protégée ?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Oui"
+        },
+        {
+         "letter": "B",
+         "text": "Non"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Oui",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "La suppression ovarienne étant fragilisée par cet oubli de 36 heures en début de cycle, la cliente doit impérativement utiliser une méthode barrière (préservatif) ou observer l'abstinence pendant les 7 jours qui suivent la reprise régulière des comprimés.\n\nSource : Cours SR/PF L2 — Chap. 12 : Oubli de pilule combinée et méthode d'appoint.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__35",
+       "num": "36",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Une utilisatrice sous COC qui présente des spottings après trois cycles doit être :",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Rassurer."
+        },
+        {
+         "letter": "B",
+         "text": "Examiner"
+        },
+        {
+         "letter": "C",
+         "text": "Référer"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Examiner",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "Les petits saignements intermenstruels (spottings) sont fréquents et bénins au cours des 3 premiers cycles d'utilisation d'un COC (on rassure) ; au-delà de trois cycles, leur persistance impose d'examiner la cliente (interrogatoire sur l'observance et examen gynécologique/au spéculum) pour éliminer une cause organique ou infectieuse.\n\nSource : Cours SR/PF L2 — Chap. 12 : Gestion des effets secondaires des COC (saignements irréguliers).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__36",
+       "num": "37",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "L’examen gynécologique anormal chez une cliente sous contraception hormonale. Il faut :",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Rassurer"
+        },
+        {
+         "letter": "B",
+         "text": "Consultation prénatale"
+        },
+        {
+         "letter": "C",
+         "text": "Référer"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "C. Référer",
+       "answerLetters": [
+        "C"
+       ],
+       "explanation": "Conformément aux algorithmes décisionnels du suivi en planification familiale (Annexe du cours SR/PF), la mise en évidence d'une anomalie à l'examen gynécologique (lésion cervicale, masse annexielle ou utérine, saignement inexpliqué) impose de référer la cliente vers un médecin spécialiste.\n\nSource : Cours SR/PF L2 — Algorithme de suivi clinique en planification familiale.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__37",
+       "num": "38",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Devant la présence d’autres signes de grossesse chez une cliente après la troisième plaquette",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Rassurer"
+        },
+        {
+         "letter": "B",
+         "text": "Examiner"
+        },
+        {
+         "letter": "C",
+         "text": "Référer"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Examiner",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "Lorsqu'une utilisatrice de pilule présente des signes cliniques évoquant une grossesse (nausées, vomissements, tension mammaire, retard de règles), il faut l'examiner et pratiquer un test de grossesse pour confirmer ou infirmer le diagnostic.\n\nSource : Cours SR/PF L2 — Chap. 12 : Suivi des utilisatrices de contraceptifs oraux combinés.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__38",
+       "num": "39",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Le STEDIRIL contient :",
+       "options": [
+        {
+         "letter": "A",
+         "text": "35 microgrammes EE"
+        },
+        {
+         "letter": "B",
+         "text": "50 microgrammes EE"
+        },
+        {
+         "letter": "C",
+         "text": "100 microgrammes EE"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. 50 microgrammes EE",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "Le Stédiril® est un contraceptif oral combiné normodosé contenant 50 microgrammes (0,05 mg) d'éthinylestradiol (EE) associés à 0,5 mg de norgestrel.\n\nSource : Cours SR/PF L2 — Chap. 12 : Classification et dosages des COC.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__39",
+       "num": "40",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Une patiente sous pilule oestro-progestative souhaite passer à un implant sous-cutané. Elle a pris sa dernière pilule active hier et souhaite se faire poser l'implant aujourd'hui. Le prestataire :",
+       "options": [
+        {
+         "letter": "A",
+         "text": "La rassure."
+        },
+        {
+         "letter": "B",
+         "text": "Lui dit d’attendre les règles."
+        },
+        {
+         "letter": "C",
+         "text": "Elle doit revenir dans sept jours."
+        },
+        {
+         "letter": "D",
+         "text": "Elle utilise une protection par préservatif."
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. La rassure.",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Lorsqu'une patiente utilise correctement une pilule œstro-progestative et a pris un comprimé actif la veille, la pose de l'implant peut se faire immédiatement sans attendre les prochaines règles ; le prestataire la rassure et procède à la pose.\n\nSource : Cours SSR-PF — Changement de méthode contraceptive (passage des COC à l'implant).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__40",
+       "num": "41",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "La patiente est-elle protégée ?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Oui"
+        },
+        {
+         "letter": "B",
+         "text": "Non"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Oui",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "L'insertion immédiate en relais d'un comprimé actif pris la veille évite toute rupture de couverture hormonale ; la patiente est donc protégée sans interruption.\n\nSource : Cours SR/PF L2 — Chap. 13 : Relais contraceptif vers l'implant sous-cutané.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__41",
+       "num": "42",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Le prestataire doit-il insérer l’implant ?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Oui"
+        },
+        {
+         "letter": "B",
+         "text": "Non"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Oui",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "L'absence de grossesse étant raisonnablement établie grâce à la prise régulière de la pilule active jusqu'à la veille, le prestataire doit insérer l'implant dès cette consultation.\n\nSource : Cours SR/PF L2 — Chap. 13 : Moment d'insertion des implants contraceptifs.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__42",
+       "num": "43",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Mme HI a opté le 01 janvier 2025 pour les Comprimés combinés. Elle a oublié la prise du 01 mars et a néanmoins continué sa méthode.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Protégée"
+        },
+        {
+         "letter": "B",
+         "text": "Non protégée"
+        },
+        {
+         "letter": "C",
+         "text": "Référer"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Protégée",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Selon les normes de gestion des oublis de COC enseignées en SR/PF, l'oubli isolé d'une seule pilule combinée suivi de la reprise et de la poursuite normale de la plaquette n'annule pas l'efficacité contraceptive : la cliente demeure protégée.\n\nSource : Cours SR/PF L2 — Chap. 12 : Gestion d'un oubli isolé de COC.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__43",
+       "num": "44",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Mme HI exige les préservatifs pendant les rapports sexuels avec son conjoint.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Normal"
+        },
+        {
+         "letter": "B",
+         "text": "Anormal"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. Anormal",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "La correction nationale de la Prépa DE (les J) retient « Anormal » car, dans ce cas clinique où la cliente utilise correctement sa pilule combinée (un seul oubli isolé) sans facteur de risque d'IST mentionné, une méthode d'appoint par préservatif n'est pas médicalement requise pour l'efficacité contraceptive.\n\nSource : Cours SR/PF L2 — Chap. 12 : Suivi sous contraceptifs oraux combinés.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__44",
+       "num": "45",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "29 mars 2025 Mme HI est sous contraceptif injectable progestatif. Car, elle a des migraines.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "La décision est normale"
+        },
+        {
+         "letter": "B",
+         "text": "La décision est anormale"
+        },
+        {
+         "letter": "C",
+         "text": "La décision n’est pas rassurante"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. La décision est normale",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Les migraines contre-indiquent les contraceptifs contenant des œstrogènes (risque vasculaire cérébral), tandis que les contraceptifs injectables progestatifs seuls (CIP) sont autorisés chez la femme migraineuse ; ce changement de méthode est donc parfaitement normal.\n\nSource : Cours SR/PF L2 — Chap. 4 & 13 : Critères d'éligibilité médicale des CIP (migraines).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__45",
+       "num": "46",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "07 juin 2025, Mme HI opte pour les Comprimés. Car, elle a manifesté une rougeur au point d’injection. La PI est :",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Accompli"
+        },
+        {
+         "letter": "B",
+         "text": "Rigoureuse"
+        },
+        {
+         "letter": "C",
+         "text": "Partielle"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "C. Partielle",
+       "answerLetters": [
+        "C"
+       ],
+       "explanation": "Une simple rougeur locale au point d'injection est un effet secondaire mineur et bénin qui ne justifie pas l'abandon de la méthode si la cliente est correctement rassurée et informée ; le changement de méthode traduit ici une prise en charge ou information (PI) partielle.\n\nSource : Cours SSR-PF — Gestion des effets secondaires mineurs des contraceptifs injectables.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__46",
+       "num": "47",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Mme HI peut utiliser en 2026",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Contraception chirurgical volontaire"
+        },
+        {
+         "letter": "B",
+         "text": "MAMA"
+        },
+        {
+         "letter": "C",
+         "text": "Dispositif intra utérin"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "C. Dispositif intra utérin",
+       "answerLetters": [
+        "C"
+       ],
+       "explanation": "Le dispositif intra-utérin (DIU) au cuivre constitue une méthode contraceptive réversible de longue durée dépourvue d'hormones (parfaitement compatible avec ses antécédents de migraines), alors que la MAMA ne s'applique qu'en post-partum avec allaitement exclusif.\n\nSource : Cours SR/PF L2 — Chap. 14 : Indications du dispositif intra-utérin (DIU).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__47",
+       "num": "48",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Dans quelle situation exceptionnelle le professionnel de santé est-il éthiquement et légalement amené à lever le secret médical concernant un(e) adolescent(e)?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Chaque fois que l'adolescent a une activité sexuelle avant 18 ans."
+        },
+        {
+         "letter": "B",
+         "text": "En cas de danger immédiat pour la sécurité ou l'intégrité physique ou psychologique du mineur."
+        },
+        {
+         "letter": "C",
+         "text": "Lorsque les parents exigent de connaître le motif exact de la consultation."
+        },
+        {
+         "letter": "D",
+         "text": "Dès que l'adolescent refuse de dire ce qu'il a fait le week-end."
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "B. En cas de danger immédiat pour la sécurité ou l'intégrité physique ou psychologique du mineur.",
+       "answerLetters": [
+        "B"
+       ],
+       "explanation": "Les adolescents ont droit au respect strict de la confidentialité en consultation de santé sexuelle et reproductive ; la dérogation au secret médical n'est justifiée qu'en cas de danger immédiat et grave pour la sécurité ou l'intégrité physique ou psychologique du mineur (violences, maltraitance, abus sexuels, risque vital).\n\nSource : Cours SR/PF L2 — Chap. 17 : Santé sexuelle et reproductive des adolescents (confidentialité).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__48",
+       "num": "49",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "L’outils de travail en planification familiale",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Le carnet de commande"
+        },
+        {
+         "letter": "B",
+         "text": "Les fiches"
+        },
+        {
+         "letter": "C",
+         "text": "La carte"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Le carnet de commande",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null,
+       "off": true
+      },
+      {
+       "id": "aboisso-3__ssr-pf__49",
+       "num": "50",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Dans la méthode de BILLINGS, après l’ovulation la couleur de la glaire cervicale est :",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Trouble"
+        },
+        {
+         "letter": "B",
+         "text": "Mitigée"
+        },
+        {
+         "letter": "C",
+         "text": "Mélangée"
+        },
+        {
+         "letter": "D",
+         "text": "Claire"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "C. Mélangée",
+       "answerLetters": [
+        "C"
+       ],
+       "explanation": "",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null,
+       "off": true
+      },
+      {
+       "id": "aboisso-3__ssr-pf__50",
+       "num": "51",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Cocher deux caractéristiques différenciant le CIC de Sayana Press :",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Contraceptif"
+        },
+        {
+         "letter": "B",
+         "text": "Sous cutané"
+        },
+        {
+         "letter": "C",
+         "text": "Progestérone"
+        },
+        {
+         "letter": "D",
+         "text": "Intra dermique"
+        },
+        {
+         "letter": "E",
+         "text": "Intra musculaire"
+        }
+       ],
+       "mode": "mcq",
+       "multi": true,
+       "answer": "B. Sous cutané ; E. Intra musculaire",
+       "answerLetters": [
+        "B",
+        "E"
+       ],
+       "explanation": "Les contraceptifs injectables combinés (CIC) s'administrent par voie intramusculaire (IM), tandis que le Sayana Press (acétate de médroxyprogestérone retard en dispositif Uniject) s'administre par voie souscutanée (SC) ; ces deux voies d'administration distinctes permettent de les différencier.\n\nSource : Cours SR/PF L2 — Chap. 12 & 13 : Contraceptifs injectables (CIC et Sayana Press).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__51",
+       "num": "52",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "L’implant est contre indiqué chez :",
+       "options": [
+        {
+         "letter": "A",
+         "text": "La pauci pare"
+        },
+        {
+         "letter": "B",
+         "text": "La nullipare"
+        },
+        {
+         "letter": "C",
+         "text": "La ménopausée"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "C. La ménopausée",
+       "answerLetters": [
+        "C"
+       ],
+       "explanation": "L'implant sous-cutané est utilisable sans restriction (catégorie 1) chez la nullipare comme chez la paucipare ; chez la femme ménopausée, l'arrêt définitif de la fonction ovarienne rend toute contraception inutile et non indiquée.\n\nSource : Cours SR/PF L2 — Chap. 13 : Indications et contre-indications des implants.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__52",
+       "num": "53",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Une patiente de 26 ans, porteuse d'un dispositif intra-utérin au lévonorgestrel depuis huit mois, consulte car elle n'a plus ses règles du tout depuis 4 mois. Elle s'inquiète d'une possible grossesse ou d'une pathologie. Quel est votre premier diagnostic?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Ménopause précoce iatrogène"
+        },
+        {
+         "letter": "B",
+         "text": "Echec de la contraception"
+        },
+        {
+         "letter": "C",
+         "text": "Aménorrhée"
+        },
+        {
+         "letter": "D",
+         "text": "grossesse extra utérine"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "C. Aménorrhée",
+       "answerLetters": [
+        "C"
+       ],
+       "explanation": "",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__53",
+       "num": "54",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Quelle est l’attitude du prestataire face à la patiente ?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Rassurer"
+        },
+        {
+         "letter": "B",
+         "text": "Retirer le dispositif intra utérin"
+        },
+        {
+         "letter": "C",
+         "text": "Réaliser un curetage"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "A. Rassurer",
+       "answerLetters": [
+        "A"
+       ],
+       "explanation": "Après avoir écarté une grossesse par l'interrogatoire et l'examen clinique, le prestataire doit rassurer la patiente en lui expliquant que l'aménorrhée sous DIU hormonal est sans danger pour sa santé ni sa fertilité future, et ne nécessite pas le retrait du dispositif.\n\nSource : Cours SR/PF L2 — Conduite à tenir devant une aménorrhée sous contraceptif progestatif.",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      },
+      {
+       "id": "aboisso-3__ssr-pf__54",
+       "num": "55",
+       "type": "QCM",
+       "typeLabel": "QCM",
+       "partieTitle": "Questions à choix multiple (QCM)",
+       "caseTitle": null,
+       "caseData": null,
+       "text": "Cochez la qualité morale d’un bon conseiller",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Comprend les avantages de toutes les méthodes contraceptives"
+        },
+        {
+         "letter": "B",
+         "text": "Comprend les facteurs qui influencent le choix d’une méthode"
+        },
+        {
+         "letter": "C",
+         "text": "Encourage le client à poser des questions"
+        }
+       ],
+       "mode": "mcq",
+       "multi": false,
+       "answer": "C. Encourage le client à poser des questions",
+       "answerLetters": [
+        "C"
+       ],
+       "explanation": "Les propositions a et b relèvent des connaissances techniques du prestataire, tandis qu'encourager le client à poser des questions traduit une qualité morale et relationnelle (ouverture, empathie, respect du client) indispensable au bon counseling.\n\nSource : Cours SR/PF L2 — Chap. 6 : Qualités morales nécessaires pour un bon counseling (p. 21).",
+       "sourceDoc": "S3 : 2026 · ABOISSO · SSR / PF (D.E blanc 2026)",
+       "sourceFile": "DEB_SR-PF_ABS_SFM_25-26.docx",
+       "sourcePage": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

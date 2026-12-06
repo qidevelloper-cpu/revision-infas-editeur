@@ -1,8 +1,8 @@
 {
  "format": 1,
  "source": "version de travail (dérivée de la référence 62caed85)",
- "taille": 131141448,
- "sha256": "42aa98fd180c5447361987dea8cb475dcc4d1f0f7c466e9d29166e1597c04112",
+ "taille": 131802993,
+ "sha256": "3763292bd57fd3aa68f06234bc083361796253017045fc8908b6dacda8d80e24",
  "statistiques": {
   "blocs": 1160,
   "images_binaires": 1118,
@@ -16892,8 +16892,8 @@
   {
    "type": "bloc",
    "id": "app-xdata-plusapp",
-   "octets": 21981,
-   "sha256": "9d430a0b4dafe95f4a288ec672c3e007a24e49b549ba97aaa8090952e13e77a1",
+   "octets": 23577,
+   "sha256": "fd2a8dfcc36c8491a2cf53f11f39dd5e3c2d9b51c3a5fc5d328e57a3298802cc",
    "fichier": "plus-applis/index.json",
    "codage": "brut"
   },
@@ -16905,8 +16905,8 @@
   {
    "type": "bloc",
    "id": "app-xdata-plusnat-xmvkq4zed",
-   "octets": 4109291,
-   "sha256": "731df3c8679c75194a4214aee098c225acd5fe3821c93e0fc678b8b25dfebddd",
+   "octets": 4311177,
+   "sha256": "c6f663c4be6c4f360984d89e2e903736e2f08ac637cda7c59a4ab80b6c06a095",
    "fichier": "plus-applis/xmvkq4zed-natif.json",
    "codage": "brut"
   },
@@ -17675,6 +17675,84 @@
    "octets": 3210,
    "sha256": "f9db195dccb5e5acd91326ad82e96326148044beb810a9fb21801f7f07315932",
    "fichier": "plus-applis/xmvkq4zed/zzx-sj-prepa-med-j10-sf3-q57.json",
+   "codage": "brut"
+  },
+  {
+   "type": "html",
+   "texte": "</script>\n<script type=\"text/plain\" id=\"app-src-xmvkq4zed--zzy-s3-2026-aboisso-gyneco\">",
+   "sha256": "38a02ce3dc239ced5ea5fb47718c9444c892cfc7a9f4ff62134f7464b325c36a"
+  },
+  {
+   "type": "bloc",
+   "id": "app-src-xmvkq4zed--zzy-s3-2026-aboisso-gyneco",
+   "octets": 77266,
+   "sha256": "4a059fe3c62c3c3c55cc72ff35d993eed973266757b0f36a96d2003d542ed402",
+   "fichier": "plus-applis/xmvkq4zed/zzy-s3-2026-aboisso-gyneco.json",
+   "codage": "brut"
+  },
+  {
+   "type": "html",
+   "texte": "</script>\n<script type=\"text/plain\" id=\"app-src-xmvkq4zed--zzy-s3-2026-aboisso-ssrpf\">",
+   "sha256": "6d382726ec05a65c80aab492216de5245818e69c09d1340724da7865a39130fa"
+  },
+  {
+   "type": "bloc",
+   "id": "app-src-xmvkq4zed--zzy-s3-2026-aboisso-ssrpf",
+   "octets": 72043,
+   "sha256": "ab2d8886c729df5c07f3f65087747e4a03b051ef8d2cb2561d2fe49484a703f4",
+   "fichier": "plus-applis/xmvkq4zed/zzy-s3-2026-aboisso-ssrpf.json",
+   "codage": "brut"
+  },
+  {
+   "type": "html",
+   "texte": "</script>\n<script type=\"text/plain\" id=\"app-src-xmvkq4zed--zzy-s3-2026-daloa-gyneco\">",
+   "sha256": "6220aa267c73996b8ac6398d7d9b33c389e9ccf12fa96a53828270e19fecb190"
+  },
+  {
+   "type": "bloc",
+   "id": "app-src-xmvkq4zed--zzy-s3-2026-daloa-gyneco",
+   "octets": 78572,
+   "sha256": "16605028b7cdbad0e3b0597fc92de33cf47827394a4e95d116fe4ffb141db8d7",
+   "fichier": "plus-applis/xmvkq4zed/zzy-s3-2026-daloa-gyneco.json",
+   "codage": "brut"
+  },
+  {
+   "type": "html",
+   "texte": "</script>\n<script type=\"text/plain\" id=\"app-src-xmvkq4zed--zzy-s3-2026-daloa-ssrpf\">",
+   "sha256": "aaa27b4257605dbaecacc6b1069381a2dbf3841b070b9c144049502694523da1"
+  },
+  {
+   "type": "bloc",
+   "id": "app-src-xmvkq4zed--zzy-s3-2026-daloa-ssrpf",
+   "octets": 63576,
+   "sha256": "f4230083a397c841e7ee50573a7affbe6406831cf174bf77cc86ad6f6c475ae2",
+   "fichier": "plus-applis/xmvkq4zed/zzy-s3-2026-daloa-ssrpf.json",
+   "codage": "brut"
+  },
+  {
+   "type": "html",
+   "texte": "</script>\n<script type=\"text/plain\" id=\"app-src-xmvkq4zed--zzy-s3-2026-man-gyneco\">",
+   "sha256": "2c55664fb944e2af98508d49c6840f31a299aa4155c50f1d7e4a9fd1d7019a4d"
+  },
+  {
+   "type": "bloc",
+   "id": "app-src-xmvkq4zed--zzy-s3-2026-man-gyneco",
+   "octets": 73334,
+   "sha256": "f4c9687032461a09277fb110746965fe21a1c7abf9877e71be77df04f6ee7bc2",
+   "fichier": "plus-applis/xmvkq4zed/zzy-s3-2026-man-gyneco.json",
+   "codage": "brut"
+  },
+  {
+   "type": "html",
+   "texte": "</script>\n<script type=\"text/plain\" id=\"app-src-xmvkq4zed--zzy-s3-2026-man-ssrpf\">",
+   "sha256": "bbf7e54076d520d80ee82a5faaf22b08fe9406a93682412ad84c12d22a0352b5"
+  },
+  {
+   "type": "bloc",
+   "id": "app-src-xmvkq4zed--zzy-s3-2026-man-ssrpf",
+   "octets": 92765,
+   "sha256": "81457788edefa75cb6c10235b97f332562b960fc732892e1f9b57a878e443bb6",
+   "fichier": "plus-applis/xmvkq4zed/zzy-s3-2026-man-ssrpf.json",
    "codage": "brut"
   },
   {
