@@ -1,8 +1,8 @@
 {
  "format": 1,
  "source": "version de travail (dérivée de la référence 62caed85)",
- "taille": 131908493,
- "sha256": "d2d121899297bde8f333f32e57998f756847244d7218e9963269ea9f3506f9e9",
+ "taille": 132028641,
+ "sha256": "dbed231b5c22b3a8b1272aba583fb30fa39efa6634ae5aeee75caed4bce6b37b",
  "statistiques": {
   "blocs": 1160,
   "images_binaires": 1118,
@@ -16892,8 +16892,8 @@
   {
    "type": "bloc",
    "id": "app-xdata-plusapp",
-   "octets": 23881,
-   "sha256": "2fe4f778bb735e9525d1f0cfb25add57b4c81c3b19365b0b117adb0b267c1d90",
+   "octets": 24143,
+   "sha256": "efd5a3076b210d67424ea32efca30f403514a2de058c207e29a7cb56234bf75c",
    "fichier": "plus-applis/index.json",
    "codage": "brut"
   },
@@ -16905,8 +16905,8 @@
   {
    "type": "bloc",
    "id": "app-xdata-plusnat-xmvkq4zed",
-   "octets": 4344624,
-   "sha256": "fa09436cf1d287946a2ee201019ca9bce8819185da73131160d176063ddf66b2",
+   "octets": 4383791,
+   "sha256": "32cfcac753b49ff4788c4f3087a6b79d099da0ea153a935845d81854ee2f0481",
    "fichier": "plus-applis/xmvkq4zed-natif.json",
    "codage": "brut"
   },
@@ -17766,6 +17766,19 @@
    "octets": 71663,
    "sha256": "61230c1066e09350f791536d6cf1c092debf50e87178fb3655d6ab77463062c3",
    "fichier": "plus-applis/xmvkq4zed/zzz-s3-2026-bouake-gyneco.json",
+   "codage": "brut"
+  },
+  {
+   "type": "html",
+   "texte": "</script>\n<script type=\"text/plain\" id=\"app-src-xmvkq4zed--zzz-s3-2026-bouake-ssrpf\">",
+   "sha256": "ef10c44c618f200b9b79305d9098f04b3b6b8322942db4a755df83fbea07ca14"
+  },
+  {
+   "type": "bloc",
+   "id": "app-src-xmvkq4zed--zzz-s3-2026-bouake-ssrpf",
+   "octets": 80634,
+   "sha256": "992b56634ae7ffdac34cce132a98f64513a54a1394d68f59e7930ac2050c33b1",
+   "fichier": "plus-applis/xmvkq4zed/zzz-s3-2026-bouake-ssrpf.json",
    "codage": "brut"
   },
   {
