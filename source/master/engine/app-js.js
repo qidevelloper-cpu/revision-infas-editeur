@@ -3962,14 +3962,19 @@ window.riPresenceNom=f=>{try{return RIC.presence(f)}catch(e){}};
   const H={apikey:RIC.key,'Content-Type':'application/json'};let cur=lireC(),meta=null;try{meta=JSON.parse(localStorage.getItem(CK+'_t')||'null')}catch(e){}
   /* socle livré avec l'appli (corrections.json, tools/corrections_socle.py) : pas de liste complète depuis Supabase (données Supabase),
      seulement les corrections publiées ou annulées depuis sa date */
-  if(!Array.isArray(cur)||!meta||!meta.t||t-(meta.at||0)>7*864e5){try{const rs=await fetch('corrections.json');if(rs.ok){const so=await rs.json();
+  const IT0=(E.content&&E.content.corrIntT)||null;   /* liste gardée plus ancienne que les corrections intégrées : on repart du socle (petit) */
+  if(!Array.isArray(cur)||!meta||!meta.t||t-(meta.at||0)>7*864e5||(IT0&&String(meta.t)<IT0)){try{const rs=await fetch('corrections.json');if(rs.ok){const so=await rs.json();
    if(so&&so.t&&Array.isArray(so.a)&&so.a.length===so.n){cur=so.a;meta={t:so.t,at:t,socle:1}}}}catch(e){}}
   const dep=p=>fetch(RIC.url+'/rest/v1/rpc/corrections_depuis',{method:'POST',headers:H,body:JSON.stringify({p_t:p})}).catch(()=>({ok:false}));   /* erreur réseau ou fonction absente : liste complète comme avant */
   let L=null,nt=null;const neuf=!Array.isArray(cur)||!meta||!meta.t||t-(meta.at||0)>7*864e5;
-  let r=await dep(neuf?null:meta.t);
+  /* corrections intégrées dans l'appli (content.corrInt, jusqu'à content.corrIntT) : jamais redemandées à Supabase, seulement les plus récentes */
+  const CQ=(E.content&&E.content.q)||{},IT=(E.content&&E.content.corrIntT)||null,IQ=IT?Object.keys(CQ).filter(k=>CQ[k]&&CQ[k].__tdb&&!CQ[k].__tdbDe):[];
+  const pt=neuf?IT:(IT&&String(meta.t)<IT?IT:meta.t);
+  let r=await dep(pt);
   if(r.ok){let j=await r.json();
-   if(j&&Array.isArray(j.a)&&!neuf){const M=new Map(cur.map(x=>[x.qid,x]));(j.r||[]).forEach(q=>M.delete(q));j.a.forEach(x=>M.set(x.qid,x));L=[...M.values()].sort((a,b)=>a.id-b.id);
-    if(L.length!==j.n){L=null;r=await dep(null);j=r.ok?await r.json():null;if(j&&Array.isArray(j.a)){L=j.a;nt={t:j.t,at:t}}}else nt={t:j.t,at:meta.at}}
+   if(j&&Array.isArray(j.a)&&(!neuf||IT)){const M=new Map((Array.isArray(cur)?cur:[]).map(x=>[x.qid,x]));(j.r||[]).forEach(q=>M.delete(q));j.a.forEach(x=>M.set(x.qid,x));L=[...M.values()].sort((a,b)=>a.id-b.id);
+    const nb=IT?new Set(IQ.concat(L.map(x=>x.qid))).size:L.length;
+    if(nb!==j.n){L=null;r=await dep(null);j=r.ok?await r.json():null;if(j&&Array.isArray(j.a)){L=j.a;nt={t:j.t,at:t}}}else nt={t:j.t,at:neuf||!meta?t:meta.at}}
    else if(j&&Array.isArray(j.a)){L=j.a;nt={t:j.t,at:t}}}
   if(!L){r=await fetch(RIC.url+'/rest/v1/rpc/corrections_actives',{method:'POST',headers:H,body:'{}'}).catch(()=>({ok:false}));
    if(r.ok){L=await r.json().catch(()=>null);if(!Array.isArray(L))L=null;nt=null}
