@@ -10,6 +10,71 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const jsq=s=>esc(String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"));
 const clone=o=>JSON.parse(JSON.stringify(o));
 const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
+/* ---------- journal d'erreurs + écran de secours (audit du 22/12/2026, choix de Daniel) ----------
+   Une erreur sur le téléphone de l'élève : gardée ici (20 dernières, clé ri_err), envoyée au tableau de bord en événement
+   « erreur_appli » (5 au plus par jour et par téléphone, sans doublon ; supabase/outils/6_erreurs_appli.sql), avec un code court E-XXXX.
+   Écran de secours « Recharger l'appli » si rien ne s'affiche 10 s après le lancement, ou si une appli ouverte reste vide.
+   Placé tout en haut du moteur pour attraper aussi les erreurs du démarrage. */
+const RIERR=(function(){
+ const K='ri_err',KJ='ri_err_j',MAXJ=5,DELAI=10e3;
+ let vu=false;
+ const lire=()=>{try{const a=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+ const ecrire=a=>{try{localStorage.setItem(K,JSON.stringify(a.slice(-20)))}catch(e){}};
+ const tx=(k,d)=>{try{return Tx(k,d)}catch(e){return d}};
+ const modeEdition=()=>{try{return typeof EDITMODE!=='undefined'&&!!EDITMODE}catch(e){return false}};
+ function tel(){const u=navigator.userAgent||'';const m=u.match(/Android [\d.]+|iPhone OS [\d_]+|iPad|Windows NT [\d.]+|Mac OS X [\d_]+/);return m?m[0].replace(/_/g,'.').replace('iPhone OS','iPhone'):'autre'}
+ function version(){try{const R=window.__REL;return R&&(R.hist&&R.hist[0]&&R.hist[0].date||R.v)||''}catch(e){return''}}
+ function envoyer(){
+  let tr=null;try{if(typeof RIC!=='undefined'&&RIC.track)tr=RIC.track}catch(e){}
+  if(!tr)return;
+  const a=lire(),j=new Date().toISOString().slice(0,10);let n=null;try{n=JSON.parse(localStorage.getItem(KJ)||'null')}catch(e){}
+  if(!n||n.j!==j||!Array.isArray(n.v))n={j,v:[]};
+  let ch=false;
+  a.forEach(x=>{if(x.s)return;x.s=1;ch=true;const cle=x.ou+'|'+x.m+'|'+x.vu;if(n.v.length>=MAXJ||n.v.includes(cle))return;n.v.push(cle);
+   try{tr('erreur_appli',{code:x.c,ou:x.ou,msg:x.m,pile:x.st,secours:x.vu?1:0,version:x.ve,tel:x.tl})}catch(e){}});
+  if(ch){ecrire(a);try{localStorage.setItem(KJ,JSON.stringify(n))}catch(e){}}
+ }
+ function noter(ou,e,secours){try{
+  if(e&&typeof e==='object'){if(e.__ri)return e.__ri;}
+  const m=String(e&&(e.message||(e.reason&&(e.reason.message||e.reason)))||e||'?').slice(0,200);
+  const st=String(e&&e.stack||'').split('\n').slice(0,3).join(' | ').slice(0,300);
+  const x={c:'E-'+Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'X'),ou:String(ou||'?').slice(0,60),m,st,t:Date.now(),vu:secours?1:0,ve:version(),tl:tel()};
+  try{if(e&&typeof e==='object')e.__ri=x}catch(_){}
+  const a=lire();a.push(x);ecrire(a);try{console.warn('[Révision INFAS] erreur',x.c,x.ou,m)}catch(_){}
+  setTimeout(envoyer,0);return x}catch(_){return null}}
+ const vide=el=>!el||(!String(el.innerText||el.textContent||'').trim()&&!el.querySelector('img,svg,canvas,iframe,video,input,button,textarea'));
+ function cadreAppli(){const f=document.querySelector('#appKeep.on')||document.querySelector('#appFrame:not(.hide)');let d=null;try{d=f&&f.contentDocument}catch(e){}return{f,d}}
+ function ecouterAppli(){const {f,d}=cadreAppli();try{const w=f&&f.contentWindow;if(!w||w.__riErr)return;w.__riErr=1;const id=(f.getAttribute('data-mid')||f.id||'appli');
+  w.addEventListener('error',ev=>noter('appli:'+id,ev.error||ev.message));w.addEventListener('unhandledrejection',ev=>noter('appli:'+id,ev.reason))}catch(e){}}
+ function surveillerAppli(n){n=n||0;setTimeout(()=>{try{
+  if(typeof VIEW==='undefined'||VIEW!=='appview')return;ecouterAppli();const {d}=cadreAppli();
+  if(!d||d.readyState!=='complete'){if(n<5)surveillerAppli(n+1);return}
+  if(document.hidden){if(n<5)surveillerAppli(n+1);return}
+  if(vide(d.body))secours(noter('appli vide',new Error('appli ouverte sans contenu après '+((n+1)*DELAI/1e3)+' s'),1))}catch(e){}},DELAI)}
+ function ecranVide(){try{if(typeof VIEW!=='undefined'&&VIEW==='appview')return false}catch(e){}return vide(document.getElementById('app'))}
+ function verifier(ms,x){setTimeout(()=>{try{if(vu||modeEdition())return;if(document.hidden){document.addEventListener('visibilitychange',function f(){if(!document.hidden){document.removeEventListener('visibilitychange',f);verifier(1500,x)}});return}
+  if(ecranVide()){const y=x||noter('démarrage',new Error('écran vide'),1);if(x){x.vu=1;x.s=0;ecrire(lire().map(z=>z.c===x.c?x:z))}secours(y)}}catch(e){}},ms)}
+ function secours(x){if(vu||modeEdition())return;vu=true;try{
+  const c=x&&x.c||'';const o=document.createElement('div');o.id='risecours';o.setAttribute('role','alertdialog');
+  o.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 26px;text-align:center;font-family:inherit;color:#16231F';
+  let wa='';try{if(typeof RIC!=='undefined'&&RIC.waAdmin)wa=RIC.waAdmin(tx('err.wa',"Bonjour, l'appli Révision INFAS ne s'affiche pas chez moi.")+' Code : '+c+(version()?' · version du '+version().split('-').reverse().slice(0,2).join('/'):'')+' · '+tel())}catch(e){}
+  o.innerHTML='<div style="font-size:64px;line-height:1">😕</div><h2 style="font-size:26px;margin:14px 0 8px;font-weight:800">'+esc(tx('err.titre',"Petit souci d'affichage"))+'</h2>'+
+   '<p style="font-size:17px;line-height:1.45;margin:0 0 8px;color:#3d4a46">'+esc(tx('err.texte',"L'appli n'a pas réussi à s'afficher correctement."))+'</p>'+
+   '<div style="background:#eaf7f0;color:#1a7f50;border-radius:14px;padding:10px 14px;font-size:15px;margin:10px 0 22px;max-width:420px">✅ '+esc(tx('err.garde','Tes réponses et ta progression sont gardées sur ce téléphone.'))+'</div>'+
+   '<button type="button" id="risecoursR" style="width:100%;max-width:420px;background:#2563EB;color:#fff;font:inherit;font-weight:800;font-size:19px;border:0;border-radius:18px;padding:18px;cursor:pointer">🔄 '+esc(tx('err.recharger',"Recharger l'appli"))+'</button>'+
+   (wa?'<a id="risecoursW" href="'+esc(wa)+'" target="_blank" rel="noopener" style="display:block;box-sizing:border-box;width:100%;max-width:420px;background:#fff;color:#1a7f50;font-weight:600;font-size:16px;border:2px solid #cdebd9;border-radius:18px;padding:14px;margin-top:12px;text-decoration:none">💬 '+esc(tx('err.prevenir',"Ça recommence ? Prévenir l'administrateur"))+'</a>':'')+
+   (c?'<div style="font-size:13px;color:#8a9692;margin-top:18px">'+esc(tx('err.code',"Code à donner à l'administrateur :"))+' <b>'+esc(c)+'</b></div>':'');
+  (document.body||document.documentElement).appendChild(o);
+  o.querySelector('#risecoursR').onclick=()=>{try{location.reload()}catch(e){}};
+  const w=o.querySelector('#risecoursW');if(w)w.onclick=()=>{try{RIC.track('contact_admin',{motif:'erreur',code:c})}catch(e){}};
+  setTimeout(envoyer,0)}catch(e){}}
+ window.addEventListener('error',ev=>{const x=noter('page',ev.error||ev.message);verifier(1500,x)});
+ window.addEventListener('unhandledrejection',ev=>{noter('promesse',ev.reason)});
+ window.addEventListener('pagehide',envoyer);
+ verifier(DELAI);setTimeout(envoyer,DELAI+2e3);
+ return{noter,verifier,surveillerAppli,secours,liste:lire,envoyer}
+})();
+window.RIERR=RIERR;
 const DATA0=JSON.parse($('#app-data').textContent);
 const EMB=JSON.parse(($('#app-edits')||{}).textContent||'{}');
 const META=Object.assign({appId:'revInfas',brand:['RÉVISION','INFAS'],welcome:'Bienvenue',tagline:'En marche vers la maîtrise et l’excellence',signature:'Créé par <b>Daniel Noufe</b> · INFAS',title:'Révision INFAS',defaultPalette:0,sujet:50},DATA0.meta||{});
@@ -1807,7 +1872,7 @@ function corrPatch(){var J='j-preparation-de';function city(n){return String(n).
 /* plus de profil dans cette appli (le grade et les couleurs sont ceux de Révision INFAS) */
  function noProfile(){var b=document.querySelector('#bnav button[data-go="profile"]');if(b)b.remove()}
  var st=document.createElement('style');st.textContent='html,body{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.mat-tile,.chip,.ri-antc,.ri-js,#cfg-mode button,.config-card button{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:transform .12s ease,background-color .15s ease,border-color .15s ease}.mat-tile:active,.chip:active,.ri-antc:active,.ri-js:active,#cfg-mode button:active{transform:scale(.97)}.lq-h .t{font-size:18px!important;letter-spacing:.03em!important}.lq-h .n{font-size:12.5px!important}#cfg-antennes{display:flex!important;flex-direction:column!important;gap:5px!important}#cfg-antennes>.chip{align-self:flex-start}.ri-antrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}.ri-ants{min-width:0}.ri-antc{font-weight:800;font-size:13.5px}.ri-ants .chip{width:100%!important;box-sizing:border-box!important;overflow:hidden;display:flex!important;justify-content:space-between!important;gap:4px;padding:6px 8px!important;font-size:12.5px!important;min-height:0!important;margin:0!important;white-space:nowrap}#cfg-antennes .chip-count{font-size:10.5px!important;padding:1px 5px!important}.ri-3 .ri-ants .chip{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:5px 3px!important;white-space:normal!important;text-align:center}.ri-3 .ri-antc{font-size:12.5px}.ri-subh{font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.4px;margin:12px 4px 4px;opacity:.85}.ri-jyear{display:flex;flex-direction:column;gap:6px;margin-top:4px}.ri-jyh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 4px 2px;cursor:pointer;border-radius:10px}.ri-jyh.on .ri-antc::after{content:" ✓"}.ri-jgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ri-jgrid .chip{width:100%!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:6px 4px!important;margin:0!important;min-height:0!important;text-align:center;white-space:normal!important;font-size:12.5px!important}.ri-jl{font-weight:800;line-height:1.2}.ri-js{font-size:10.5px;opacity:.75;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ri-jgrid .chip-count{margin:0!important}@media(max-width:380px){.ri-jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}';document.head.appendChild(st);
- noProfile();fixList();setInterval(function(){noProfile();fixList()},500);try{renderHome()}catch(e){}}
+ noProfile();fixList();setInterval(function(){noProfile();fixList()},500);try{renderHome()}catch(e){try{parent.RIERR.noter('appli:accueil',e)}catch(_){}}}
 function corrCss(){const t=palette(),cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();const card=v('--card')||'#fff',ink=v('--ink')||'#16231F',soft=v('--soft')||'#5E6E68',line=v('--line')||'#E1DDD2';
  return `.sig.top,.wrap>.sig,body>.sig,.sig-divider{display:none!important}
  body{background:${t.bg}!important}
@@ -2046,7 +2111,7 @@ function keepSig(mid){try{return JSON.stringify([palette(),S.fz||1,E.gts||1,appU
 function keepEl(){let f=$('#appKeep');if(!f){f=document.createElement('iframe');f.id='appKeep';f.className='appkeep';f.title='app';document.body.appendChild(f)}return f}
 function keepPrepare(mid){if(!MATI[mid]||VIEW==='appview')return;const sig=keepSig(mid);if(KEEP&&KEEP.mid===mid&&KEEP.sig===sig)return;
  const f=keepEl();f.classList.remove('on');KEEP={mid,sig,el:f,ready:false};const oc=ctx;ctx={id:mid};f.id='appFrame';const ld=document.createElement('div');ld.id='appLoad';ld.style.display='none';document.body.appendChild(ld);
- try{appViewAfter()}catch(e){}ctx=oc;let n=0;const t=setInterval(()=>{n++;if(f.getAttribute('srcdoc')||n>400){clearInterval(t);f.id='appKeep';const l=$('#appLoad');if(l&&l.parentNode===document.body)l.remove();f.onload=()=>{if(KEEP&&KEEP.el===f)KEEP.ready=true};if(f.getAttribute('srcdoc'))setTimeout(()=>{if(KEEP&&KEEP.el===f)KEEP.ready=true},4000)}},25)}
+ try{appViewAfter()}catch(e){RIERR.noter('appli:ouverture',e)}ctx=oc;let n=0;const t=setInterval(()=>{n++;if(f.getAttribute('srcdoc')||n>400){clearInterval(t);f.id='appKeep';const l=$('#appLoad');if(l&&l.parentNode===document.body)l.remove();f.onload=()=>{if(KEEP&&KEEP.el===f)KEEP.ready=true};if(f.getAttribute('srcdoc'))setTimeout(()=>{if(KEEP&&KEEP.el===f)KEEP.ready=true},4000)}},25)}
 function keepPlace(){const f=KEEP&&KEEP.el,w=$('.appwrap');if(!f||!w)return;const r=w.getBoundingClientRect();let top=r.top;$$('.appwrap > *').forEach(x=>{if(x.id==='appFrame'||x.id==='appLoad'||x.classList.contains('appframe'))return;const b=x.getBoundingClientRect();if(b.height&&b.bottom>top)top=b.bottom});
  f.style.top=top+'px';f.style.left=r.left+'px';f.style.width=r.width+'px';f.style.height=Math.max(100,r.bottom-top)+'px'}
 /* à l'ouverture d'une appli gardée : on affiche le cadre déjà prêt au lieu de recharger */
@@ -3982,7 +4047,7 @@ window.riPresenceNom=f=>{try{return RIC.presence(f)}catch(e){}};
    if(!L&&meta&&meta.socle&&Array.isArray(cur)){L=cur;nt={t:meta.t,at:0,socle:1}}
    if(!L)return}
   const avant=JSON.stringify(lireC()||[]);CORR=L;try{localStorage.setItem(CK,JSON.stringify(L));if(nt)localStorage.setItem(CK+'_t',JSON.stringify(nt));else localStorage.removeItem(CK+'_t')}catch(e){}
-  if(JSON.stringify(L)!==avant){try{applyContent();render()}catch(e){}}}catch(e){}}
+  if(JSON.stringify(L)!==avant){try{applyContent();render()}catch(e){RIERR.noter('corrections:affichage',e);RIERR.verifier(1500)}}}catch(e){RIERR.noter('corrections',e)}}
  window.riChargerCorrections=charger;
  try{appliquer()}catch(e){}
  setTimeout(()=>charger(true),1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)charger(false)});
@@ -4988,3 +5053,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  d.querySelectorAll('.lq-sec.j .lq-c').forEach(c=>{if(c.querySelector('.ri-jr'))return;const r=R[c.dataset.go];if(!r||r[1]<1)return;const t=c.querySelector('.tx')||c;const e=d.createElement('div');e.className='ri-jr';e.textContent=r[0]===r[1]?'J'+r[0]:'J'+r[0]+' à J'+r[1];t.appendChild(e)});
  return 1});
  setInterval(function(){try{if(typeof VIEW==='undefined'||VIEW!=='appview')return;const f=document.querySelector('#appKeep.on')||document.querySelector('#appFrame:not(.hide)');const d=f&&f.contentDocument;if(d)J(d,f.contentWindow)}catch(e){}},900)})();
+/* ---------- journal d'erreurs : dernier habillage de render() (toutes les surcharges passent par lui) ---------- */
+{const _renderErr=render;render=function(){try{return _renderErr.apply(this,arguments)}catch(e){RIERR.noter('affichage:'+(typeof VIEW!=='undefined'?VIEW:'?'),e);RIERR.verifier(1500);throw e}finally{try{if(typeof VIEW!=='undefined'&&VIEW==='appview')RIERR.surveillerAppli()}catch(_){}}}}
