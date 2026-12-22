@@ -5053,5 +5053,102 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  d.querySelectorAll('.lq-sec.j .lq-c').forEach(c=>{if(c.querySelector('.ri-jr'))return;const r=R[c.dataset.go];if(!r||r[1]<1)return;const t=c.querySelector('.tx')||c;const e=d.createElement('div');e.className='ri-jr';e.textContent=r[0]===r[1]?'J'+r[0]:'J'+r[0]+' à J'+r[1];t.appendChild(e)});
  return 1});
  setInterval(function(){try{if(typeof VIEW==='undefined'||VIEW!=='appview')return;const f=document.querySelector('#appKeep.on')||document.querySelector('#appFrame:not(.hide)');const d=f&&f.contentDocument;if(d)J(d,f.contentWindow)}catch(e){}},900)})();
+/* ---------- bouton « Mettre à jour l'appli » (22/12/2026, photos approuvées par Daniel) ----------
+   3 endroits : carte orange à l'accueil (seulement si le téléphone est en retard), Profil (toujours), volet ⋮ (toujours).
+   La version en ligne est lue avec ?maj=… : le service worker laisse passer cette adresse (sinon il rendrait la version gardée).
+   Passe directement à la dernière version, même si plusieurs mises à jour ont été manquées. */
+const RIMAJ=(function(){
+ const DUREE_MAX=120e3,RELANCE=10*60e3,KS='ri_maj_essai';
+ const REL=window.__REL||null;
+ const possible=()=>!!(REL&&REL.v&&/^http/.test(location.protocol)&&!window.__RI_LECTURE&&!(typeof EDITMODE!=='undefined'&&EDITMODE));
+ let distante=null,dernier=0,enCours=false;
+ const enRetard=()=>!!(distante&&distante.v&&distante.v!==REL.v);
+ const jour=(d,an)=>{try{const x=new Date(d+'T12:00:00');return isNaN(x)?'':x.toLocaleDateString('fr-FR',Object.assign({day:'numeric',month:'long'},an?{year:'numeric'}:{}))}catch(e){return''}};
+ const maDate=an=>jour(REL&&REL.hist&&REL.hist[0]&&REL.hist[0].date||'',an);
+ async function lireVersion(){
+  const A=typeof AbortController!=='undefined'?new AbortController():null,t=setTimeout(()=>A&&A.abort(),15e3);
+  try{const r=await fetch('version.json?maj='+Date.now(),{cache:'no-store',signal:A?A.signal:undefined});if(!r.ok)throw new Error('version.json '+r.status);
+   const j=await r.json();if(!j||!j.v)throw new Error('version.json illisible');distante=j;dernier=Date.now();return j}finally{clearTimeout(t)}}
+ async function verifier(){if(!possible()||enCours||document.hidden||!navigator.onLine||Date.now()-dernier<RELANCE)return;
+  try{await lireVersion();poser()}catch(e){}}   /* hors connexion : on réessaie au prochain retour dans l'appli */
+
+ /* ---- fenêtres ---- */
+ function fermer(){const o=document.getElementById('riMaj');if(o)o.remove()}
+ function fenetre(emo,titre,texte,boutons,extra){fermer();const o=document.createElement('div');o.id='riMaj';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',titre);
+  o.innerHTML='<div class="mjbx"><div class="e">'+emo+'</div><h3>'+esc(titre)+'</h3><p>'+esc(texte)+'</p>'+(extra||'')+'</div>';
+  const b=o.firstChild;(boutons||[]).forEach(([t,f,second])=>{const x=document.createElement('button');x.type='button';x.className='mjb'+(second?' s':'');x.textContent=t;x.onclick=f;b.appendChild(x)});
+  document.body.appendChild(o);const p=o.querySelector('button');if(p)p.focus()}
+ const pasDeConnexion=()=>fenetre('📶',Tx('maj.off.t','Pas de connexion'),Tx('maj.off.p','Active tes données ou le Wi-Fi, puis réessaie. Tu peux continuer à réviser.'),[[Tx('maj.re','Réessayer'),()=>lancer(true)],[Tx('maj.fermer','Fermer'),fermer,1]]);
+ const echec=()=>fenetre('⏳',Tx('maj.ko.t','La mise à jour n’est pas terminée'),Tx('maj.ko.p','La connexion est peut-être trop faible. Réessaie dans quelques minutes. Tu peux continuer à réviser.'),[[Tx('maj.re','Réessayer'),()=>lancer(true)],[Tx('maj.fermer','Fermer'),fermer,1]]);
+ const aJour=()=>{const d=maDate();fenetre('✅',Tx('maj.ok.t','Ton appli est à jour'),d?Tx('maj.ok.p','Tu as la dernière version, celle du {d}.',{d}):Tx('maj.ok.p2','Tu as la dernière version.'),[[Tx('maj.ok.b','OK'),fermer]])};
+ const attente=(t,p)=>fenetre('🔄',t,p,[],'<div class="mjbar"><i></i></div><p class="mjg">✅ '+esc(Tx('maj.garde','Ta progression est gardée'))+'</p>');
+
+ /* l'élève est-il au milieu d'un sujet ou d'une épreuve ? */
+ function occupe(){try{if(typeof FILS!=='undefined'&&FILS&&!FILS.fin)return true}catch(e){}try{if(typeof EX!=='undefined'&&EX&&VIEW==='exam')return true}catch(e){}return typeof VIEW!=='undefined'&&VIEW==='appview'}
+
+ /* attend que la nouvelle version soit prête sur le téléphone */
+ const prete=w=>new Promise((ok,ko)=>{const f=()=>{if(w.state==='installed'||w.state==='activating'||w.state==='activated')ok(w);else if(w.state==='redundant')ko(new Error('installation refusée'))};
+  w.addEventListener('statechange',f);f();setTimeout(()=>ko(new Error('installation trop longue')),DUREE_MAX)});
+ function recharger(){
+  try{sessionStorage.setItem(KS,JSON.stringify({de:REL.v,vers:distante&&distante.v,t:Date.now()}));if(VIEW==='profile')sessionStorage.setItem('ri_upd_retour',JSON.stringify({v:'profile',c:{},y:0,t:Date.now()}))}catch(e){}
+  location.reload()}
+ async function installer(){
+  const reg='serviceWorker' in navigator?await navigator.serviceWorker.getRegistration():null;
+  if(!reg){recharger();return}
+  await reg.update();
+  const w=reg.installing||reg.waiting;
+  if(!w){recharger();return}   /* déjà installée : il ne manquait que le rechargement */
+  await prete(w);
+  let fait=false;const go=()=>{if(!fait){fait=true;recharger()}};
+  navigator.serviceWorker.addEventListener('controllerchange',go);
+  if(w.state==='installed')w.postMessage('skip');
+  setTimeout(go,4000)}
+ async function lancer(sur){
+  if(enCours||!possible())return;
+  try{riVoletFermer()}catch(e){}
+  if(!sur&&occupe()){fenetre('✍️',Tx('maj.suj.t','Tu es au milieu d’un sujet'),Tx('maj.suj.p','Termine-le d’abord : la mise à jour peut attendre.'),[[Tx('maj.suj.a','Terminer mon sujet'),fermer],[Tx('maj.suj.b','Mettre à jour quand même'),()=>lancer(true),1]]);return}
+  if(!navigator.onLine){pasDeConnexion();return}
+  enCours=true;attente(Tx('maj.v.t','Je vérifie…'),Tx('maj.v.p','Recherche de la dernière version.'));
+  try{await lireVersion()}catch(e){enCours=false;pasDeConnexion();return}
+  if(!enRetard()){enCours=false;aJour();poser();return}
+  attente(Tx('maj.c.t','Mise à jour en cours…'),Tx('maj.c.p','Garde l’appli ouverte.'));
+  try{await installer()}catch(e){enCours=false;RIERR.noter('mise à jour',e);echec()}}
+ /* après le rechargement : dire si ça n'a pas marché (la réussite est annoncée par le bandeau ou ici) */
+ function bilan(){let x=null;try{x=JSON.parse(sessionStorage.getItem(KS)||'null');sessionStorage.removeItem(KS)}catch(e){}
+  if(!x||Date.now()-x.t>120e3)return;
+  if(x.de===REL.v)echec();else setTimeout(()=>{if(!document.getElementById('relAuto')&&!document.getElementById('relNote'))toast(Tx('maj.fait','✅ Appli mise à jour'),3500)},1500)}
+
+ /* ---- les 3 endroits ---- */
+ function poser(){try{
+  if(!possible())return;const app=document.getElementById('app');if(!app)return;
+  const c=app.querySelector('.mj-home');
+  if(VIEW==='home'&&S.onb&&enRetard()){if(!c){const r=app.querySelector('.ri-telraccourci')||app.querySelector('.card');if(r)r.insertAdjacentHTML('beforebegin',
+    '<button type="button" class="mj o mj-home" onclick="RIMAJ.lancer()"><span class="ic">🔄</span><span class="tx"><b>'+T('maj.h.t','Une mise à jour t’attend')+'</b><small>'+T('maj.h.p','Touche ici pour avoir les derniers sujets')+'</small></span><span class="go">›</span></button>')}}
+  else if(c)c.remove();
+  if(VIEW==='profile'&&!app.querySelector('.mj-profil')){const r=app.querySelector('.card'),d=maDate(true);if(r)r.insertAdjacentHTML('beforebegin',
+    '<div class="card mj-profil"><h3>'+T('maj.p.t','🔄 Mise à jour de l’appli')+'</h3>'+(d?'<div>'+T('maj.p.v','Ta version :')+' <b>'+esc(d)+'</b></div>':'')+'<div class="muted small">'+T('maj.p.p','Touche le bouton pour avoir les derniers sujets et corrections.')+'</div><button type="button" class="mjb" onclick="RIMAJ.lancer()">'+T('maj.p.b','🔄 Mettre à jour maintenant')+'</button></div>')}
+ }catch(e){RIERR.noter('mise à jour:affichage',e)}}
+ function poserVolet(){try{if(!possible())return;const t=document.getElementById('riVoTabs');if(!t)return;
+  let b=document.querySelector('#riVolet .mj-volet');if(!b){t.insertAdjacentHTML('beforebegin','<button type="button" class="mj mj-volet" onclick="RIMAJ.lancer()"></button>');b=document.querySelector('#riVolet .mj-volet')}
+  const d=maDate(),r=enRetard();b.classList.toggle('o',r);
+  b.innerHTML='<span class="ic">🔄</span><span class="tx"><b>'+T('maj.vo.t','Mettre à jour l’appli')+'</b><small>'+(r?T('maj.vo.r','Une mise à jour t’attend'):d?T('maj.vo.v','Version du {d}',{d}):'')+'</small></span><span class="go">›</span>'}catch(e){RIERR.noter('mise à jour:volet',e)}}
+ if(possible()){
+  const st=document.createElement('style');st.id='ri-majcss';st.textContent=`.mj{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;font:inherit;color:var(--ink,#16231F);background:var(--card,#fff);border:2px solid #2563EB;border-radius:20px;padding:14px;margin:12px 0;cursor:pointer}
+ .mj.o{border-color:#E8772E}.mj .ic{flex:none;width:46px;height:46px;border-radius:50%;background:#2563EB;display:grid;place-items:center;font-size:23px}.mj.o .ic{background:#E8772E}
+ .mj .tx{flex:1;min-width:0;display:flex;flex-direction:column}.mj b{font-size:16.5px;line-height:1.25}.mj small{font-size:13.5px;opacity:.8;margin-top:2px}.mj .go{font-size:24px;font-weight:800;color:#2563EB}.mj.o .go{color:#E8772E}
+ .mj-volet{width:calc(100% - 28px);margin:4px 14px 10px;flex:none}
+ .mjb{display:block;width:100%;box-sizing:border-box;min-height:52px;border:0;border-radius:16px;background:#2563EB;color:#fff;font:inherit;font-weight:800;font-size:17px;margin-top:14px;cursor:pointer}.mjb.s{background:transparent;color:inherit;border:2px solid var(--line,#dbe5f1);font-size:15.5px;margin-top:10px}
+ #riMaj{position:fixed;inset:0;z-index:10002;background:rgba(10,20,40,.55);display:flex;align-items:center;justify-content:center;padding:22px}
+ #riMaj .mjbx{background:var(--card,#fff);color:var(--ink,#16231F);border-radius:24px;padding:24px 20px;width:100%;max-width:400px;box-sizing:border-box;text-align:center}
+ #riMaj .e{font-size:46px;line-height:1.1}#riMaj h3{font-size:21px;margin:10px 0 6px;font-weight:800}#riMaj p{font-size:15.5px;line-height:1.45;margin:0;opacity:.9}#riMaj .mjg{font-size:14px;margin-top:10px}
+ .mjbar{height:12px;border-radius:9px;background:var(--line,#dbe5f1);margin:18px 0 8px;overflow:hidden}.mjbar i{display:block;height:100%;width:40%;background:#2563EB;border-radius:9px;animation:mjva 1.4s ease-in-out infinite}
+ @keyframes mjva{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media(prefers-reduced-motion:reduce){.mjbar i{animation:none;width:100%;opacity:.6}}`;document.head.appendChild(st);
+  const _r=render;render=function(){const x=_r.apply(this,arguments);poser();return x};
+  const _v=riVoletOuvrir;riVoletOuvrir=function(){const x=_v.apply(this,arguments);poserVolet();return x};
+  setTimeout(()=>{bilan();poser();verifier()},3500);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifier()});window.addEventListener('online',verifier)}
+ return{lancer,verifier,poser,enRetard}
+})();
+window.RIMAJ=RIMAJ;
 /* ---------- journal d'erreurs : dernier habillage de render() (toutes les surcharges passent par lui) ---------- */
 {const _renderErr=render;render=function(){try{return _renderErr.apply(this,arguments)}catch(e){RIERR.noter('affichage:'+(typeof VIEW!=='undefined'?VIEW:'?'),e);RIERR.verifier(1500);throw e}finally{try{if(typeof VIEW!=='undefined'&&VIEW==='appview')RIERR.surveillerAppli()}catch(_){}}}}
