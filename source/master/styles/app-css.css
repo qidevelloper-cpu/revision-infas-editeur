@@ -848,3 +848,18 @@ body.dark .ou-lab.dk{color:var(--oink,var(--ink))}
 .pc{background:var(--card);border:var(--cardBd,1px solid var(--line));border-radius:20px;margin-bottom:10px;overflow:hidden}
 .pc>.card,.pc>.ou-card{border:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important;background:none!important}
 .pc-l{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:9px 16px;text-align:left;color:var(--ink)}.pc-l .e{font-size:24px;width:30px;text-align:center;flex:none}.pc-l .tx{flex:1;min-width:0}.pc-l b{display:block;font-size:calc(17px*var(--gts,1));line-height:1.25}.pc-l small{display:block;font-size:calc(14.5px*var(--gts,1));color:var(--soft)}.pc-l .go{font-size:22px;font-weight:800;color:var(--acc-tx);transition:transform .2s}.pc.ouv>.pc-l .go{transform:rotate(180deg)}
+/* cours complet dans la page de la matière (22/12/2026) : le mot le plus long tient dans la tuile, progressions repliées */
+[data-bid="matiere.cours"] .grid{margin-bottom:14px;grid-template-columns:repeat(auto-fill,minmax(max(calc(96px*var(--gts,1)),calc((100% - (var(--cols,3) - 1)*10px)/var(--cols,3) - .5px)),1fr))}
+[data-bid="matiere.cours"] .tile{container-type:inline-size}
+[data-bid="matiere.cours"] .tile .l{font-size:min(calc(15px*var(--gts,1)*var(--ts,1)),calc(100cqw/var(--lg,7)/.595))}
+[data-bid="matiere.cours"] .tile .n{font-size:min(calc(13px*var(--gts,1)*var(--ts,1)),calc(100cqw/var(--lg,7)/.6))}
+.mc-prog>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none}
+.mc-prog>summary::-webkit-details-marker{display:none}
+.mc-prog>summary b,.mc-prog>summary small{display:block}
+.mc-prog>summary b{font-size:calc(17px*var(--gts,1))}
+.mc-prog>summary small{color:var(--soft);font-size:calc(13.5px*var(--gts,1));margin-top:2px}
+.mc-prog>summary .go{font-size:22px;font-weight:900;color:var(--acc-tx,var(--coral))}
+.mc-prog[open]>summary .go{transform:rotate(180deg)}
+.mc-prog[open]>summary{margin-bottom:8px}
+.mc-prog button{white-space:nowrap;padding:0}
+.mc-net b,.mc-net small{display:block}.mc-net .btn{margin:10px 0 0}

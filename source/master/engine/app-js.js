@@ -748,8 +748,10 @@ B('stats.exams','Historique des examens',()=>S.exams.length?`<div class="card sf
 B('profile.identity','Identité & avatar',()=>`<div class="card sf"><h3>${T('profile.me','Mon profil')}</h3><input class="tin" id="pName" value="${esc(S.name)}" placeholder="${esc(Tx('welcome.ph','Ton prénom et ton nom'))}"><div class="avgrid">${AVATARS.map(a=>`<button class="${S.avatar===a?'on':''}" data-av="${a}">${a}</button>`).join('')}</div><button class="btn coral" id="pSave">${T('profile.save','Enregistrer')}</button></div>`,{after:r=>{$$('[data-av]',r).forEach(b=>b.onclick=()=>{S.avatar=b.dataset.av;save();render()});const s=$('#pSave',r);if(s)s.onclick=()=>{S.name=$('#pName',r).value.trim()||S.name;save();toast(Tx('toast.profile','Profil enregistré ✅'));render()}}});
 B('profile.cursus','Filière, année & cahier des cours',()=>`<div class="card sf"><h3>${T('profile.cursus','🎓 Mon cursus')}</h3><div class="pills" style="margin-bottom:12px"><span class="pill">${esc(S.fil||'—')}</span><span class="pill o">${esc(S.niv||'—')}</span><span class="pill">${T('profile.extra','+{n} cours ajouté(s)',{n:S.extra.length})}</span></div>
  <label class="timed"><input type="checkbox" ${S.prevCh!==false?'checked':''} onchange="S.prevCh=this.checked;save();recalc();render()"> ${T('profile.prevch','Voir aussi les chapitres des années précédentes')}</label><button class="btn light" onclick="go('filiere')">${T('profile.change','✏️ Changer de filière / d’année')}</button><button class="btn light" onclick="{CAHIER=S.extra.slice();go('autres')}">${T('profile.cahier','📒 Mon cahier des cours')}</button></div>`);
+/* choix du style des icônes : rubrique « Couleurs » dans l'éditeur, « Texte et affichage » dans le Profil de l'élève */
+function iconesHTML(){return `<div class="lbl3">${T('profile.icons','Style des icônes')}</div><div class="icsel">${[['emoji',Tx('ic.emoji','Emoji couleur')],['fin',Tx('ic.fin','Traits fins')],['epais',Tx('ic.epais','Traits épais')],['rond',Tx('ic.rond','Pastilles')]].map(o=>`<button class="${icoStyle()===o[0]?'on':''}" onclick="S.icons='${o[0]}';save();buildNav();render()"><span class="icp">${o[0]==='emoji'?'🏠 📁 🕒':`<svg class="ico ico-${o[0]}" viewBox="0 0 24 24"><use href="#i-home"/></svg><svg class="ico ico-${o[0]}" viewBox="0 0 24 24"><use href="#i-folder"/></svg><svg class="ico ico-${o[0]}" viewBox="0 0 24 24"><use href="#i-clock"/></svg>`}</span>${esc(o[1])}</button>`).join('')}</div>`}
 B('profile.colors','Couleurs (étudiant)',()=>{const P=PALETTES();return `<div class="card sf"><h3>${T('profile.colors','🎨 Couleurs de l’application')}</h3><div class="thg">${P.map((c,i)=>`<button class="thb ${S.theme&&S.theme.pal===i?'on':''}" data-th="${i}"><span class="sw" style="background:linear-gradient(135deg,${c.w?'#ffffff':c.h1} 0 50%,${c.acc} 50% 75%,${c.acc2} 75%);border:1px solid #ddd"></span>${esc(c.n)}</button>`).join('')}</div><button class="btn light" id="pDef">${T('profile.c.default','Palette par défaut de l’appli')}</button>
- <div class="lbl3">${T('profile.icons','Style des icônes')}</div><div class="icsel">${[['emoji',Tx('ic.emoji','Emoji couleur')],['fin',Tx('ic.fin','Traits fins')],['epais',Tx('ic.epais','Traits épais')],['rond',Tx('ic.rond','Pastilles')]].map(o=>`<button class="${icoStyle()===o[0]?'on':''}" onclick="S.icons='${o[0]}';save();buildNav();render()"><span class="icp">${o[0]==='emoji'?'🏠 📁 🕒':`<svg class="ico ico-${o[0]}" viewBox="0 0 24 24"><use href="#i-home"/></svg><svg class="ico ico-${o[0]}" viewBox="0 0 24 24"><use href="#i-folder"/></svg><svg class="ico ico-${o[0]}" viewBox="0 0 24 24"><use href="#i-clock"/></svg>`}</span>${esc(o[1])}</button>`).join('')}</div></div>`},{after:r=>{$$('[data-th]',r).forEach(b=>b.onclick=()=>{S.theme={pal:+b.dataset.th};save();applyLook();render()});const d=$('#pDef',r);if(d)d.onclick=()=>{S.theme=null;save();applyLook();render()}}});
+ ${iconesHTML()}</div>`},{after:r=>{$$('[data-th]',r).forEach(b=>b.onclick=()=>{S.theme={pal:+b.dataset.th};save();applyLook();render()});const d=$('#pDef',r);if(d)d.onclick=()=>{S.theme=null;save();applyLook();render()}}});
 B('profile.data','Mes données',()=>`<div class="card sf"><h3>${T('profile.data','💾 Mes données')}</h3><div class="small muted" style="margin-bottom:10px">${T('profile.data.help','Ta progression est enregistrée sur cet appareil. Exporte-la pour la transférer sur un autre téléphone.')}</div>
  <button class="btn" onclick="if(!EDITMODE)exportData()">${T('profile.export','⬇️ Exporter ma progression')}</button><button class="btn light" onclick="if(!EDITMODE)$('#imp').click()">${T('profile.import','⬆️ Importer une progression')}</button>
  <button class="btn ghost" onclick="if(!EDITMODE)askRI('${jsq(Tx('profile.reset.confirm','Effacer toute ta progression ?'))}',function(){localStorage.removeItem(SKEY);S=load();applyLook();tab('home')})">${T('profile.reset','🗑️ Réinitialiser')}</button></div>`);
@@ -1077,7 +1079,8 @@ function colorize(){const app=$('#app');if(!app)return;document.body.classList.t
    Couleurs d'origine des groupes → teinte vive, lisible avec un texte blanc (≥ 4,5) ; une autre couleur choisie dans l'éditeur est gardée telle quelle. */
 const PLEINES={'#B8860B':'#FFC629','#1F8A70':'#0A8264','#2C3E8F':'#3B5BDB','#D8467A':'#D92B66','#0F6B5C':'#0A7F8C','#7A1E35':'#C22F2F','#B5532A':'#C94A08','#5B3BC4':'#7048E8'};
 function pleine(col){const c=PLEINES[String(col||'').toUpperCase()]||col||'#0B3A6E';return `--pl:${esc(c)};--pi:${contraste('#ffffff',c)>=4.5?'#ffffff':contraste('#ffffff',c)>contraste('#1D1A05',c)?'#ffffff':'#1D1A05'}`}
-function contraste(a,b){const l=x=>{const v=hx(x).map(n=>{n/=255;return n<=.03928?n/12.92:Math.pow((n+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]},p=l(a),q=l(b);return(Math.max(p,q)+.05)/(Math.min(p,q)+.05)}
+function luminance(c){const v=hx(c).map(n=>{n/=255;return n<=.03928?n/12.92:Math.pow((n+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function contraste(a,b){const p=luminance(a),q=luminance(b);return(Math.max(p,q)+.05)/(Math.min(p,q)+.05)}
 /* lettres du mot le plus long (« PHARMACOLOGIE » = 13) : le titre ne dépasse jamais la largeur de la tuile */
 const motLong=n=>'--lg:'+Math.max(7,...String(n).split(/\s+/).map(x=>x.length))+';';
 /* groupe d'une matière, par son nom (« GYNECO-OBSTETRIQUE » → GYNÉCO) puis par son cours */
@@ -1111,10 +1114,12 @@ const RIOUTILS=(function(){
  function toucher(){const U=utiles();if(U.length===1)U[0].ouvrir();else if(U.length)menu()}
  function dessiner(){if(!bouton){bouton=document.createElement('button');bouton.id='riOutils';bouton.type='button';bouton.innerHTML=T('out.b','🧰 Outils');bouton.onclick=toucher;document.body.appendChild(bouton)}
   const on=utiles().length>0;bouton.classList.toggle('on',on);document.body.classList.toggle('ri-outils',on);if(!on)fermerMenu()}
- const V=[];
+ const V=[],notees=new Set();
  return{ajouter:o=>{L.push(Object.assign({on:false},o))},
   /* sync d'un outil : rappelé après chaque affichage, pour que le bouton parte dès qu'on quitte le sujet */
-  suivre:f=>V.push(f),verifier:()=>V.forEach(f=>{try{f()}catch(e){}}),
+  suivre:f=>V.push(f),verifier:()=>V.forEach(f=>{try{f()}catch(e){if(!notees.has(f)){notees.add(f);RIERR.noter('outils',e)}}}),
+  /* session de questions affichée (sujet, examen ou quiz), sinon null */
+  session:()=>{try{return (VIEW==='fil'&&typeof FILS!=='undefined'&&FILS)||(VIEW==='exam'&&typeof EX!=='undefined'&&EX)||(VIEW==='quiz'&&typeof QZ!=='undefined'&&QZ)||null}catch(e){return null}},
   montrer:(id,on)=>{const o=L.find(x=>x.id===id);if(o&&o.on!==!!on){o.on=!!on;dessiner()}},
   /* sujet terminé : la page des résultats et de la correction reste dégagée */
   resultats:()=>{try{return VIEW==='fil'&&!!FILS&&!!FILS.fin}catch(e){return false}}}
@@ -1416,9 +1421,8 @@ window.CALC_CONFIG={quizSelector:'[data-bid="quiz.main"],[data-bid="exam.main"],
     return !!(q && !q.classList.contains('hidden') && q.getClientRects().length);
   };
   let wasOn = null;
-  const sessionCourante = () => { try { return (VIEW === 'fil' && typeof FILS !== 'undefined' && FILS) || (VIEW === 'exam' && typeof EX !== 'undefined' && EX) || (VIEW === 'quiz' && typeof QZ !== 'undefined' && QZ) || null; } catch (e) { return null; } };
   let derSess = null;
-  const sync = () => { const on = quizOn(), se = on ? sessionCourante() : null, neuf = on && se && se !== derSess; if (se) derSess = se;
+  const sync = () => { const on = quizOn(), se = on ? RIOUTILS.session() : null, neuf = on && se && se !== derSess; if (se) derSess = se;
     if (on !== wasOn || neuf) { wasOn = on; RIOUTILS.montrer('calc', on); if (on) { if (ov && ov._centre) ov._centre(); if (neuf) close(); } else close(); } };   /* chaque nouveau sujet : la calculatrice repart du centre */
   new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class', 'style', 'hidden'] });
   setInterval(sync, 800); sync(); RIOUTILS.suivre(sync);
@@ -1478,8 +1482,7 @@ window.CALC_CONFIG={quizSelector:'[data-bid="quiz.main"],[data-bid="exam.main"],
     return CH.test(String(sc.innerText || '').slice(0, 400)) } catch (e) { return false } };
   let was = null;
   let derS = null;
-  const sessionLB = () => { try { return (VIEW === 'fil' && typeof FILS !== 'undefined' && FILS) || (VIEW === 'exam' && typeof EX !== 'undefined' && EX) || (VIEW === 'quiz' && typeof QZ !== 'undefined' && QZ) || null } catch (e) { return null } };
-  const sync = () => { const on = chirNow(), se = on ? sessionLB() : null, neuf = on && se && se !== derS; if (se) derS = se;
+  const sync = () => { const on = chirNow(), se = on ? RIOUTILS.session() : null, neuf = on && se && se !== derS; if (se) derS = se;
     if (on !== was || neuf) { was = on; RIOUTILS.montrer('lund', on); if (on) { P = {}; if (neuf) fermer() } else fermer() } };   /* chaque nouveau sujet : le tableau repart du centre */
   setInterval(sync, 800); sync(); RIOUTILS.suivre(sync);
   window.lundBrowder = { ouvrir, fermer, chirNow };
@@ -1496,7 +1499,7 @@ function riGradeMini(){const k=rankNow();return `<div style="display:flex;align-
 function appExtra(m,src){const ri=appUiOf(m.id)==='ri';let css='',js='';const t=palette(),cs=getComputedStyle(document.documentElement);const v=n=>cs.getPropertyValue(n).trim();
  const ink=v('--ink')||'#16231F',soft=v('--soft')||'#5E6E68',card=v('--card')||'#ffffff',line=v('--line')||'#E1DDD2';
  if(ri){css+='html,body,button,input,select,textarea{font-family:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}';
-  if(/--bg0\s*:/.test(src)&&/--green\s*:/.test(src))css+=':root,:root[data-theme],html[data-theme],body[data-theme]{--bg0:'+(v('--bg')||t.bg)+'!important;--bg1:'+(v('--bg')||t.bg)+'!important;--bgA:'+(v('--bg')||t.bg)+'!important;--bgB:'+(v('--bg')||t.bg)+'!important;--bgC:'+(v('--bg')||t.bg)+'!important;--card:'+card+'!important;--card-flat:'+card+'!important;--card-border:'+line+'!important;--line:'+line+'!important;--green:'+txPal('h2-tx',t.h2)+'!important;--on-green:'+surFond(txPal('h2-tx',t.h2))+'!important;--green-2:'+t.h1+'!important;--g-rgb:'+rgbOf(t.h2)+'!important;--green-glow:rgba('+rgbOf(t.h2)+',.25)!important;--green-soft:rgba('+rgbOf(t.h2)+',.12)!important;--orange:'+txPal('acc-tx',t.acc)+'!important;--o-rgb:'+rgbOf(t.acc)+'!important;--ink:'+ink+'!important;--ink-soft:'+soft+'!important;--ink-faint:'+soft+'!important;--fg-rgb:'+rgbOf(ink)+'!important;--sh-rgb:'+rgbOf(t.h1)+'!important;--display:"Outfit",sans-serif!important;--sans:"Outfit",sans-serif!important;--mono:"Outfit",sans-serif!important;--noise-op:0!important;--on-green:#fff!important;--star-glow:transparent!important}body{background:'+(v('--bg')||t.bg)+'!important;color:'+ink+'!important}';}
+  if(/--bg0\s*:/.test(src)&&/--green\s*:/.test(src))css+=':root,:root[data-theme],html[data-theme],body[data-theme]{--bg0:'+(v('--bg')||t.bg)+'!important;--bg1:'+(v('--bg')||t.bg)+'!important;--bgA:'+(v('--bg')||t.bg)+'!important;--bgB:'+(v('--bg')||t.bg)+'!important;--bgC:'+(v('--bg')||t.bg)+'!important;--card:'+card+'!important;--card-flat:'+card+'!important;--card-border:'+line+'!important;--line:'+line+'!important;--green:'+txPal('h2-tx',t.h2)+'!important;--on-green:'+surFond(txPal('h2-tx',t.h2))+'!important;--green-2:'+t.h1+'!important;--g-rgb:'+rgbOf(t.h2)+'!important;--green-glow:rgba('+rgbOf(t.h2)+',.25)!important;--green-soft:rgba('+rgbOf(t.h2)+',.12)!important;--orange:'+txPal('acc-tx',t.acc)+'!important;--o-rgb:'+rgbOf(t.acc)+'!important;--ink:'+ink+'!important;--ink-soft:'+soft+'!important;--ink-faint:'+soft+'!important;--fg-rgb:'+rgbOf(ink)+'!important;--sh-rgb:'+rgbOf(t.h1)+'!important;--display:"Outfit",sans-serif!important;--sans:"Outfit",sans-serif!important;--mono:"Outfit",sans-serif!important;--noise-op:0!important;--star-glow:transparent!important}body{background:'+(v('--bg')||t.bg)+'!important;color:'+ink+'!important}.option.correct .letter{color:#0A0D12!important}';}
  /* badges de l'appli remplacés par le grade Révision INFAS */
  if(/id="pf-badges"|id="gm-badges-strip"|gCheckBadges/.test(src)){
   css+='#pf-badges,#gm-badges-strip{display:none!important}';
@@ -1512,7 +1515,7 @@ const BR_ROLE={bg:/^--(bg|bg0|bg1|bg2|bga|bgb|bgc|page|paper)$/i,card:/^--(card|
  h1:/^--(violet-deep|v950|v900|navy|nuit|b1|sec|s|sd|pri-d)$/i,h2:/^--(violet|violet2|v800|v700|v600|navy2|navy3|nuit2|b2|b3|menthe|fr|prune|chart|txt-h)$/i,
  acc:/^--(a|acc|accent|or|or2|gold|gold2|saf|saf2|orange|amber|amb|am|yellow|btn|pri|p|pd|b)$/i,tint:/^--(lav|lav2|v100|goldt|goldl|soft|mint)$/i};
 const BR_TPL=['--h1','--h2','--coral','--coral-d','--turq','--turq-l','--gold','--plum1','--plum2','--mint','--peach','--amber'];
-function lumOf(c){try{const[r,g,b]=hx(c).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b}catch(e){return -1}}
+function lumOf(c){try{return luminance(c)}catch(e){return -1}}   /* couleur illisible : -1 */
 function rootVars(src){const o={};const re=/:root\s*\{([^}]*)\}/g;let m;while((m=re.exec(src))){m[1].replace(/(--[\w-]+)\s*:\s*([^;]+)/g,(_,k,v)=>{if(!(k in o))o[k]=v.trim()})}return o}
 function appBridge(m,src,ri){let css='',js='';const sc=(E.gts||1)*((S&&S.fz)||1);
  /* 1. taille du texte du portail (A−/A+ et réglage auteur) : toujours appliquée, quel que soit le mode */
@@ -2782,7 +2785,7 @@ const RIC={
  if(typeof startSujet==='function'){const _startSujet=startSujet;startSujet=function(mid,k){const key='matiere:'+mid+'/sujet:'+(k+1);if(!RIC.can(key)){RIC.paywall(key,(typeof sujTitre==='function'?sujTitre(mid,k):'Sujet '+(k+1))+' · Premium');return}return _startSujet.apply(this,arguments)};}
  if(typeof go==='function'){const _go=go;go=function(v,c){c=c||{};if(!RIC.off()){
    if(v==='resumes'&&!RIC.can('matiere:'+c.id+'/resumes')){RIC.paywall('matiere:'+c.id+'/resumes','Résumés de cours · Premium');return}
-   if(v==='appview'&&!RIC.can('matiere:'+c.id+'/appli')){RIC.paywall('matiere:'+c.id+'/appli','Application complète · Premium');return}
+   if((v==='appview'||v==='cours')&&!RIC.can('matiere:'+c.id+'/appli')){RIC.paywall('matiere:'+c.id+'/appli','Application complète · Premium');return}
    if(v==='flashcfg'&&!RIC.can('fonction:flashcards')){RIC.paywall('fonction:flashcards','Flashcards · Premium');return}}
   return _go.apply(this,arguments)};}
  /* fin d'un sujet : statistique « quiz terminé » envoyée une seule fois */
@@ -5294,7 +5297,7 @@ window.RICOUL=RICOUL;
    (22/12/2026, 6 écrans → environ 1,5) Chaque rubrique devient une ligne « titre + réglage actuel » ; un toucher l'ouvre.
    Les rubriques gardent leur contenu et leur code : on ne fait que les ranger après l'affichage. L'éditeur montre tout, comme avant. */
 (function(){
- const ouvertes=new Set();   /* gardées pendant la visite : un réglage redessine l'écran sans refermer sa rubrique */
+ const notees=new Set(),ouvertes=new Set();   /* gardées pendant la visite : un réglage redessine l'écran sans refermer sa rubrique */
  const LIGNES=[
   ['maj','🔄','Mise à jour',()=>{const b=document.querySelector('#app .mj-profil b');return b?Tx('pc.maj','Version du {d}',{d:b.textContent}):''}],
   ['profile.text','🔠','Texte et affichage',()=>Math.round((S.fz||1)*100)+' % · '+(S.night==='nuit'?Tx('pc.nuit','Nuit'):S.night==='jour'?Tx('pc.jour','Jour'):Tx('pc.coul','Couleur choisie'))],
@@ -5312,11 +5315,66 @@ window.RICOUL=RICOUL;
   const c=document.createElement('div');c.className='card sf pc-moi';c.innerHTML=`<span class="av">${esc(S.avatar||'🧑🏾‍⚕️')}</span><span class="tx"><b>${esc(S.name||'')}</b><small>${esc([S.fil,S.niv].filter(Boolean).join(' · '))}</small></span><button type="button">${T('pc.mod','✏️ Modifier')}</button>`;
   moi.before(c);moi.classList.add('pc-id');moi.classList.toggle('ouv',ouvertes.has('moi'));c.querySelector('button').onclick=()=>{const o=!ouvertes.has('moi');if(o)ouvertes.add('moi');else ouvertes.delete('moi');moi.classList.toggle('ouv',o)};
   let der=moi;const col=bl('profile.colors');if(col){der.after(col);der=col}
-  LIGNES.forEach(([id,e,t,etat])=>{const sec=id==='maj'?secMaj:bl(id);if(!sec)return;let x='';try{x=id==='maj'?(b=>b?Tx('pc.maj','Version du {d}',{d:b.textContent}):'')(maj.querySelector('b')):etat()}catch(err){}ligne(sec,id,e,t,x);der.after(sec);der=sec})}
+  LIGNES.forEach(([id,e,t,etat])=>{const sec=id==='maj'?secMaj:bl(id);if(!sec)return;let x='';try{x=id==='maj'?(b=>b?Tx('pc.maj','Version du {d}',{d:b.textContent}):'')(maj.querySelector('b')):etat()}catch(err){if(!notees.has(id)){notees.add(id);RIERR.noter('profil:'+id,err)}}ligne(sec,id,e,t,x);der.after(sec);der=sec})}
  /* Profil : rangée de couleurs à la place de la longue liste ; « Style des icônes » rejoint « Texte et affichage » */
- const K=BLK['profile.colors'],X=BLK['profile.text'];if(K&&X){const _k=K.html,_x=X.html,icones=()=>{const h=_k(),i=h.indexOf('<div class="lbl3">');return i<0?'':h.slice(i).replace(/<\/div>\s*$/,'')};
-  K.html=function(){return EDITMODE?_k.apply(this,arguments):RICOUL.rangee()};X.html=function(){const h=_x.apply(this,arguments);return EDITMODE?h:h.replace(/<\/div>\s*$/,()=>icones()+'</div>')}}
+ const K=BLK['profile.colors'],X=BLK['profile.text'];if(K&&X){const _k=K.html,_x=X.html;
+  K.html=function(){return EDITMODE?_k.apply(this,arguments):RICOUL.rangee()};X.html=function(){const h=_x.apply(this,arguments);return EDITMODE?h:h.replace(/<\/div>\s*$/,()=>iconesHTML()+'</div>')}}
  window.riProfilRanger=ranger;
+})();
+
+/* ======================= COURS COMPLET DANS LA PAGE DE LA MATIÈRE =======================
+   (22/12/2026, photo B choisie par Daniel) Le contenu de l'écran « cours » est directement sous les boutons de la matière ;
+   le bouton « Voir le cours complet » n'est plus montré aux élèves (l'éditeur le garde : il sert à ranger les tuiles).
+   Ce qui est déjà proposé par un bouton de la page n'est pas répété ; les cartes « Progression » sont repliées.
+   Rien pour une matière sans ce bouton (sujets d'examen, recueils, bouton masqué) ni pour une appli d'origine gardée.
+   Le bouton revient, et le bloc disparaît, si l'accès est verrouillé (tableau de bord), si le bloc est masqué dans l'éditeur
+   ou si le cours ne peut pas s'afficher : l'élève garde toujours un chemin. */
+(function(){
+ const A=BLK['matiere.actions'];if(!A||!BLK['cours.main'])return;
+ const _acts=A.html,VERS=/go\('appview'/,ouvertes=new Set(),notees=new Set();
+ const onclickDe=e=>e.getAttribute('onclick')||'';
+ const enBoite=h=>{const W=document.createElement('div');W.innerHTML=h;return W};
+ const boutons=h=>[...enBoite(h).querySelectorAll('.act')].map(onclickDe);
+ const ouvert=mid=>typeof RIC==='undefined'||RIC.off()||RIC.can('matiere:'+mid+'/appli');
+ const blocVisible=()=>layoutOf('matiere').some(b=>b.id==='matiere.cours'&&!b.hidden);
+ window.riProgT=d=>{if(d.open)ouvertes.add(d.dataset.k);else ouvertes.delete(d.dataset.k)};
+
+ /* carte « Progression… » → volet replié, qui garde son état pendant la visite */
+ function replier(c,mid,i){
+  const h=c.querySelector('h3');if(!h)return;
+  const k=mid+':'+i,d=document.createElement('details'),s=document.createElement('summary');
+  d.className=c.className+' mc-prog';d.dataset.k=k;d.setAttribute('ontoggle','riProgT(this)');if(ouvertes.has(k))d.setAttribute('open','');
+  s.innerHTML=`<span><b>📊 ${h.innerHTML}</b><small>${T('mc.prog','{p} % maîtrisé · touche pour voir les chapitres',{p:mStat(mid).pct})}</small></span><span class="go">⌄</span>`;
+  h.remove();d.append(s,...c.childNodes);c.replaceWith(d)}
+ function sansDoublons(W,vus){
+  W.querySelectorAll('.act,.tile').forEach(e=>{const o=onclickDe(e);if(vus.includes(o))e.remove();else vus.push(o)});
+  W.querySelectorAll('[onclick^="startDiff("]').forEach(e=>e.remove())}   /* « Notions à revoir » a déjà sa rubrique plus bas */
+ /* longueur du mot le plus long : la feuille de style s'en sert pour qu'il tienne dans la tuile */
+ function motsDesTuiles(g){g.querySelectorAll('.l,.n').forEach(e=>e.style.setProperty('--lg',Math.max(7,...e.textContent.split(/\s+/).map(x=>x.length))))}
+ /* site publié : le fichier de la matière n'a pas pu être téléchargé (réseau coupé) */
+ const incomplet=mid=>typeof XL!=='undefined'&&!!(window.__MATF||{})[mid]&&!needX(mid)&&!DATA0.res[mid];
+ window.riMatReessayer=mid=>{delete XL[mid];render()};
+ const avisReseau=mid=>`<div class="card sf mc-net"><b>📶 ${T('mc.net','Contenu incomplet')}</b><small class="muted">${T('mc.net.s','Vérifie ta connexion Internet, puis réessaie.')}</small><button class="btn light" onclick="riMatReessayer('${jsq(mid)}')">${T('mc.net.b','🔄 Réessayer')}</button></div>`;
+ function assembler(mid,vus){
+  const W=enBoite(BLK['cours.main'].html());
+  W.querySelectorAll('.cvban,.cved').forEach(e=>e.remove());   /* la couverture est déjà en haut de la page */
+  if(!EDITMODE)sansDoublons(W,vus);
+  const g=W.querySelector('.grid'),cartes=[...W.children].filter(e=>e.classList.contains('card'));
+  if(g){cartes.forEach(c=>W.appendChild(c));motsDesTuiles(g)}
+  cartes.forEach((c,i)=>replier(c,mid,i));
+  return(incomplet(mid)?avisReseau(mid):'')+W.innerHTML}
+ /* le bloc, ou '' quand il ne doit pas (ou ne peut pas) s'afficher */
+ function corps(acts){
+  const mid=ctx&&ctx.id,m=mid&&matOf(mid);if(!m||garderOrig(m)||!ouvert(mid))return'';
+  const vus=boutons(acts);if(!vus.some(o=>VERS.test(o)))return'';
+  try{return assembler(mid,vus)}catch(e){if(!notees.has(mid)){notees.add(mid);RIERR.noter('matiere.cours:'+mid,e)}return''}}
+
+ let pret=null;   /* calculé avec les boutons, repris par le bloc juste après (même affichage) */
+ A.html=function(){const h=_acts.apply(this,arguments);pret=null;if(EDITMODE||!blocVisible())return h;
+  const c=corps(h);pret={mid:ctx&&ctx.id,html:c};if(!c)return h;
+  return h.split(/(?=<button class="act)/).filter(x=>!(/^<button class="act/.test(x)&&VERS.test(x))).join('')};
+ B('matiere.cours','Cours complet (sous les boutons)',()=>{const p=pret;pret=null;return p&&p.mid===(ctx&&ctx.id)?p.html:corps(_acts.call(A))});
+ const L=SCREENS.matiere.blocks;if(!L.includes('matiere.cours'))L.splice(L.indexOf('matiere.actions')+1,0,'matiere.cours');
 })();
 
 /* ---------- journal d'erreurs : dernier habillage de render() (toutes les surcharges passent par lui) ---------- */
