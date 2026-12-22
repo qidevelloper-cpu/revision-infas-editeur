@@ -65,7 +65,7 @@ const RIERR=(function(){
    (wa?'<a id="risecoursW" href="'+esc(wa)+'" target="_blank" rel="noopener" style="display:block;box-sizing:border-box;width:100%;max-width:420px;background:#fff;color:#1a7f50;font-weight:600;font-size:16px;border:2px solid #cdebd9;border-radius:18px;padding:14px;margin-top:12px;text-decoration:none">💬 '+esc(tx('err.prevenir',"Ça recommence ? Prévenir l'administrateur"))+'</a>':'')+
    (c?'<div style="font-size:13px;color:#8a9692;margin-top:18px">'+esc(tx('err.code',"Code à donner à l'administrateur :"))+' <b>'+esc(c)+'</b></div>':'');
   (document.body||document.documentElement).appendChild(o);
-  o.querySelector('#risecoursR').onclick=()=>{try{location.reload()}catch(e){}};
+  o.querySelector('#risecoursR').onclick=()=>{try{if(window.__riReparer)window.__riReparer();else location.reload()}catch(e){location.reload()}};   /* page abîmée : relue en ligne */
   const w=o.querySelector('#risecoursW');if(w)w.onclick=()=>{try{RIC.track('contact_admin',{motif:'erreur',code:c})}catch(e){}};
   setTimeout(envoyer,0)}catch(e){}}
  window.addEventListener('error',ev=>{const x=noter('page',ev.error||ev.message);verifier(1500,x)});
