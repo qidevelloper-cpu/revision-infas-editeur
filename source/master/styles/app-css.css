@@ -832,7 +832,7 @@ body.deco .btn.light{background:var(--tint);color:var(--ink)}
 body.dark .ou-lab.dk{color:var(--oink,var(--ink))}
 
 /* ---------- couleurs de l'appli : fenêtre, bouton de l'accueil, rangée du Profil, ligne du volet ---------- */
-#riCoulBtn{position:fixed;top:12px;z-index:96;width:44px;height:44px;border-radius:50%;display:none;place-items:center;font-size:21px;line-height:1;background:#fff;border:2px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.15)}#riCoulBtn.on{display:grid}
+#riCoulBtn{position:fixed;top:12px;z-index:96;width:44px;height:44px;border-radius:50%;display:none;place-items:center;font-size:21px;line-height:1;background:#fff;border:2px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.15)}#riCoulBtn.on{display:grid}#riCoulBtn.cache{display:none}
 .rc-h{display:flex;align-items:center;gap:10px}.rc-h h3{margin:0!important;flex:1}.rc-x{width:44px;height:44px;font-size:22px;font-weight:800;color:var(--ink)}
 .rc-v{min-height:44px;padding:0 2px;color:var(--acc-tx);font-weight:800;font-size:calc(15.5px*var(--gts,1))}
 .rc-l{font-weight:800;color:var(--soft);font-size:calc(15px*var(--gts,1));margin:16px 0 8px}

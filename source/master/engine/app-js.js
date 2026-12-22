@@ -445,6 +445,8 @@ function matTile(m){const st=mStat(m.id),lv=mLevel(st.pct);return{id:m.id,e:esc(
 /* une tuile par groupe, deux par ligne ; un toucher ouvre ses cours juste en dessous, un seul groupe à la fois (l'appli retient lequel).
    Éditeur : tous les groupes ouverts, l'un sous l'autre, pour déplacer les tuiles. */
 B('home.mat','Matières par groupe',()=>{const mine=new Set(myMats().map(m=>m.id));const G=groups().map(g=>Object.assign(g,{subs:g.subs.map(s=>Object.assign(s,{mats:s.mats.filter(id=>mine.has(id))})).filter(s=>s.mats.length)})).filter(g=>g.subs.length);
+ /* avant le 22/12/2026, plusieurs groupes pouvaient rester ouverts : leurs cours se superposeraient, cette ancienne mémoire est oubliée */
+ if(!EDITMODE&&Object.values(S.gOpen||{}).filter(v=>v===true).length>1)S.gOpen={};
  const open=S.gOpen||{};
  return `<div class="secT">${T('home.mat','Matières')}<span class="ln"></span></div>`+G.map((g,gi)=>`<details class="grp sf" style="${motLong(g.n)}--gc:${esc(g.col||'var(--coral)')};${pleine(g.col)}" data-g="${esc(g.id)}" ${open[g.id]===true||EDITMODE?'open':''}><summary><span class="ge">${esc(g.e||'📁')}</span><b>${esc(g.n)}</b><small>${g.subs.reduce((a,s)=>a+s.mats.length,0)} ${esc(Tx('grp.n','cours'))}</small></summary>${(()=>{const solo=g.subs.filter(s=>s.mats.length===1),multi=g.subs.filter(s=>s.mats.length>1);
   return (solo.length?grid('g.'+g.id,solo.map(s=>{const t=matTile(MATI[s.mats[0]]);if(s.n&&nrm(s.n)!==nrm(MATI[s.mats[0]].short))t.n=esc(s.n)+' · '+t.n;return t})):'')+multi.map(s=>`<div class="sgrp">${esc(s.n)}</div>${grid('g.'+g.id+'.'+s.id,s.mats.map(id=>matTile(MATI[id])))}`).join('')})()}</details>`).join('')
@@ -5275,9 +5277,12 @@ const RICOUL=(function(){
  /* rangée du Profil : palette en cours d'abord, puis des palettes bien différentes ; se fait défiler au doigt */
  function rangee(){const P=PALETTES(),c=enCours(),L=[c,...P.map((_,k)=>k).filter(k=>k!==c)];const o=[2,10,8,11,7,0,4,1];L.sort((a,b)=>(a===c?-1:b===c?1:0)||((o.indexOf(a)+1||99)-(o.indexOf(b)+1||99)));
   return `<div class="card sf rc-r"><div class="rc-h"><h3>${T('coul.h','🎨 Couleurs de l’appli')}</h3><button type="button" class="rc-v" onclick="RICOUL.ouvrir()">${T('coul.v','Tout voir ›')}</button></div><div class="rc-s">${L.map(k=>{const t=k<0?authorPalette():P[k];return `<button type="button" class="${k===c?'on':''}" style="${pastille(t)}" aria-label="${esc(k<0?Tx('profile.c.default','Palette par défaut de l’appli'):nom(t))}" onclick="RICOUL.choisir(${k})"></button>`}).join('')}</div></div>`}
+ /* grande barre de recherche : elle reste en haut quand on descend, le bouton 🎨 lui laisse la place */
+ const cacher=()=>{const b=$('#riCoulBtn');if(b)b.classList.toggle('cache',S.srch==='big'&&window.scrollY>30)};
+ window.addEventListener('scroll',cacher,{passive:true});
  /* bouton rond de l'accueil, à gauche de la loupe */
  function bouton(){let b=$('#riCoulBtn');const on=VIEW==='home'&&!!S.onb&&!EDITMODE;if(!b){if(!on)return;b=document.createElement('button');b.type='button';b.id='riCoulBtn';b.textContent='🎨';b.setAttribute('aria-label',Tx('coul.h2','Couleurs de l’appli'));b.onclick=ouvrir;document.body.appendChild(b)}
-  b.classList.toggle('on',on);if(on){const L=['#gsBtn','#paneBtns'].map(q=>$(q)).filter(e=>e&&e.getClientRects().length).map(e=>e.getBoundingClientRect().left);const W=document.documentElement.clientWidth;b.style.right=(L.length?W-Math.min(...L)+8:14)+'px'}}
+  b.classList.toggle('on',on);cacher();if(on){const L=['#gsBtn','#paneBtns'].map(q=>$(q)).filter(e=>e&&e.getClientRects().length).map(e=>e.getBoundingClientRect().left);const W=document.documentElement.clientWidth;b.style.right=(L.length?W-Math.min(...L)+8:14)+'px'}}
  function volet(){const m=document.querySelector('#riVolet .mj-volet')||document.getElementById('riVoTabs');if(!m||document.querySelector('#riVolet .rc-volet'))return;
   const h='<button type="button" class="rc-volet"><span class="ic">🎨</span><span class="tx"><b>'+T('coul.vo','Couleurs de l’appli')+'</b><small>'+T('coul.vo.s','{n} décors au choix',{n:PALETTES().length})+'</small></span><span class="go">›</span></button>';
   m.insertAdjacentHTML(m.id==='riVoTabs'?'beforebegin':'afterend',h);document.querySelector('#riVolet .rc-volet').onclick=()=>{riVoletFermer();ouvrir()}}
