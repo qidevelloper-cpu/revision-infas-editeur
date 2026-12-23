@@ -762,6 +762,7 @@ html,body{max-width:100%;overflow-x:clip}
 
 /* ---------- lisibilité et confort pendant un sujet (22/12/2026) ---------- */
 #riOutils{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:240;display:none;align-items:center;gap:7px;height:48px;padding:0 16px;border-radius:99px;background:#0B3A6E;color:#fff;border:2px solid #fff;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+body.appnav #riOutils{bottom:min(calc(var(--navH,92px) + 8px),180px)}   /* appli intégrée : la barre du bas reste visible, le bouton passe au-dessus */
 #riOutils.on{display:inline-flex}
 #riOutils:focus-visible{outline:3px solid #F7931E;outline-offset:2px}
 body.ri-outils #app{padding-bottom:96px}
@@ -863,3 +864,21 @@ body.dark .ou-lab.dk{color:var(--oink,var(--ink))}
 .mc-prog[open]>summary{margin-bottom:8px}
 .mc-prog button{white-space:nowrap;padding:0}
 .mc-net b,.mc-net small{display:block}.mc-net .btn{margin:10px 0 0}
+/* plan standard : carte après les questions gratuites, outils bloqués (22/12/2026) */
+.ri-p5{border:3px solid var(--coral)!important;text-align:center;padding:18px 16px!important}
+.ri-p5 .ic{font-size:34px;line-height:1.1}.ri-p5 h3{margin:4px 0 6px;font-size:calc(21px*var(--gts,1))}
+.ri-p5 .pg{display:flex;gap:4px;margin:12px 0 4px}.ri-p5 .pg i{height:9px;border-radius:9px;background:var(--line,#dde5e1)}.ri-p5 .pg i:first-child{background:#1FAE6B}
+.ri-p5 ul{list-style:none;margin:12px 0;padding:0;text-align:left;font-size:calc(15px*var(--gts,1));line-height:1.6}
+.ri-p5 .btn{width:100%;margin:8px 0 0}
+.ri-p5flou{filter:blur(5px);opacity:.75;pointer-events:none;user-select:none;margin-top:14px;max-height:420px;overflow:hidden}
+.ri-b.ri-g5{background:#0F766E;color:#fff}
+#riOutils.bloque{opacity:.92}
+/* écran « Continuer avec Premium » (demander → choisir le pass → WhatsApp → code) */
+.btn.ri-wab{display:block;width:100%;min-height:56px;background:#0F7B45;color:#fff}
+.ri-obt{font-size:15px;line-height:1.45;margin-top:8px}.ri-cot{font-weight:800;font-size:16px;margin:18px 0 8px}
+.ri-codel{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:8px}.ri-codel .tin{flex:99 1 11em;min-width:0;box-sizing:border-box;margin:0;font-weight:800;letter-spacing:.5px;text-transform:uppercase}.ri-codel .tin::placeholder{font-weight:600}.ri-codel .btn{flex:1 1 auto;width:auto;margin:0;padding-left:16px;padding-right:16px}
+.ri-pass{display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;min-height:72px;margin-top:12px;padding:12px 16px;border:2px solid #0F7B45;border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none}.ri-pass:active{background:var(--tint)}.ri-pass:focus-visible{outline:3px solid #0F7B45;outline-offset:2px}
+.ri-pt{min-width:0}.ri-pt b{display:block;font-size:18px}.ri-pt small{display:block;font-size:15px;color:var(--muted)}.ri-pt .riof-tag{margin:3px 0}.ri-pp{text-align:right;white-space:nowrap}.ri-pp b{font-size:21px;font-weight:900}.ri-pp i{font-style:normal;color:#0F7B45}.ri-pp s{display:block;font-size:14px;color:var(--muted)}body.dark .ri-pass{border-color:#3FB67C}body.dark .ri-pp i{color:#3FB67C}
+.btn.ri-obb{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;margin-top:10px}
+.ri-obe{margin-top:6px;color:#c0392b}body.dark .ri-obe{color:#ff9a8d}
+.ri-att{background:#FFF6DD;color:#5A4300;border-radius:12px;padding:12px;margin-top:10px;font-size:15px;line-height:1.45}

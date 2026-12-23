@@ -312,7 +312,13 @@ function battrs(b){const sv=shapeVars(b.shape);return Object.keys(sv.a).map(k=>'
 function go(v,c={},push=true){if(VIEW==='appview')closeApp();if(push&&VIEW){VSTACK.push({v:VIEW,c:ctx,y:window.scrollY});try{history.pushState({pt:VSTACK.length},'')}catch(e){}}VIEW=v;ctx=c;DRAWER=false;if(MATSC.includes(v))PANE=true;render();window.scrollTo(0,c.y||0)}
 function back(){render._dir='back';const p=VSTACK.pop();if(VIEW==='appview')closeApp();if(!p){VIEW='home';ctx={};PANE=false;render();return}VIEW=p.v;ctx=p.c;if(VIEW==='home')PANE=false;render();setTimeout(()=>window.scrollTo(0,p.y||0),0)}
 function tab(v){VSTACK=[];PANE=false;go(v,{},false)}
-window.addEventListener('popstate',()=>{{const co=document.getElementById('calc-ov');if(co&&!co.classList.contains('hidden')){co.classList.add('hidden');try{history.pushState({pt:1},'')}catch(e){}return}if(document.getElementById('gs')){gsClose();return}const rk=document.getElementById('rkup');if(rk){rk.remove();try{history.pushState({pt:1},'')}catch(e){}return}}if(VIEW==='appview'){try{history.pushState({pt:1},'')}catch(e){}leaveApp();return}if(VSTACK.length)back();else if(VIEW!=='home'&&S&&S.onb)tab('home')});
+/* bouton Retour du téléphone : ferme la fenêtre du dessus sans quitter l'écran dessous. On passe par la fermeture prévue par chaque
+   fenêtre (toucher le fond, sinon Annuler / Fermer / Plus tard) ; une fenêtre qui n'en a pas demande une réponse : elle reste ouverte */
+function retourFenetre(){const L=document.querySelectorAll('.pmod'),f=L[L.length-1];if(!f)return false;
+ if(f.__retour)f.__retour();else{const ici=()=>document.body.contains(f);f.click();
+  if(ici()){const b=[...f.querySelectorAll('button')].reverse().find(x=>/^\W*(Annuler|Fermer|Plus tard|Non|Retour|Continuer mon sujet|Rester|OK\b|Compris|J’ai compris|D’accord)/i.test(x.textContent.trim()));if(b)b.click()}}
+ if(document.body.contains(f)||VSTACK.length)try{history.pushState({pt:VSTACK.length||1},'')}catch(e){}return true}
+window.addEventListener('popstate',()=>{if(retourFenetre())return;{const co=document.getElementById('calc-ov');if(co&&!co.classList.contains('hidden')){co.classList.add('hidden');try{history.pushState({pt:1},'')}catch(e){}return}if(document.getElementById('gs')){gsClose();return}const rk=document.getElementById('rkup');if(rk){rk.remove();try{history.pushState({pt:1},'')}catch(e){}return}}if(VIEW==='appview'){try{history.pushState({pt:1},'')}catch(e){}leaveApp();return}if(VSTACK.length)back();else if(VIEW!=='home'&&S&&S.onb)tab('home')});
 const MATSC=['matiere','sujets','resumes','heures','examcfg','diff','result','flashcfg'];let PANE=false;
 const CONTSC=MATSC.concat(['quiz','exam','flash']);let DRAWER=false;
 function sideOn(){return S.side!==false}
@@ -1111,7 +1117,9 @@ const RIOUTILS=(function(){
   m.innerHTML=`<div class="pbox"><h3>${T('out.b','🧰 Outils')}</h3>${utiles().map(o=>`<button class="ri-outl" data-o="${esc(o.id)}"><span>${o.e}</span><span><b>${esc(Tx('out.'+o.id,o.t))}</b><small>${esc(Tx('out.'+o.id+'.s',o.s))}</small></span></button>`).join('')}<button class="btn light" data-o="" style="width:100%;margin-top:12px">${T('out.x','Fermer')}</button></div>`;
   m.onclick=e=>{const b=e.target.closest('[data-o]');if(!b&&e.target!==m)return;fermerMenu();const o=b&&L.find(x=>x.id===b.dataset.o);if(o)o.ouvrir()};
   document.body.appendChild(m)}
- function toucher(){const U=utiles();if(U.length===1)U[0].ouvrir();else if(U.length)menu()}
+ /* bloque() : plan standard, questions gratuites terminées → le bouton mène au paiement (remplacé par le module PLAN STANDARD) */
+ let bloque=()=>false,payer=()=>{},verrou=null;
+ function toucher(){if(bloque()){payer();return}const U=utiles();if(U.length===1)U[0].ouvrir();else if(U.length)menu()}
  function dessiner(){if(!bouton){bouton=document.createElement('button');bouton.id='riOutils';bouton.type='button';bouton.innerHTML=T('out.b','🧰 Outils');bouton.onclick=toucher;document.body.appendChild(bouton)}
   const on=utiles().length>0;bouton.classList.toggle('on',on);document.body.classList.toggle('ri-outils',on);if(!on)fermerMenu()}
  const V=[],notees=new Set();
@@ -1120,6 +1128,8 @@ const RIOUTILS=(function(){
   suivre:f=>V.push(f),verifier:()=>V.forEach(f=>{try{f()}catch(e){if(!notees.has(f)){notees.add(f);RIERR.noter('outils',e)}}}),
   /* session de questions affichée (sujet, examen ou quiz), sinon null */
   session:()=>{try{return (VIEW==='fil'&&typeof FILS!=='undefined'&&FILS)||(VIEW==='exam'&&typeof EX!=='undefined'&&EX)||(VIEW==='quiz'&&typeof QZ!=='undefined'&&QZ)||null}catch(e){return null}},
+  verrouiller:(test,offre)=>{bloque=test;payer=offre},
+  verrouVu:()=>{const b=bloque();if(b===verrou||!bouton)return b;verrou=b;bouton.innerHTML=b?T('out.v','🔒 Outils'):T('out.b','🧰 Outils');bouton.classList.toggle('bloque',b);if(b)fermerMenu();return b},
   montrer:(id,on)=>{const o=L.find(x=>x.id===id);if(o&&o.on!==!!on){o.on=!!on;dessiner()}},
   /* sujet terminé : la page des résultats et de la correction reste dégagée */
   resultats:()=>{try{return VIEW==='fil'&&!!FILS&&!!FILS.fin}catch(e){return false}}}
@@ -2474,7 +2484,9 @@ const _sujListePlus=sujListeHTML;sujListeHTML=function(m){const P=plusOf(m.id);i
    avec la progression unique (et la progression de l'appli tenue à jour, pour ses propres compteurs) ---------- */
 const FIL_APPLI={xmvkq4zed:'cn25'};
 function filPont(){var P=window.parent;function pose(){var o=window.startSession;if(typeof o!=='function'||o.__ri)return;
-  var f=function(opts){try{var ids=((opts&&opts.questions)||[]).map(function(q){return q&&q.id});if(P&&P.riFilAppli&&P.riFilAppli(window,ids,(opts&&opts.title)||''))return}catch(e){}return o.apply(this,arguments)};f.__ri=1;window.startSession=f}
+  var f=function(opts){try{var ids=((opts&&opts.questions)||[]).map(function(q){return q&&q.id});if(P&&P.riFilAppli&&P.riFilAppli(window,ids,(opts&&opts.title)||''))return}catch(e){}return o.apply(this,arguments)};f.__ri=1;window.startSession=f;
+  /* plan Standard : la recherche de l'appli montre les questions, pas leurs réponses */
+  var rs=window.renderSearchResults;if(typeof rs==='function')window.renderSearchResults=function(){var x=rs.apply(this,arguments);try{if(P&&P.riPlanLibre&&P.riPlanLibre())document.querySelectorAll('.sr-answer').forEach(function(e){e.textContent='🔒 Réponse dans le sujet'})}catch(e){try{P.RIERR.noter('cn:recherche',e)}catch(z){}}return x}}
  document.addEventListener('DOMContentLoaded',pose);setTimeout(pose,0);setInterval(pose,1500)}
 const _appExtraFil=appExtra;appExtra=function(m){const r=_appExtraFil.apply(this,arguments);if(m&&FIL_APPLI[m.src]&&typeof PROGMAP!=='undefined'&&PROGMAP[FIL_APPLI[m.src]])r.js+='<script>('+filPont.toString()+')()<'+'/script>';return r};
 window.riFilAppli=function(win,ids,titre){const mid=VIEW==='appview'&&ctx&&ctx.id;const m=mid&&MATI[mid];const a=m&&FIL_APPLI[m.src]&&PROGMAP[FIL_APPLI[m.src]];if(!a)return false;
@@ -2779,7 +2791,7 @@ const RIC={
  if(typeof openMat==='function'){const _openMat=openMat;openMat=function(id){if(RIC.hidden('matiere:'+id)){toast('Ce cours n’est pas disponible.');return}track('matiere_ouverte',{mat:id});return _openMat.apply(this,arguments)};}
  function filt(ids){const ok=(ids||[]).filter(id=>RIC.qOk(id));return{ok,cut:(ids||[]).length-ok.length}}
  /* toutes les façons de faire des questions passent par startFil (sujet, chapitre, notions, examen, semaine…) */
- if(typeof startFil==='function'){const _startFil=startFil;startFil=function(mid,ids){if(RIC.off())return _startFil.apply(this,arguments);const f=filt(ids);
+ if(typeof startFil==='function'){const _startFil=startFil;startFil=function(mid,ids){if(RIC.off()||(RIC.planLibre&&RIC.planLibre()))return _startFil.apply(this,arguments);const f=filt(ids);
   if(!f.ok.length&&f.cut){const id=ids[0];RIC.paywall('matiere:'+(QI[id]?QI[id].m:mid)+'/sujet:'+sujetNo(id),'Questions Premium');return}
   if(f.cut)toast(f.cut+' question(s) Premium mise(s) de côté 🔒');const a=Array.from(arguments);a[1]=f.ok;return _startFil.apply(this,a)};}
  if(typeof startSujet==='function'){const _startSujet=startSujet;startSujet=function(mid,k){const key='matiere:'+mid+'/sujet:'+(k+1);if(!RIC.can(key)){RIC.paywall(key,(typeof sujTitre==='function'?sujTitre(mid,k):'Sujet '+(k+1))+' · Premium');return}return _startSujet.apply(this,arguments)};}
@@ -2811,7 +2823,13 @@ const RIC={
   if(/Signups not allowed|signup is disabled/i.test(m))return'Les inscriptions sont fermées pour le moment.';
   if(/Failed to fetch|NetworkError|Load failed/i.test(m))return'Pas de connexion internet.';
   return m}
- async function authCall(path,body,tok){const h=H();if(tok)h.Authorization='Bearer '+tok;const r=await fetch(RIC.url+'/auth/v1/'+path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||j.error||('erreur '+r.status));return j}
+ /* délai maximal d'un appel : 15 s, plus le temps d'envoyer un gros contenu (photo, vocal). Sans lui, un réseau figé laisse un bouton bloqué */
+ const DELAI=15000;
+ async function fetchDelai(url,o){const c=typeof AbortController==='function'?new AbortController():null;let t=0;
+  const trop=new Promise((_,ko)=>{t=setTimeout(()=>{ko(new Error('Réseau trop lent'));if(c)c.abort()},(RIC.delai||DELAI)+String((o&&o.body)||'').length/8)});
+  const lire=fetch(url,c?Object.assign({signal:c.signal},o):o).then(async x=>({ok:x.ok,status:x.status,texte:await x.text()}));lire.catch(()=>{});
+  try{return await Promise.race([lire,trop])}finally{clearTimeout(t)}}
+ async function authCall(path,body,tok){const h=H();if(tok)h.Authorization='Bearer '+tok;const r=await fetchDelai(RIC.url+'/auth/v1/'+path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined});let j={};try{j=JSON.parse(r.texte)||{}}catch(e){}if(!r.ok)throw new Error(j.msg||j.error_description||j.message||j.error||('erreur '+r.status));return j}
  function keepSession(j,email){if(!j||!j.access_token)return false;RIC.session={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||email||(RIC.session&&RIC.session.email)||''};LS.set(SK,RIC.session);return true}
  /* compte invité : créé en coulisse avec le nom de l'élève (connexion anonyme Supabase), sans Google ni e-mail */
  RIC.estAnon=function(){try{const t=RIC.session&&RIC.session.access_token;if(!t)return false;return!!JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))))).is_anonymous}catch(e){return false}};
@@ -2823,7 +2841,7 @@ const RIC={
  async function token(){const s=RIC.session;if(!s)return null;if(s.expires_at*1000-Date.now()>60e3)return s.access_token;if(!navigator.onLine)return null;
   try{const j=await authCall('token?grant_type=refresh_token',{refresh_token:s.refresh_token});keepSession(j,s.email);return RIC.session.access_token}
   catch(e){if(/invalid|expired|not found|revoked/i.test(e.message))logoutLocal();return null}}
- RIC.rpc=async function(fn,args){const t=await token();if(!t)throw new Error('Session expirée');const r=await fetch(RIC.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign(H(),{Authorization:'Bearer '+t}),body:JSON.stringify(args||{})});const x=await r.text();if(!r.ok)throw new Error(x.slice(0,200));return x?JSON.parse(x):null};
+ RIC.rpc=async function(fn,args){const t=await token();if(!t)throw new Error('Session expirée');const r=await fetchDelai(RIC.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign(H(),{Authorization:'Bearer '+t}),body:JSON.stringify(args||{})});const x=r.texte;if(!r.ok)throw new Error(x.slice(0,200));return x?JSON.parse(x):null};
  function devName(){const u=navigator.userAgent||'';const m=u.match(/;\s*([^;()]+?)\s+Build\//)||u.match(/(iPhone|iPad|Android|Windows|Macintosh|Linux)/);return(m?m[1]:'Appareil').trim().slice(0,40)}
  RIC.syncCompte=async function(){if(!RIC.session||RIC.off()||!navigator.onLine)return;
   try{if(!RIC.session.email){const t=await token();if(t){const u=await authCall('user',null,t);RIC.session.email=u.email||'';LS.set(SK,RIC.session)}}
@@ -2881,7 +2899,10 @@ const RIC={
  /* tableau de bord › Offres › « Paiement et offres visibles par les élèves » (public.paiement.visible = false) : plus aucun prix,
     bouton Payer, numéro Mobile Money, offre, promotion ni « Faire payer un parent » dans l'appli ; les codes d'activation restent */
  RIC.paieVisible=()=>RIC.off()||((RIC.cfg&&RIC.cfg.paiement)||{}).visible===true;   /* masqué tant que Daniel ne l'a pas rendu visible */
- RIC.payOuvert=()=>{const c=RIC.cfg.paiement||{};return RIC.paieVisible()&&!!c.actif&&Object.keys(OPS).some(k=>opOk(c,k))&&(RIC.cfg.plans||[]).length>0};
+ /* paiement par l'administrateur (choix de Daniel, 23/12/2026) : ni lien Wave ni numéro dans l'appli ; l'élève écrit sur WhatsApp, paie, reçoit un code.
+    Les anciens écrans de paiement ne reviennent que si wave_auto vaut true (Wave relié à l'appli). */
+ RIC.parCode=()=>RIC.paieVisible()&&!RIC.off()&&((RIC.cfg||{}).paiement||{}).wave_auto!==true&&((RIC.cfg||{}).plans||[]).length>0;
+ RIC.payOuvert=()=>{if(RIC.parCode())return true;const c=RIC.cfg.paiement||{};return RIC.paieVisible()&&!!c.actif&&Object.keys(OPS).some(k=>opOk(c,k))&&(RIC.cfg.plans||[]).length>0};
  const RAISON={ferme:'Le paiement est fermé pour le moment.',operateur:'Ce moyen de paiement n’est pas disponible.',pass:'Ce pass n’est plus proposé.',reference:'Identifiant de transaction invalide : recopie-le depuis le SMS, ou laisse la case vide.',telephone:'Numéro de téléphone invalide.',trop:'Tu as déjà 3 paiements en attente de vérification : attends la réponse de l’administrateur.',deja:'Cet identifiant de transaction a déjà été déclaré.',compte:'Ton compte est bloqué : contacte l’administrateur.',connexion:'Connecte-toi d’abord à ton compte.'};
  /* retour depuis Wave : on nettoie l'adresse et on suit l'activation quelques minutes */
  RIC.retourWave=function(){const m=location.search.match(/[?&]wave=(ok|erreur)/);if(!m)return;try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
@@ -2890,8 +2911,24 @@ const RIC={
   const t=setInterval(async()=>{n++;try{await RIC.syncCompte();await RIC.verifPaiement()}catch(e){}if(RIC.isPremium()||n>40){clearInterval(t);if(RIC.isPremium()){try{render()}catch(e){}toast('⭐ Premium activé')}}},3000)};
  setTimeout(()=>RIC.retourWave(),1500);
  /* ---------- code d'activation à usage unique (créé par l'administrateur dans le tableau de bord) ---------- */
- RIC.contact=function(){const c=RIC.cfg.paiement||{};return String(c.contact||(c.numeros&&(c.numeros.wave||c.numeros.orange||c.numeros.mtn||c.numeros.moov))||'').replace(/[^0-9+]/g,'')};
+ const ADMIN_WA='0788481314';   /* donné par Daniel le 23/12/2026 ; le numéro écrit au tableau de bord › Offres (WhatsApp de l'administrateur) passe avant */
+ RIC.contact=function(){const c=RIC.cfg.paiement||{};return String(c.contact||ADMIN_WA||(c.numeros&&(c.numeros.wave||c.numeros.orange||c.numeros.mtn||c.numeros.moov))||'').replace(/[^0-9+]/g,'')};
  RIC.waAdmin=function(texte){let n=RIC.contact().replace(/^\+/,'');if(!n)return'';if(/^0\d{9}$/.test(n))n='225'+n;else if(/^\d{8,10}$/.test(n)&&!/^225/.test(n))n='225'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(texte)};
+ const RAISON_CODE={format:'Ce code n’a pas la bonne forme. Vérifie chaque caractère.',expire:'Ce code n’est plus valable : sa date limite est passée.',complet:'Ce code a déjà été activé par le nombre maximal de personnes.',inconnu:'Ce code n’existe pas ou a été annulé. Vérifie chaque caractère.',deja:'Ce code a déjà été utilisé par un autre compte.',deja_toi:'Tu as déjà utilisé ce code : ton accès Premium est actif.',trop:'Trop d’essais : réessaie dans une heure.',connexion:'Connecte-toi d’abord à ton compte.',compte:'Ton compte ne permet pas d’activer un code. Écris à l’administrateur.'};
+ const LENT='Réseau trop lent : rien n’est perdu, touche « Activer » encore une fois.';
+ const anonErr=e=>/trop lent/.test(String(e&&e.message))?LENT:/anonymous|disabled|not allowed|Signups/i.test(String(e&&e.message))?'L’activation sans compte n’est pas encore ouverte : connecte-toi avec Google pour l’instant.':/Failed to fetch|NetworkError|Load failed/i.test(String(e&&e.message))?'Pas de connexion : réessaie dans un instant.':'Impossible de créer ton accès : écris à l’administrateur.';
+ /* rend '' si le code est accepté, sinon le message à montrer */
+ RIC.activerCode=async function(v,nom){try{let r;try{r=await RIC.rpc('utiliser_code',{p_code:v,p_nom:nom})}catch(e){if(!/function|PGRST202|404/.test(String(e&&e.message)))throw e;r=await RIC.rpc('utiliser_code',{p_code:v})}
+   /* le serveur dit « déjà utilisé par toi » : la 1re réponse s'est perdue (4G). On relit le compte au lieu de laisser l'élève bloqué */
+   if(r&&!r.ok&&r.raison==='deja_toi'){const t0=Date.now();await RIC.syncCompte();
+    if(RIC.isPremium()){if(typeof render==='function')render();toast('⭐ Ton accès Premium est actif');return ''}
+    return RIC.statut&&RIC.statut.t>=t0?'Tu as déjà utilisé ce code et sa durée est terminée.':'Ton code est bien enregistré, mais la connexion a coupé. Touche « Activer » encore une fois.'}
+   if(!r||!r.ok)return RAISON_CODE[r&&r.raison]||'Code refusé.';
+   track('code_active',{plan:r.plan});
+   if(r.fin&&new Date(r.fin)>new Date()){RIC.statut=Object.assign({},RIC.statut,{premium_fin:r.fin,t:Date.now()});LS.set(STK,RIC.statut)}   /* l'accès s'ouvre avec la réponse du serveur, sans attendre la relecture du compte */
+   RIC.syncCompte();if(typeof render==='function')render();toast(`⭐ Premium activé : ${r.plan||'pass'} jusqu’au ${new Date(r.fin).toLocaleDateString('fr-FR')}`);return ''}
+  catch(e){return /trop lent/.test(String(e&&e.message))?LENT:/function|404|PGRST/.test(String(e&&e.message))?'L’activation par code n’est pas encore ouverte.':'Pas de connexion : réessaie dans un instant.'}};
+ RIC.codeForme=v=>String(v||'').replace(/[^0-9a-z]/gi,'').length<4?RAISON_CODE.format:'';RIC.codeAnonErr=anonErr;
  RIC.code=function(planId){let o=$('#ricode');if(o)o.remove();o=document.createElement('div');o.id='ricode';o.className='pmod';document.body.appendChild(o);
   const st=RIC.statut||{},nom=[st.prenom,st.nom].filter(Boolean).join(' ')||(S&&S.name)||'',P=(RIC.cfg.plans||[]).find(p=>p.id===planId);
   const msg=`Bonjour, je suis ${nom||'un élève'}${S&&S.fil?' ('+[S.fil,S.niv].filter(Boolean).join(' ')+')':''} sur Révision INFAS. J’ai payé ${P?'le '+P.nom+' ('+fcfa(P.prix_xof)+')':'mon accès Premium'}. Pouvez-vous m’envoyer mon code d’activation ? Numéro qui a payé : `;
@@ -2907,20 +2944,15 @@ const RIC={
    ${RIC.payOuvert()?`<button class="ri-lien" id="ricodePay" style="display:block;margin-top:10px">💳 Je n’ai pas encore payé : payer maintenant</button>`:''}
    <button class="btn light" style="width:100%;margin-top:8px" id="ricodeX">Fermer</button></div>`;
   const M=$('#ricodeM',o),T=$('#ricodeT',o),N=$('#ricodeN',o);setTimeout(()=>(N&&!N.value?N:T).focus(),50);
-  const anonErr=e=>/anonymous|disabled|not allowed|Signups/i.test(String(e&&e.message))?'L’activation sans compte n’est pas encore ouverte : connecte-toi avec Google pour l’instant.':/Failed to fetch|NetworkError|Load failed/i.test(String(e&&e.message))?'Pas de connexion : réessaie dans un instant.':'Impossible de créer ton accès : écris à l’administrateur.';
   const invite=async()=>{if(RIC.session)return true;const n=(N&&N.value||'').trim().replace(/\s+/g,' ');if(n.length<2){M.textContent='Écris ton nom et prénom.';N&&N.focus();return false}
    try{await RIC.anonyme(n);if(S&&!S.name){S.name=n;try{save()}catch(e){}}return true}catch(e){M.textContent=anonErr(e);return false}};
   $('#ricodeX',o).onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};if($('#ricodePay',o))$('#ricodePay',o).onclick=async()=>{if(!(await invite()))return;o.remove();RIC.payer(planId)};
   if($('#ricodeWa',o))$('#ricodeWa',o).onclick=()=>track('contact_admin',{motif:'code'});
   T.onkeydown=e=>{if(e.key==='Enter')$('#ricodeOk',o).click()};
-  const RAISON={format:'Ce code n’a pas la bonne forme. Vérifie chaque caractère.',expire:'Ce code n’est plus valable : sa date limite est passée.',complet:'Ce code a déjà été activé par le nombre maximal de personnes.',inconnu:'Ce code n’existe pas ou a été annulé. Vérifie chaque caractère.',deja:'Ce code a déjà été utilisé par un autre compte.',deja_toi:'Tu as déjà utilisé ce code : ton accès Premium est actif.',trop:'Trop d’essais : réessaie dans une heure.',connexion:'Connecte-toi d’abord à ton compte.',compte:'Ton compte ne permet pas d’activer un code. Écris à l’administrateur.'};
-  $('#ricodeOk',o).onclick=async()=>{const v=T.value.trim();if(v.replace(/[^0-9a-z]/gi,'').length<4){M.textContent=RAISON.format;return}const b=$('#ricodeOk',o);b.disabled=true;b.textContent='Vérification…';M.textContent='';
+  $('#ricodeOk',o).onclick=async()=>{const v=T.value.trim();const fo=RIC.codeForme(v);if(fo){M.textContent=fo;return}const b=$('#ricodeOk',o);b.disabled=true;b.textContent='Vérification…';M.textContent='';
    if(!(await invite())){b.disabled=false;b.textContent='Activer mon code';return}
    const nomE=(N&&N.value.trim())||[(RIC.statut||{}).prenom,(RIC.statut||{}).nom].filter(Boolean).join(' ')||(S&&S.name)||'';
-   try{let r;try{r=await RIC.rpc('utiliser_code',{p_code:v,p_nom:nomE})}catch(e){if(!/function|PGRST202|404/.test(String(e&&e.message)))throw e;r=await RIC.rpc('utiliser_code',{p_code:v})}if(r&&r.ok){track('code_active',{plan:r.plan});o.remove();try{await RIC.syncCompte()}catch(e){}if(typeof render==='function')render();
-     toast(`⭐ Premium activé : ${r.plan||'pass'} jusqu’au ${new Date(r.fin).toLocaleDateString('fr-FR')}`)}
-    else{M.textContent=RAISON[r&&r.raison]||'Code refusé.';b.disabled=false;b.textContent='Activer mon code'}}
-   catch(e){M.textContent=/function|404|PGRST/.test(String(e&&e.message))?'L’activation par code n’est pas encore ouverte.':'Pas de connexion : réessaie dans un instant.';b.disabled=false;b.textContent='Activer mon code'}}};
+   const er=await RIC.activerCode(v,nomE);if(er){M.textContent=er;b.disabled=false;b.textContent='Activer mon code'}else o.remove()}};
  RIC.payer=function(planId){if(!RIC.session){RIC.code(planId);return}if(!RIC.payOuvert()){RIC.code();return}
   const c=RIC.cfg.paiement,ops=Object.keys(OPS).filter(k=>opOk(c,k)),plans=RIC.cfg.plans;let plan=planId&&plans.find(p=>p.id===planId)?planId:plans[0].id,op=ops[0];
   let o=$('#ripayer');if(o)o.remove();o=document.createElement('div');o.id='ripayer';o.className='pmod';document.body.appendChild(o);
@@ -2983,7 +3015,7 @@ ${auto?`    <div class="ri-envoi"><div>Tu paies <b>${fcfa(P.prix_xof)}</b> direc
      Premium = badge doré animé + couronne et halo doré autour de l'avatar ; gratuit = badge clair avec « Passer Premium » */
   if(VIEW==='home'){const prem=RIC.isPremium(),fin=finPremium();
    const h=prem?`<span class="ri-plan p" onclick="RIC.compte()" title="${esc(fin?'Premium jusqu’au '+fin:'Premium')}"><i>👑</i><b>MEMBRE PREMIUM</b></span>${fin?`<span class="ri-planf">jusqu’au ${esc(fin)}</span>`:''}`
-    :`<span class="ri-plan g" onclick="RIC.compte()"><i>🌱</i><b>Version gratuite</b></span>${RIC.paieVisible()?`<span class="ri-up" onclick="RIC.session?RIC.payer():RIC.compte('creer')">Passer Premium ⭐</span>`:''}`;
+    :`<span class="ri-plan g" onclick="RIC.compte()"><i>🌱</i><b>Version gratuite</b></span>${RIC.paieVisible()?`<span class="ri-up" onclick="RIC.session||RIC.parCode()?RIC.payer():RIC.compte('creer')">Passer Premium ⭐</span>`:''}`;
    $$('.hello .nm, .ou-hi > b',app).forEach(nm=>{const x=nm.nextElementSibling;if(x&&x.classList.contains('ri-planw')){if(x.dataset.p!==String(prem)+fin){x.innerHTML=h;x.dataset.p=String(prem)+fin}}else{const d=document.createElement('div');d.className='ri-planw';d.dataset.p=String(prem)+fin;d.innerHTML=h;nm.insertAdjacentElement('afterend',d)}});
    $$('.hello',app).forEach(c=>c.classList.toggle('ri-prem',prem));$$('.ou-ava',app).forEach(a=>a.parentElement.classList.toggle('ri-prem',prem))}
   if(VIEW==='home'){const m=$('#main',app);if(m){if(!$('.ri-anns-haut',m)){const h=annoncesHaut();if(h){const d=document.createElement('div');d.className='ri-anns ri-anns-haut';d.innerHTML=h;m.insertBefore(d,m.firstChild)}}
@@ -3297,7 +3329,7 @@ function sujPrefixe(mid){const m=MATI[mid];return(m&&m.sujPrefixe)||SUJ_PREFIXE[
  const nRep=F=>Object.keys(F.ans||{}).filter(id=>F.ans[id]&&!F.ans[id].pending).length;
  function garder(){try{if(!FILS||!FILS.mid||FILS.mode==='diff'||FILS.mode==='compo')return;   /* compo par lien : jamais mise de côté */const E2=S.encours=S.encours||{},k=cle(FILS);
   if(FILS.fin||!nRep(FILS)){if(E2[k]){delete E2[k];save()}return}
-  E2[k]={mid:FILS.mid,ids:FILS.ids.slice(),label:FILS.label,mode:FILS.mode,k:FILS.k,ans:FILS.ans,ms:FILS.ms,ok:FILS.ok,week:FILS.week,min:FILS.min||0,reste:FILS.end?Math.max(0,FILS.end-Date.now()):0,expire:!!FILS.expire,t:Date.now()};
+  E2[k]={mid:FILS.mid,ids:FILS.ids.slice(),label:FILS.label,mode:FILS.mode,k:FILS.k,ans:FILS.ans,ms:FILS.ms,ok:FILS.ok,week:FILS.week,min:FILS.min||0,reste:FILS.end?Math.max(0,FILS.end-Date.now()):0,expire:!!FILS.expire,t:Date.now()};if(FILS.plus)E2[k].plus=FILS.plus;
   const L=Object.keys(E2).sort((a,b)=>E2[b].t-E2[a].t);L.slice(12).forEach(x=>delete E2[x]);save()}catch(e){}}
  window.filGarder=garder;
  const vraie=id=>QI[id]&&!(typeof isNC==='function'&&isNC(QI[id]));
@@ -3306,7 +3338,7 @@ function sujPrefixe(mid){const m=MATI[mid];return(m&&m.sujPrefixe)||SUJ_PREFIXE[
  window.reprendreFil=function(key){const x=(S.encours||{})[key];if(!x||!x.ids||!MATI[x.mid]){toast(Tx('rp.none','Rien à reprendre.'));return}
   if(x.mode==='suj'&&typeof RIC!=='undefined'&&RIC.can&&!RIC.off()&&!RIC.can('matiere:'+x.mid+'/sujet:'+(x.k+1))){RIC.paywall('matiere:'+x.mid+'/sujet:'+(x.k+1),sujTitre(x.mid,x.k)+' · Premium');return}
   const ids=x.ids.filter(id=>QI[id]);if(!ids.length){delete S.encours[key];save();return}
-  FILS={mid:x.mid,ids,label:x.label,mode:x.mode,k:x.k,ans:x.ans||{},ms:x.ms||{},ok:x.ok||0,fin:false,week:x.week,min:x.min||0,end:x.min?Date.now()+(x.reste||0):0,expire:!!x.expire};
+  FILS={mid:x.mid,ids,label:x.label,mode:x.mode,k:x.k,ans:x.ans||{},ms:x.ms||{},ok:x.ok||0,fin:false,week:x.week,min:x.min||0,end:x.min?Date.now()+(x.reste||0):0,expire:!!x.expire};if(x.plus)FILS.plus=x.plus;
   S.lastMat=x.mid;go('fil',{id:x.mid});filChrono();
   setTimeout(()=>{const id=FILS&&FILS.ids.find(i=>!FILS.ans[i]||FILS.ans[i].pending);const el=id&&document.getElementById('fq-'+id);if(el)el.scrollIntoView({block:'start'});toast(Tx('rp.ok','▶ Reprise : {i}/{n} déjà répondues',compte(FILS)))},80)};
  if(typeof filMaj==='function'){const _m=filMaj;filMaj=function(){const r=_m.apply(this,arguments);garder();return r};}
@@ -3381,19 +3413,28 @@ function sujPrefixe(mid){const m=MATI[mid];return(m&&m.sujPrefixe)||SUJ_PREFIXE[
 (function(){if(typeof appExtra!=='function'||typeof startFil!=='function')return;
  const estExo=src=>/const QCM_DATA\s*=/.test(src)&&/const QCD_DATA\s*=/.test(src)&&/const QROC_DATA\s*=/.test(src)&&/function poolFor\(/.test(src)&&/function startSession\(/.test(src);
  function exoPont(){var P=window.parent;function pose(){var o=window.startSession;if(typeof o!=='function'||o.__ri)return;
+   var der=0;function noter(ou,e){try{P.RIERR.noter('exo:'+ou,e)}catch(x){}}
+   function libre(){try{der=P&&P.riPlanLibre?P.riPlanLibre():0}catch(e){noter('limite',e)}return der}   /* plan Standard : nombre de questions gratuites, 0 si rien n'est limité ; en cas d'erreur, la dernière limite connue */
+   function gratuites(k){return poolFor(k==='mixed'?'qcm':k).filter(function(q){return k==='qroc'||q.answer}).slice(0,libre())}   /* toujours les mêmes, par rubrique */
+   function verrou(nom,titre,ok){var g=window[nom];if(typeof g!=='function')return;window[nom]=function(){var a=arguments,t=this;if(!libre()||(ok&&ok.apply(t,a)))return g.apply(t,a);P.riPlanAppli(titre,function(){try{g.apply(t,a)}catch(e){noter(nom,e)}})}}
+   verrou('goCase','Étude de cas · Premium');verrou('goCorr','Réponses corrigées · Premium');
+   verrou('toggleSearchResult','Corrigé de la question · Premium',function(key){var p=String(key).split('-');return !!state.searchExpanded[key]||gratuites(p[0]).some(function(q){return String(q.id)===p[1]})});
+   var h0=window.renderHome;window.renderHome=function(){var x=h0.apply(this,arguments);try{var n=libre();if(n)document.querySelectorAll('.mode-card').forEach(function(c){var t=c.querySelector('h3');if(!t||t.querySelector('.ri-ex5'))return;var cas=/goCase/.test(c.getAttribute('onclick')||''),b=document.createElement('span');b.className='ri-ex5';b.textContent=cas?'🔒 Premium':'🎁 '+n+' gratuites';b.style.cssText='display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:800;white-space:nowrap;'+(cas?'background:#FFE9B0;color:#5A4300':'background:#DCF5E6;color:#0B5A32');t.appendChild(b)})}catch(e){noter('étiquettes',e)}return x};
    var f=function(){var r=o.apply(this,arguments);try{if(state&&(state.screen==='quiz'||state.screen==='flash')&&state.queue&&state.queue.length){
+     var G=libre()?gratuites(state.sessionKind):[];if(G.length)state.queue=G.concat(state.queue.filter(function(q){return !G.some(function(g){return g.id===q.id&&(g._k||'')===(q._k||'')})&&!(state.sessionKind==='mixed'&&q._k==='qcm'&&G.some(function(g){return g.id===q.id}))})).map(function(q){return state.sessionKind==='mixed'&&!q._k?Object.assign({},q,{_k:'qcm'}):q});
      var n1=QCM_DATA.length,n2=n1+QCD_DATA.length;
      var L=state.queue.map(function(it){var k=it._k||state.sessionKind,A=k==='qcm'?QCM_DATA:k==='qcd'?QCD_DATA:QROC_DATA,j=-1;for(var i=0;i<A.length;i++)if(A[i].id===it.id){j=i;break}
       return{k:k,id:it.id,i:j<0?-1:(k==='qcm'?0:k==='qcd'?n1:n2)+j,t:it.stem||it.question_clean||''}});
      var lab={qcm:'QCM',qcd:'QCD — Vrai / Faux',mixed:'QCM + QCD',qroc:'QROC'}[state.sessionKind]||'';
-     if(P&&P.riFilExo&&P.riFilExo(window,L,lab,typeof STORAGE_KEY==='string'?STORAGE_KEY:'')){state.screen='config';render()}}}catch(e){}return r};
-   f.__ri=1;window.startSession=f}
+     if(P&&P.riFilExo&&P.riFilExo(window,L,lab,typeof STORAGE_KEY==='string'?STORAGE_KEY:'',G.length)){state.screen='config';render()}
+     else if(G.length){state.queue=state.queue.slice(0,G.length);render()}}}catch(e){noter('séance',e);var n=libre();if(n&&state&&state.queue&&state.queue.length>n){state.queue=state.queue.slice(0,n);render()}}return r};   /* quiz de l'appli gardé (texte différent) : lui aussi s'arrête aux questions gratuites */
+   f.__ri=1;window.startSession=f;try{if(libre()&&state.screen==='home')render()}catch(e){noter('accueil',e)}}
   document.addEventListener('DOMContentLoaded',pose);setTimeout(pose,0);setInterval(pose,1500)}
  const nrm=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,40);
- window.riFilExo=function(win,L,lab,cle){const mid=VIEW==='appview'&&ctx&&ctx.id,m=mid&&MATI[mid];if(!m||!Array.isArray(L)||!L.length)return false;
+ window.riFilExo=function(win,L,lab,cle,nLib){const mid=VIEW==='appview'&&ctx&&ctx.id,m=mid&&MATI[mid];if(!m||!Array.isArray(L)||!L.length)return false;
   const X=(typeof XD!=='undefined'&&XD[m.id])||null,ids=[],map={};
   for(const x of L){if(!(x.i>=0))return false;const id=m.id+'.'+x.i,o=X&&X.q&&X.q[x.i]?X.q[x.i]:QI[id];if(!o||nrm(o.q)!==nrm(x.t))return false;if(QI[id]&&!map[id]){ids.push(id);map[id]={k:x.k,id:x.id}}}
-  if(!ids.length)return false;startFil(m.id,ids,(m.short||m.title)+(lab?' · '+lab:''),'app',null);if(FILS)FILS.exo={win,map,cle};return true};
+  if(!ids.length)return false;if(nLib&&RIC.planLibre&&RIC.planLibre())RIC.filLibres=L.slice(0,nLib).map(x=>m.id+'.'+x.i).filter(id=>map[id]);startFil(m.id,ids,(m.short||m.title)+(lab?' · '+lab:''),'app',null);if(FILS)FILS.exo={win,map,cle};return true};
  /* progression de l'appli : par l'appli si son cadre est encore là, sinon directement dans sa clé (même calcul que son markResult) */
  function exoRec(cle,x,ok){if(!cle)return;let P={};try{P=JSON.parse(localStorage.getItem(cle)||'{}')||{}}catch(e){}['qcm','qcd','qroc'].forEach(k=>{if(!P[k]||typeof P[k]!=='object')P[k]={}});const T=P[x.k]=P[x.k]||{},c=T[x.id]||{streak:0,seen:0,correct:0};
   c.seen=(c.seen||0)+1;if(ok){c.streak=(c.streak||0)+1;c.correct=(c.correct||0)+1}else c.streak=0;c.status=c.streak>=2?'maitrise':(!ok?'difficile':'en_cours');T[x.id]=c;
@@ -3538,6 +3579,7 @@ function riOuvrirResume(id){const m=MATI[id];if(!m)return;const key='matiere:'+i
  const _can=RIC.can;RIC.can=function(key){if(C&&C.lance&&C.mode!=='normal'){
    if(key==='fonction:explications'&&enFil())return C.mode==='gratuit'||RIC.off()||RIC.isPremium();
    if(key==='matiere:'+C.mid+'/sujet:'+(C.k+1))return true}return _can.apply(this,arguments)};
+ RIC.compoOuvre=qid=>!!(C&&C.lance&&C.mode!=='normal'&&C.ids&&C.ids.includes(qid));
  const _qOk=RIC.qOk;RIC.qOk=function(qid){if(C&&C.lance&&C.mode!=='normal'&&C.ids&&C.ids.includes(qid))return true;return _qOk.apply(this,arguments)};
 
  /* ---------- fenêtre (chargement, présentation, messages) ---------- */
@@ -4151,10 +4193,11 @@ window.riPresenceNom=f=>{try{return RIC.presence(f)}catch(e){}};
  OF.prix=function(pl){const base=+pl.__base||+pl.prix_xof||0,p=OF.promo();if(p&&promoSur(p,pl.id))return Math.max(100,Math.round(base*(100-p.pct)/100/50)*50);return base};
  const FM=id=>(((cfg()||{}).formules)||{})[id]||{};
  OF.jours=function(pl){const j=FM(pl.id).jusqu;if(j){const n=Math.ceil((Date.parse(j+'T23:59:59')-Date.now())/864e5);if(n>0)return n}return +pl.__jours||+pl.jours||30};
- OF.plans=function(){const L=(RIC.cfg.plans||[]).slice();L.forEach(p=>{if(p.__base==null){p.__base=p.prix_xof;p.__jours=p.jours}});
+ OF.enVente=p=>{const v=(cfg()||{}).vente;return !Array.isArray(v)||!v.length||v.includes(p.id)};   /* pass offert seulement par code (6 mois) : jamais proposé à la vente */
+ OF.plans=function(){const L=(RIC.cfg.plans||[]).filter(OF.enVente);L.forEach(p=>{if(p.__base==null){p.__base=p.prix_xof;p.__jours=p.jours}});
   const o=p=>{const v=FM(p.id).ordre;return v==null||v===''?99:+v};L.sort((a,b)=>o(a)-o(b));return L};
  /* l'écran de paiement existant affiche le prix promo, la durée réelle et l'ordre choisi */
- const _payer=RIC.payer;RIC.payer=function(){if(actif()||OF.lancement()){const L=OF.plans();L.forEach(p=>{p.prix_xof=OF.prix(p);p.jours=OF.jours(p)});RIC.cfg.plans.sort((a,b)=>L.indexOf(a)-L.indexOf(b))}return _payer.apply(this,arguments)};
+ const _payer=RIC.payer;RIC.payer=function(){if(actif()||OF.lancement()){const L=OF.plans();L.forEach(p=>{p.prix_xof=OF.prix(p);p.jours=OF.jours(p)});RIC.cfg.plans=L}return _payer.apply(this,arguments)};
 
  /* ---------- essai gratuit (une fois, au premier blocage) ---------- */
  const essaiCfg=()=>Object.assign({actif:false,jours:3},(cfg()||{}).essai||{});
@@ -4186,12 +4229,46 @@ window.riPresenceNom=f=>{try{return RIC.presence(f)}catch(e){}};
   document.body.appendChild(o);$('#riofX',o).onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};$('#riofVo',o).onclick=()=>offreModal(endroit,titre);
   $('#riofEo',o).onclick=async()=>{$('#riofEo',o).disabled=true;if(!(await OF.essai(apres)))$('#riofEo',o).disabled=false}}
  function reste(au){const s=Math.max(0,au-Date.now()),j=Math.floor(s/864e5),h=Math.floor(s%864e5/36e5),m=Math.floor(s%36e5/6e4);return j?j+' j '+h+' h':h?h+' h '+m+' min':m+' min'}
- function offreModal(endroit,titre){let o=$('#riof');if(o)o.remove();o=document.createElement('div');o.id='riof';o.className='pmod';document.body.appendChild(o);
+ /* ---------- écran « Continuer avec Premium » : pass → WhatsApp de l'administrateur → code ---------- */
+ const DEM='ri_code_dem',demande=()=>{const d=LS.get(DEM,null);return d&&d.nom&&Date.now()-d.t<7*864e5?d:null};
+ /* trois vues : « debut » (demander ou taper le code) → « choix » (toucher 500 F ou 1 000 F ouvre WhatsApp) → « attente » */
+ OF.obtenir=function(planId,saisir){let o=$('#riof');if(o)o.remove();o=document.createElement('div');o.id='riof';o.className='pmod';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Continuer avec Premium');document.body.appendChild(o);
+  if(!VSTACK.length)try{history.pushState({of:1},'')}catch(e){}
+  const L=OF.plans(),pr=OF.promo(),st=RIC.statut||{},fr=n=>fcfa(n).replace(/\s/g,' ');let d=demande(),tape='',nomVu=false,vue=d?'attente':planId?'choix':'debut';
+  let nom=[st.prenom,st.nom].filter(Boolean).join(' ')||(S&&S.name)||'';const sansNom=nom.trim().length<2;
+  const lien=p=>{const niv=S&&S.fil?' ('+[S.fil,S.niv].filter(Boolean).join(' ')+')':'';
+   return RIC.waAdmin(`Bonjour, je suis ${nom.trim()}${niv} sur Révision INFAS.\nJe veux le ${p.nom} (${fr(OF.prix(p))}).\nComment payer pour obtenir mon code ?`)};
+  const champNom=()=>sansNom?`<input class="tin" id="riobN" autocomplete="name" maxlength="80" placeholder="Ton nom et prénom" aria-label="Ton nom et prénom" value="${esc(nom)}" style="margin-top:12px">`:'';
+  const erreur='<div id="riobE" class="small ri-obe" role="alert"></div>';
+  const code=t=>`<div class="ri-cot">${t}</div>${nomVu?champNom():''}<div class="ri-codel"><input class="tin" id="riobC" autocapitalize="characters" autocomplete="one-time-code" maxlength="24" placeholder="RI-XXXX-XXXX" aria-label="Code d’activation" value="${esc(tape)}"><button class="btn coral" id="riobA">Activer</button></div>${erreur}`;
+  const passes=()=>L.map(p=>{const m=FM(p.id),px=OF.prix(p),base=+p.__base,barre=px<base?base:(+m.barre>px?+m.barre:0);
+   return `<a class="ri-pass" data-wa="${esc(p.id)}" href="${esc(lien(p))}" target="_blank" rel="noopener"><span class="ri-pt"><b>${esc(p.nom)}</b>${m.etiquette?`<span class="riof-tag">${esc(m.etiquette)}</span>`:''}<small>${m.jusqu?'Jusqu’au concours ('+esc(jour(m.jusqu+'T12:00:00'))+')':OF.jours(p)+' jours'}</small></span><span class="ri-pp">${barre?`<s>${fcfa(barre)}</s>`:''}<b>${fcfa(px)} <i aria-hidden="true">›</i></b></span></a>`}).join('');
+  const bas=(id,t)=>`<button class="btn light ri-obb" id="${id}">${t}</button>`,titre=`<h3>⭐ ${RIC.isPremium()?'Prolonger mon Premium':'Continuer avec Premium'}</h3>`;
+  const VUES={
+   debut:()=>`${titre}<button class="btn ri-wab" id="riobD" style="margin-top:14px">💬 Demander mon code</button><div class="muted ri-obt">Pass à ${L.map(p=>fcfa(OF.prix(p))).join(' ou ')}. Tu paies seulement après la réponse de l’administrateur.</div>${code('J’ai déjà mon code')}${bas('riofX','Plus tard')}`,
+   choix:()=>`<h3>Quel pass veux-tu ?</h3><div class="muted ri-obt" style="margin-top:0">Touche ton choix : WhatsApp s’ouvre avec le message déjà écrit.</div>${pr?`<div class="riof-promo">🔥 <b>-${pr.pct} %</b>${pr.titre?' · '+esc(pr.titre):''} · jusqu’au ${esc(jour(pr.au))}</div>`:''}${champNom()}${passes()}${erreur}${bas('riobB','‹ Retour')}`,
+   attente:()=>{const p=L.find(x=>x.id===d.id);return `${titre}<div class="ri-att">⏳ <b>En attente de ton code.</b> Tu as demandé le <b>${esc(d.nom)}${d.px?' ('+fcfa(d.px)+')':''}</b>.</div>${code('Tape le code reçu')}${p?`<a class="btn light ri-obb" data-wa="${esc(p.id)}" href="${esc(lien(p))}" target="_blank" rel="noopener">💬 Écrire de nouveau</a>`:''}${bas('riobR','Changer de pass')}${bas('riofX','Plus tard')}`}};
+  const E=t=>{const e=$('#riobE',o);if(e)e.textContent=t},aller=v=>{vue=v;draw()};
+  const nomOk=()=>{nom=nom.trim().replace(/\s+/g,' ');if(nom.length>1){if(S&&!S.name){S.name=nom;try{save()}catch(e){}}return true}if(!$('#riobN',o)){nomVu=true;draw()}E('Écris ton nom et prénom.');const n=$('#riobN',o);if(n)n.focus();return false};
+  const draw=()=>{const k=$('#riobC',o);if(k)tape=k.value;o.innerHTML=`<div class="pbox">${VUES[vue]()}</div>`;
+   const sur=(id,f)=>{const e=$('#'+id,o);if(e)e.onclick=f},N=$('#riobN',o);if(N)N.oninput=()=>{nom=N.value};
+   sur('riofX',()=>o.remove());sur('riobD',()=>aller('choix'));sur('riobB',()=>o.__retour());sur('riobR',()=>aller('choix'));
+   $$('[data-wa]',o).forEach(a=>a.addEventListener('click',e=>{if(!nomOk()){e.preventDefault();return}const p=L.find(x=>x.id===a.dataset.wa);a.href=lien(p);RIC.track('contact_admin',{motif:'code',plan:p.id});d={id:p.id,nom:p.nom,px:OF.prix(p),t:Date.now()};LS.set(DEM,d);setTimeout(()=>{if(document.body.contains(o))aller('attente')},600)}));
+   const C=$('#riobC',o),A=$('#riobA',o);if(!C)return;C.onkeydown=e=>{if(e.key==='Enter')A.click()};
+   A.onclick=async()=>{const v=C.value.trim(),f=RIC.codeForme(v);if(f){E(f);return}if(!nomOk())return;A.disabled=true;A.textContent='…';E('');let er='';
+    if(!RIC.session)try{await RIC.anonyme(nom)}catch(e){er=RIC.codeAnonErr(e)}
+    if(!er)er=await RIC.activerCode(v,nom);if(er){E(er);A.disabled=false;A.textContent='Activer'}else{LS.set(DEM,null);o.remove()}}};
+  /* bouton Retour du téléphone : du choix vers la vue d'avant, sinon ferme la fenêtre ; rend vrai si la fenêtre reste ouverte */
+  o.__retour=()=>{if(vue==='choix'){aller(d?'attente':'debut');return true}o.remove();return false};
+  draw();if(saisir&&$('#riobC',o))$('#riobC',o).focus();o.onclick=e=>{if(e.target===o)o.remove()}};
+ const _payer1=RIC.payer;RIC.payer=function(planId){return RIC.parCode()?OF.obtenir(planId):_payer1.apply(this,arguments)};
+ const _code1=RIC.code;RIC.code=function(planId){return RIC.parCode()?OF.obtenir(null,true):_code1.apply(this,arguments)};
+ function offreModal(endroit,titre){if(RIC.parCode())return OF.obtenir();let o=$('#riof');if(o)o.remove();o=document.createElement('div');o.id='riof';o.className='pmod';document.body.appendChild(o);
   const c=cfg()||{},L=OF.plans(),pr=OF.promo(),payOk=RIC.payOuvert(),par=(c.parent||{}).actif!==false&&payOk,admin=((E.content&&E.content.commu)||{}).admin;
   let sel=(L.find(p=>FM(p.id).etiquette)||L[0]||{}).id;
   const draw=()=>{const D=(c.debloquer||{}).texte;
    o.innerHTML=`<div class="pbox"><h3>⭐ ${esc(titre||'Débloque '+(QUOI[endroit]||'tout Premium'))}</h3>
-    <div class="muted small">${esc(D||'Premium ouvre tous les sujets, les explications complètes, la calculatrice, les examens blancs illimités, ton suivi et « Refaire mes erreurs ».')}</div>
+    <div class="muted small">${esc(D||(RIC.planLibre&&RIC.planLibre()?'Premium ouvre toutes les questions de tous les sujets, les flashcards, la calculatrice et les examens blancs.':'')||'Premium ouvre tous les sujets, les explications complètes, la calculatrice, les examens blancs illimités, ton suivi et « Refaire mes erreurs ».')}</div>
     ${pr?`<div class="riof-promo">🔥 <b>-${pr.pct} %</b>${pr.titre?' · '+esc(pr.titre):''} · jusqu’au ${esc(jour(pr.au))} <span id="riofR">(encore ${reste(pr.au)})</span></div>`:''}
     <div style="margin:10px 0">${L.map(p=>{const m=FM(p.id),px=OF.prix(p),j=OF.jours(p),base=+p.__base,barre=px<base?base:(+m.barre>px?+m.barre:0);
       return `<div class="li ri-opt riof-f ${p.id===sel?'on':''}" data-of="${esc(p.id)}"><span class="em">${p.id===sel?'🔘':'⚪'}</span><span class="tx"><b>${esc(p.nom)}${m.etiquette?` <span class="riof-tag">${esc(m.etiquette)}</span>`:''}</b>
@@ -4211,8 +4288,9 @@ window.riPresenceNom=f=>{try{return RIC.presence(f)}catch(e){}};
   draw();o.onclick=e=>{if(e.target===o)o.remove()};
   if(pr){const it=setInterval(()=>{const r=$('#riofR',o);if(!document.body.contains(o)){clearInterval(it);return}if(r)r.textContent='(encore '+reste(pr.au)+')'},3e4)}}
  OF.offre=offreModal;
+ OF.attendre=f=>{attente={f,t:Date.now()}};
  /* l'ancien écran « contenu Premium » passe par le nouvel écran quand les offres sont réglées */
- const _pw=RIC.paywall;RIC.paywall=function(key,what){if(actif())return OF.debloquer('contenu',what);return _pw.apply(this,arguments)};
+ const _pw=RIC.paywall;RIC.paywall=function(key,what){if(actif())return OF.debloquer('contenu',what);if(RIC.parCode()){RIC.track('offre_vue',{cle:key});return OF.obtenir()}return _pw.apply(this,arguments)};
  /* reprise de l'action en attente dès que le Premium est actif (paiement, code ou essai) */
  let nSync=0;setInterval(()=>{if(!attente)return;if(Date.now()-attente.t>45*60e3){attente=null;return}
   if(vraiPrem()){const f=attente.f;attente=null;try{f()}catch(e){}return}if(++nSync%3===0&&RIC.session&&RIC.syncCompte)RIC.syncCompte()},5e3);
@@ -4222,7 +4300,7 @@ window.riPresenceNom=f=>{try{return RIC.presence(f)}catch(e){}};
  OF.libre=libre;
  if(typeof startFil==='function'){const _sf=startFil;startFil=function(mid,ids,label,mode,k,o){
   if(mode==='diff'&&!libre('erreurs')){OF.debloquer('erreurs','Refaire mes erreurs · Premium');return}
-  if(o&&o.min&&mode!=='compo'&&!libre('examens')&&((S.exams||[]).length>=Math.max(0,+F().examens_gratuits||0))){OF.debloquer('examen','Examens blancs illimités · Premium');return}
+  if(o&&o.min&&mode!=='compo'&&!(mode==='suj'&&RIC.planLibre&&RIC.planLibre())&&!libre('examens')&&((S.exams||[]).length>=Math.max(0,+F().examens_gratuits||0))){OF.debloquer('examen','Examens blancs illimités · Premium');return}
   return _sf.apply(this,arguments)}}
  if(typeof startDiff==='function'){const _sd=startDiff;startDiff=function(){if(!libre('erreurs')){OF.debloquer('erreurs','Refaire mes erreurs · Premium');return}return _sd.apply(this,arguments)}}
  const flou=(t,endroit,titre)=>`<div class="card sf riof-lock"><div class="riof-flou" aria-hidden="true">${'<div class="sbar"><span class="nmx">Sujet · 12/20</span><span class="tr"><i style="width:60%"></i></span></div>'.repeat(4)}</div>
@@ -4265,7 +4343,7 @@ window.riPresenceNom=f=>{try{return RIC.presence(f)}catch(e){}};
  const H=SCREENS.home&&SCREENS.home.blocks;if(H&&!H.includes('home.offres'))H.splice(Math.min(1,H.length),0,'home.offres');
  const _lo=layoutOf;layoutOf=function(sc){const L=_lo.apply(this,arguments);if(sc!=='home'||!Array.isArray(L)||L.some(b=>b.id==='home.offres'))return L;const C=L.slice();C.splice(Math.min(1,C.length),0,{id:'home.offres',inst:'home.offres'});return C};
 
- const st=document.createElement('style');st.textContent=`.riof-tag{display:inline-block;background:#f59e0b;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;vertical-align:middle}
+ const st=document.createElement('style');st.textContent=`.riof-tag{display:inline-block;background:#FFE9B0;color:#5A4300;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:800;vertical-align:middle}
  .riof-promo{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#fff1e6;color:#9a3412;font-size:14px}
  .riof-lock,.ri-lockx{position:relative}.riof-flou{filter:blur(5px);user-select:none;pointer-events:none;opacity:.8}
  .riof-sur{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:10px 6px}.riof-lock .riof-sur{position:absolute;inset:0;justify-content:center;background:rgba(255,255,255,.55)}
@@ -4405,7 +4483,7 @@ window.riPresenceNom=f=>{try{return RIC.presence(f)}catch(e){}};
   return G.map(g=>[g.p,g.r.join(',')])}
  function decoder(G){const out=[];(G||[]).forEach(([p,r])=>String(r).split(',').forEach(x=>{if(x===''){out.push(p);return}const [a,b]=x.split('-').map(Number);
    if(!isFinite(a))return;const z=isFinite(b)&&b>=a&&b-a<2000?b:a;for(let i=a;i<=z;i++)out.push(p+i)}));return out}
- function lienSujet(F){const base=location.origin+location.pathname;return base+'?sujet='+b64(JSON.stringify({m:F.mid,t:String(F.label||'').slice(0,140),i:coder(F.ids)}))}
+ function lienSujet(F){const base=location.origin+location.pathname;return base+'?sujet='+b64(JSON.stringify({m:F.mid,t:String(F.label||'').slice(0,140),i:coder(F.plus?F.ids.concat(F.plus.reste):F.ids)}))}
  window.riSujetLien=lienSujet;window.riSujetDecoder=t=>{const o=JSON.parse(unb64(t));return{m:o.m,t:o.t,ids:decoder(o.i)}};
  const peut=()=>!!(FILS&&FILS.ids&&FILS.ids.length>1&&!(typeof EDITMODE!=='undefined'&&EDITMODE)&&!window.PORTAIL_EDITOR);
  function texte(F){const m=MATI[F.mid]||{};return Tx('psj.msg','📚 Révision INFAS · je te partage un sujet à faire :\n{t}\n{c} · 📋 {n} questions\n👉 Touche ce lien pour le faire : {l}',
@@ -5101,6 +5179,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  d.head.appendChild(st)}
  let R={};try{R=w.eval("(()=>{const R={};QUIZ_DATA.antennes.forEach(a=>(a.sujets||[]).forEach(s=>{if(!s.count)return;let m;try{m=matiereOf(a,s)}catch(e){return}if(!/^J /.test(m))return;const re=/\\bJ\\s*(\\d{1,2})\\b/g;let x;while((x=re.exec(s.name||''))){const n=+x[1];if(n<1||n>30)continue;const r=R[m]=R[m]||[99,0];r[0]=Math.min(r[0],n);r[1]=Math.max(r[1],n)}}));return R})()")}catch(e){}
  d.querySelectorAll('.lq-sec.j .lq-c').forEach(c=>{if(c.querySelector('.ri-jr'))return;const r=R[c.dataset.go];if(!r||r[1]<1)return;const t=c.querySelector('.tx')||c;const e=d.createElement('div');e.className='ri-jr';e.textContent=r[0]===r[1]?'J'+r[0]:'J'+r[0]+' à J'+r[1];t.appendChild(e)});
+ const n=typeof RIC!=='undefined'&&RIC.planLibre?RIC.planLibre():0;   /* plan standard : « 🎁 5 gratuites » sur chaque matière des J */
+ d.querySelectorAll('.lq-sec.j .lq-c').forEach(c=>{let g=c.querySelector('.ri-jg');if(!n){if(g)g.remove();return}if(!g){g=d.createElement('div');g.className='ri-jg';g.style.cssText='background:#0F766E;color:#fff;font-weight:800;font-size:11.5px;border-radius:99px;padding:5px 8px;margin-top:8px;white-space:nowrap';(c.querySelector('.tx')||c).appendChild(g);g.style.display='inline-block'}const t='🎁 '+n+' gratuites';if(g.textContent!==t)g.textContent=t});
  return 1});
  setInterval(function(){try{if(typeof VIEW==='undefined'||VIEW!=='appview')return;const f=document.querySelector('#appKeep.on')||document.querySelector('#appFrame:not(.hide)');const d=f&&f.contentDocument;if(d)J(d,f.contentWindow)}catch(e){}},900)})();
 /* ---------- bouton « Mettre à jour l'appli » (22/12/2026, photos approuvées par Daniel) ----------
@@ -5375,6 +5455,122 @@ window.RICOUL=RICOUL;
   return h.split(/(?=<button class="act)/).filter(x=>!(/^<button class="act/.test(x)&&VERS.test(x))).join('')};
  B('matiere.cours','Cours complet (sous les boutons)',()=>{const p=pret;pret=null;return p&&p.mid===(ctx&&ctx.id)?p.html:corps(_acts.call(A))});
  const L=SCREENS.matiere.blocks;if(!L.includes('matiere.cours'))L.splice(L.indexOf('matiere.actions')+1,0,'matiere.cours');
+})();
+
+/* ======================= PLAN STANDARD : N QUESTIONS GRATUITES PAR SUJET (22/12/2026, photos approuvées par Daniel) =======================
+   Réglage : tableau de bord › Offres › mode Standard (public.access → offres.gratuites = 5). Sans ce réglage, avec le paiement masqué
+   ou pour un élève Premium : rien ne change.
+   · Chaque sujet, J compris : ses N premières questions ; ensuite la carte de paiement. La suite reste dans FILS.plus et revient après le paiement.
+   · Un sujet réglé « Gratuit » un par un reste entier ; un lien de composition de Daniel (?compo=) aussi, sauf si c'est un J.
+   · Cours, résumés, notes : gratuits. Flashcards, examens blancs, « Refaire mes erreurs » : Premium.
+   · Outils (calculatrice, Lund) : ouverts pendant les questions gratuites, bloqués dès que la dernière a sa réponse. */
+(function(){
+ if(typeof RIC==='undefined'||!RIC.offres||typeof startFil!=='function')return;const OF=RIC.offres;
+ const nb=()=>{const c=OF.cfg();return Math.max(0,parseInt(c&&c.gratuites,10)||0)};
+ const actif=()=>!RIC.off()&&OF.actif()&&nb()>0&&!RIC.isPremium();
+ /* 0 si le plan ne s'applique pas à cet élève, sinon le nombre de questions gratuites par sujet */
+ let dern=0;RIC.planLibre=()=>{try{dern=actif()?nb():0}catch(e){RIERR.noter('plan standard:limite',e)}return dern};
+ const f=()=>(OF.cfg()||{}).f||{};
+ const nc=id=>typeof isNC==='function'&&isNC(QI[id]);
+
+ /* ---------- questions gratuites d'une matière ---------- */
+ const estJ=(mid,c)=>/^J( ·| DE PRÉPARATION)/i.test(String(((MATI[mid]||{}).ch||[])[c]||''));
+ const regle=(mid,k)=>((RIC.cfg.regles||{})['matiere:'+mid+'/sujet:'+(k+1)]||{}).acces;
+ const CACHE={};
+ function libres(mid){const n=nb(),Q=QBM[mid],P=typeof plusOf==='function'&&plusOf(mid),R=RIC.cfg.regles,x=CACHE[mid];
+  if(x&&x.n===n&&x.Q===Q&&x.P===P&&x.R===R&&x.l===(Q||[]).length)return x.s;
+  const s=new Set(),debut=L=>{const V=L.filter(id=>!nc(id)),F=V.filter(id=>(QI[id]||{}).t!=='open');(F.length>=n?F:V).slice(0,n).forEach(id=>s.add(id))};   /* sans les questions à rédiger : elles n'existent pas en mode chronométré */
+  sujets(mid).forEach((L,k)=>{const a=regle(mid,k);if(a==='masque')return;if(a==='gratuit')L.forEach(id=>s.add(id));else debut(L)});
+  if(P&&P.prep)P.prep.sujets.forEach(e=>debut(e.ids||[]));   /* épreuves de prépa D.E */
+  if(mid==='xprepade'){const C={};(Q||[]).forEach(q=>(C[q.c]=C[q.c]||[]).push(q.id));Object.values(C).forEach(debut)}   /* une série = un sujet pour l'élève */
+  CACHE[mid]={n,Q,P,R,l:(Q||[]).length,s};return s}
+ const gratuite=id=>{const q=QI[id];if(!q)return true;if(RIC.compoOuvre&&RIC.compoOuvre(id)&&!estJ(q.m,q.c))return true;if(imposees&&imposees.includes(id)||typeof FILS!=='undefined'&&FILS&&FILS.libres&&FILS.libres.includes(id))return true;return libres(q.m).has(id)};
+ let imposees=null;   /* questions gratuites choisies par une appli (Exercices & Corrigés) pour la séance qu'elle lance */
+ /* questions d'un sujet entièrement offert (réglé « Gratuit » un par un, ou lien de composition de Daniel) : hors du compte des N */
+ const offerte=id=>{const q=QI[id];if(!q)return true;if(RIC.compoOuvre&&RIC.compoOuvre(id)&&!estJ(q.m,q.c))return true;const k=sujets(q.m).findIndex(L=>L.includes(id));return k>=0&&regle(q.m,k)==='gratuit'};
+
+ const _can=RIC.can;RIC.can=function(key){if(!actif())return _can.apply(this,arguments);const k=String(key||'');
+  if(k.startsWith('matiere:'))return RIC.effective(k)!=='masque';
+  if(k==='fonction:flashcards')return f().flash==='gratuit';
+  return _can.apply(this,arguments)};
+ const _qOk=RIC.qOk;RIC.qOk=function(id){return actif()?gratuite(id):_qOk.apply(this,arguments)};
+ const _lib=RIC.libres;RIC.libres=function(mid,k){if(!actif())return _lib?_lib.apply(this,arguments):null;const L=sujets(mid)[k],s=libres(mid);return L?L.filter(id=>s.has(id)):null};
+
+ /* ---------- recherche générale (🔍) : on trouve toutes les questions ; la réponse d'une question payante et les flashcards restent Premium ---------- */
+ if(typeof gsPick==='function'){const _gp=gsPick;gsPick=function(i,el){const x=GSR[i];
+   if(actif()&&x&&(x.k==='q'&&!gratuite(x.id)||x.k==='card'&&!RIC.can('fonction:flashcards'))){gsClose();OF.debloquer('contenu','Réponse · Premium');return}return _gp.apply(this,arguments)}}
+ /* « Dans les applications complètes » : les cours restent cherchables ; les recueils de questions (Correction nationale, Exercices & Corrigés) montreraient leurs corrigés */
+ if(typeof axSearch==='function'){const _as=axSearch;axSearch=function(){const R=_as.apply(this,arguments);return actif()&&Array.isArray(R)?R.filter(x=>!['xmvkq4zed','xpedexo'].includes(x.mid)):R}}
+
+ /* ---------- lancement : un sujet s'ouvre toujours, avec ses questions gratuites ---------- */
+ const offre=(quoi,titre)=>OF.debloquer(quoi,titre,()=>suite());
+ const _sf=startFil;startFil=function(mid,ids,label,mode){if(!actif()||!Array.isArray(ids))return _sf.apply(this,arguments);
+  const lib=RIC.filLibres;RIC.filLibres=null;if(lib&&lib.length){const a=[].slice.call(arguments);a[1]=lib.concat(ids.filter(id=>!lib.includes(id)));imposees=lib;const avant=FILS;try{const x=_sf.apply(this,a);if(FILS&&FILS!==avant)FILS.libres=lib;return x}finally{imposees=null}}
+  const a=[].slice.call(arguments);let L=ids.filter(id=>QI[id]);
+  if(mode==='app'&&L.filter(gratuite).length<nb()){   /* tirage au hasard d'une appli complète : les questions gratuites des sujets choisis */
+   const C=new Set(L.map(id=>QI[id].c)),s=libres(mid),plus=(QBM[mid]||[]).filter(q=>C.has(q.c)&&s.has(q.id)&&!L.includes(q.id)).map(q=>q.id);L=plus.slice(0,nb()).concat(L)}
+  if(L.length&&!L.some(gratuite)){offre('contenu',(label?label+' · ':'')+'Premium');return}
+  a[1]=L;return _sf.apply(this,a)};
+ if(typeof startFlash==='function'){const _fl=startFlash;startFlash=function(){if(!RIC.can('fonction:flashcards')){RIC.paywall('fonction:flashcards','Flashcards · Premium');return}return _fl.apply(this,arguments)}}
+
+ /* ---------- coupe : au premier affichage de la session (nouvelle, reprise ou ouverte par un lien) ---------- */
+ function couper(){if(typeof FILS==='undefined'||!FILS||FILS.plus||FILS.fin||VIEW!=='fil'||!actif())return;
+  /* un sujet : ses N questions. Toute autre séance (tirage, chapitre, chrono, appli) : N questions en tout, même si elle mélange plusieurs sujets */
+  let pris=null;const L0=imposees||FILS.libres;if(L0)pris=new Set(L0);else if(FILS.mode!=='suj'||FILS.k==null){pris=new Set();let n=nb();FILS.ids.forEach(id=>{if(nc(id)||!gratuite(id))return;if(offerte(id))pris.add(id);else if(n>0){pris.add(id);n--}})}
+  const ok=id=>(pris?pris.has(id):gratuite(id))||!!FILS.ans[id],der=FILS.ids.reduce((m,id,i)=>!nc(id)&&ok(id)?i:m,-1);
+  const garde=(id,i)=>nc(id)?i<der:ok(id),ids=FILS.ids.filter(garde),reste=FILS.ids.filter((id,i)=>!garde(id,i));
+  if(!reste.some(id=>!nc(id)))return;FILS.ids=ids;FILS.plus={reste};
+  if(FILS.min&&FILS.mode!=='compo'&&!Object.keys(FILS.ans).length){FILS.min=vraies().length;FILS.end=Date.now()+FILS.min*60000}}
+ const vraies=()=>FILS.ids.filter(id=>!nc(id));
+ const repondues=()=>vraies().filter(id=>FILS.ans[id]&&!FILS.ans[id].pending).length;
+ const finies=()=>typeof FILS!=='undefined'&&!!FILS&&!!FILS.plus&&(FILS.fin||repondues()>=vraies().length);
+
+ /* ---------- carte de fin : score, ce que Premium ouvre, paiement, question suivante floutée ---------- */
+ const fcfa=n=>new Intl.NumberFormat('fr-FR').format(n)+' F';
+ function carte(){const L=vraies(),n=L.length,R=FILS.plus.reste.filter(id=>QI[id]&&!nc(id)),prix=OF.plans().map(p=>OF.prix(p)).filter(x=>x>0),q=QI[R[0]];
+  if(!FILS.plus.vu){FILS.plus.vu=1;RIC.track('offre_vue',{cle:'matiere:'+FILS.mid+(FILS.k!=null?'/sujet:'+(FILS.k+1):'')})}
+  const flou=q?filCarte(q,n).replace(/ id="[^"]*"/g,'').replace(/ onclick="[^"]*"/g,''):'';
+  return `<div class="card sf ri-p5"><div class="ic" aria-hidden="true">🔓</div><h3>${T('pl5.h','Tu as fini tes {n} questions gratuites',{n})}</h3>
+   <div class="muted">${T('pl5.s','Score : {ok} / {n} · il reste {r} questions dans ce sujet',{ok:FILS.ok,n,r:R.length})}</div>
+   <div class="pg" aria-hidden="true"><i style="flex:${n}"></i><i style="flex:${R.length}"></i></div>
+   <ul><li>✅ ${T('pl5.a','Toutes les questions de tous les sujets')}</li><li>✅ ${T('pl5.b','Les flashcards et la calculatrice')}</li><li>✅ ${T('pl5.c','Tes réponses sont gardées : tu continues à la question {k}',{k:n+1})}</li></ul>
+   <button class="btn coral" onclick="riPlanOffre()">${prix.length?T('pl5.go','⭐ Continuer · dès {p}',{p:fcfa(Math.min(...prix))}):T('pl5.go0','⭐ Continuer ce sujet')}</button>
+   <button class="btn light" onclick="riPlanCode()">${T('pl5.code','🎟️ J’ai un code d’activation')}</button>
+   <button class="btn light" onclick="riPlanAutre()">${T('pl5.autre','📚 Faire un autre sujet')}</button></div>${flou?`<div class="ri-p5flou" aria-hidden="true" inert>${flou}</div>`:''}`}
+ window.riPlanOffre=()=>{if(FILS&&FILS.plus)offre('contenu',Tx('pl5.titre','Continue ce sujet · {r} questions',{r:FILS.plus.reste.filter(id=>!nc(id)).length}))};
+ /* appelé par les applis intégrées : écran Premium, puis reprise de l'action après l'activation */
+ window.riPlanLibre=()=>RIC.planLibre();
+ window.riPlanAppli=(titre,apres)=>OF.debloquer('contenu',titre,apres);
+ window.riPlanCode=()=>{OF.attendre(()=>suite());RIC.code()};
+ window.riPlanAutre=()=>{if(FILS&&FILS.mode==='suj'){const id=FILS.mid;if(window.filGarder)filGarder();clearInterval(FILT);go('sujets',{id})}else quitFil()};
+ const _bil=filBilanHTML;filBilanHTML=function(){const h=_bil.apply(this,arguments);try{if(!actif()||!finies())return h;
+   if(FILS.fin)return h+carte();
+   return window.riFinCorr&&riFinCorr()?h:carte()}catch(e){RIERR.noter('plan standard',e);return h}};   /* « correction à la fin » : l'élève termine d'abord pour voir ses corrections */
+
+ /* ---------- après le paiement ou le code : la suite du sujet, à la question suivante ---------- */
+ function suite(){if(typeof FILS==='undefined'||!FILS||!FILS.plus||VIEW!=='fil'||!RIC.isPremium())return;
+  const reste=FILS.plus.reste.filter(id=>QI[id]&&!FILS.ids.includes(id));delete FILS.plus;if(FILS.mode==='compo'&&FILS.fin)return;   /* compo déjà remise : elle se recompose */
+  FILS.ids=FILS.ids.concat(reste);
+  if(FILS.fin){FILS.fin=false;FILS.finM=0;delete FILS.__note;delete FILS.mot}FILS.expire=false;
+  if(FILS.min){FILS.min+=reste.length;FILS.end=Date.now()+reste.length*60000}
+  render();if(FILS.min)filChrono();
+  setTimeout(()=>{const id=FILS&&FILS.ids.find(i=>!nc(i)&&!FILS.ans[i]),el=id&&document.getElementById('fq-'+id);if(el)el.scrollIntoView({block:'start'});toast(Tx('pl5.ok','⭐ Premium activé : tu continues ton sujet'))},120)}
+
+ /* ---------- outils ---------- */
+ const bloque=()=>{if(!actif()||f().calc!=='essai')return false;return VIEW==='fil'&&finies()};
+ RIOUTILS.verrouiller(bloque,()=>offre('calculatrice','Calculatrice et outils · Premium'));
+ let etait=false;function outils(){const b=!!RIOUTILS.verrouVu();if(b&&!etait){try{if(window.closeCalculator)closeCalculator();if(window.lundBrowder)lundBrowder.fermer()}catch(e){RIERR.noter('outils:verrou',e)}}etait=b}
+ const _garde=window.RI_CALC_GUARD;window.RI_CALC_GUARD=function(){if(!actif()||f().calc!=='essai')return _garde?_garde.apply(this,arguments):true;
+  if(VIEW==='fil'&&!finies())return true;offre('calculatrice','Calculatrice et outils · Premium');return false};
+ if(typeof filMaj==='function'){const _m=filMaj;filMaj=function(){const r=_m.apply(this,arguments);outils();return r}}
+
+ /* ---------- affichage : coupe avant, étiquettes et outils après ---------- */
+ const _r=render;render=function(){try{couper()}catch(e){RIERR.noter('plan standard:coupe',e)}const x=_r.apply(this,arguments);
+  try{const n=RIC.planLibre();if(n)$$('.suj[onclick^="startSujet"],.suj[onclick^="riPaLancer"],.suj[onclick^="startFil"]').forEach(el=>{if(el.dataset.rg5||$('.ri-b.f',el)&&/gratuite/.test(el.textContent))return;el.dataset.rg5=1;
+    const m=String(el.getAttribute('onclick')).match(/^startSujet\('(.*?)',(\d+)\)/);if(m&&regle(m[1].replace(/\\'/g,"'"),+m[2])==='gratuit')return;
+    ($('.tx b',el)||el).insertAdjacentHTML('beforeend',' <span class="ri-b f ri-g5">'+esc(Tx('qg.badge','🎁 {n} gratuites',{n}))+'</span>')})}catch(e){RIERR.noter('plan standard:étiquettes',e)}
+  outils();return x};
+ setInterval(()=>{if(typeof FILS!=='undefined'&&FILS&&FILS.plus&&RIC.isPremium()&&!RIC.off())suite();outils()},2000);   /* Premium activé ailleurs (Wave, administrateur) */
 })();
 
 /* ---------- journal d'erreurs : dernier habillage de render() (toutes les surcharges passent par lui) ---------- */
