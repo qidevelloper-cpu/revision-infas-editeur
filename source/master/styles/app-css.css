@@ -816,7 +816,7 @@ html body .blk[data-bid="home.mat"]>details.grp[open]:not(.multi){margin-bottom:
 @media(max-width:640px){#app .blk[data-bid="home.mat"]>details.grp>summary b{font-size:min(calc(17px*var(--gts,1)),calc(51vw/var(--lg,8)))!important}#app .sxgrid .sxm b{font-size:min(calc(16px*var(--gts,1)),calc(45vw/var(--lg,8)))!important}}
 /* éditeur : groupes ouverts, l'un sous l'autre */
 body.edit #app .blk[data-bid="home.mat"]>details.grp{grid-column:1/-1;margin-bottom:0!important}body.edit #app .blk[data-bid="home.mat"]>details.grp>.grid{position:static;margin:0}body.edit #app .blk[data-bid="home.mat"]>details.grp>summary{flex-direction:row;align-items:center;gap:12px;min-height:0}body.edit #app .blk[data-bid="home.mat"]>details.grp>summary :is(.ge,b,small){margin:0}
-#app .licgrid .licyou{position:static;order:9;margin-top:6px}
+#app .licgrid .licyou,#app .licgrid .licyou span{color:#17231F!important}#app .licgrid .licyou{position:static;order:9;margin-top:6px;background:#fff!important}
 
 /* ---------- palettes : décor de toute l'appli (body.deco = palette choisie par l'élève), voir decor() dans app-js.js ---------- */
 html:has(body.deco){background:var(--fond2)}
@@ -894,3 +894,61 @@ body.dark .ou-lab.dk{color:var(--oink,var(--ink))}
 .fzfil{display:inline-flex;gap:8px;margin-left:auto;flex:none}
 .fzfil button{min-width:46px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:15px}.fzfil button+button{font-size:20px}
 .gsbtn.gsbtn-haut{position:absolute}
+/* ===== LICENCES : étiquettes L1 / L2 / L3, titres et boutons de choix (23/12/2026) ===== */
+.nivb{display:inline-block;font-size:calc(13px*var(--gts,1));font-weight:800;line-height:1.5;color:#fff;background:#5B6B75;border-radius:999px;padding:1px 10px;vertical-align:1px}
+.nivb.L1{background:#0A8264}.nivb.L2{background:#C94A08}.nivb.L3{background:#3B5BDB}.nivs{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.li.nivL1{border-left:6px solid #0A8264}.li.nivL2{border-left:6px solid #C94A08}.li.nivL3{border-left:6px solid #3B5BDB}
+.nivh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 2px 10px;font-weight:900;font-size:calc(17px*var(--gts,1));color:var(--ink)}.nivh:first-child{margin-top:2px}.nivh small{font-size:calc(14px*var(--gts,1));font-weight:700;color:var(--soft2)}
+.nivf{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.nivf button{min-height:44px;min-width:50px;padding:0 15px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:calc(15px*var(--gts,1))}
+.nivf button.on{background:#0B3A6E;border-color:#0B3A6E;color:#fff}
+/* matière ouverte : le bloc des cours est plus clair que la tuile touchée */
+#app .blk[data-bid="home.mat"]>details.grp>.grid{background:color-mix(in srgb,var(--pl) 24%,var(--card));border:2px solid color-mix(in srgb,var(--pl) 55%,var(--card))}
+html body .blk[data-bid="home.mat"]>details.grp.multi[open]{background:color-mix(in srgb,var(--pl) 24%,var(--card))!important}
+#app .blk[data-bid="home.mat"]>details.grp.multi[open]>summary{background:var(--pl)}#app .blk[data-bid="home.mat"]>details.grp.multi[open]>.grid{background:none;border:0}#app .blk[data-bid="home.mat"]>details.grp.multi[open] .sgrp{color:var(--ink)}
+
+/* ===== GRANDS TITRES DE L'ACCUEIL : bandeau attaché à sa rubrique, une couleur unie par rubrique (23/12/2026) ===== */
+#app .rbt-c,#app .blk[data-bid="home.mat"]:not(.oui){padding:0 14px 14px;overflow:hidden;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);margin-bottom:18px}
+#app .rbt{display:flex;align-items:stretch;gap:13px;margin:0 -14px 14px;padding:0 16px 0 0;min-height:70px;grid-column:1/-1;background:var(--rbf,#25282B);color:#fff}
+#app .rbt-e{flex:none;width:62px;display:flex;align-items:center;justify-content:center;font-size:32px;line-height:1;background:var(--rbi,#D9DEE2)}
+#app .rbt-t{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:12px 0;line-height:1.25}
+#app .rbt h3{margin:0;font-size:calc(18px*var(--gts,1));font-weight:900;line-height:1.25;letter-spacing:-.1px;color:inherit}
+#app .rbt small{margin-top:2px;font-size:calc(14px*var(--gts,1));font-weight:500;color:inherit;opacity:1}
+#app .rbt-n{align-self:flex-start;margin:3px 0;padding:3px 9px;border-radius:99px;font-style:normal;font-size:calc(12px*var(--gts,1));font-weight:800;background:#FFC629;color:#1D1A05}
+#app .blk[data-bid="home.mat"]>details.grp:not(.multi)>.grid{left:14px;right:14px}
+#app .rbt-c>:last-child{margin-bottom:0}
+/* les tuiles sont un peu moins larges dans la rubrique : marges réduites pour que le mot le plus long y tienne sans rapetisser */
+@media(max-width:640px){#app .blk[data-bid="home.mat"]:not(.oui){padding:0 10px 10px;column-gap:8px}#app .blk[data-bid="home.mat"]:not(.oui)>.rbt{margin:0 -10px 10px}#app .blk[data-bid="home.mat"]:not(.oui)>details.grp:not(.multi)>.grid{left:10px;right:10px}
+#app .blk[data-bid="home.mat"]:not(.oui)>details.grp>summary{padding:14px 10px 14px 12px}#app .blk[data-bid="home.mat"]:not(.oui)>details.grp>summary b{font-size:min(calc(17px*var(--gts,1)),calc(50.2vw/var(--lg,8)))!important}}
+@media(max-width:350px){#app .blk[data-bid="home.mat"]:not(.oui)>details.grp>summary{padding:14px 8px 14px 10px}#app .blk[data-bid="home.mat"]:not(.oui)>details.grp>summary b{font-size:min(calc(17px*var(--gts,1)),calc(47vw/var(--lg,8)))!important}}
+#app .rbt-c .ri-doct b{line-height:1.25}
+body.dark #app .rbt{background:var(--rbf);background:color-mix(in srgb,var(--rbf) 92%,#fff)}
+.blk[data-bid="home.de"]{--rbf:#6E2A17;--rbi:#F6D3B8}
+.blk[data-bid="home.lic"]{--rbf:#12402F;--rbi:#BFE5CB}
+.blk[data-bid="home.sujexam"]{--rbf:#3C1F47;--rbi:#E2CFF0}
+.blk[data-bid="home.formules"]{--rbf:#574711;--rbi:#FBE7A1}
+.blk[data-bid="home.sujets"]{--rbf:#5B1A2B;--rbi:#F6CBD5}
+.blk[data-bid="home.resumes"]{--rbf:#3B4420;--rbi:#DFE6B4}
+.blk[data-bid="home.ajouts"]{--rbf:#0E4148;--rbi:#BDE4E6}
+.blk[data-bid="home.mat"]{--rbf:#25282B;--rbi:#D9DEE2}
+.blk[data-bid="home.outils"]{--rbf:#3B2A20;--rbi:#E8D6C2}
+
+/* ===== DÉCOR DE FÊTE : en-tête de l'accueil et message du jour (23/12/2026) ===== */
+#app .hdr.fete{color:#fff;box-shadow:none;padding-bottom:130px}
+#app .hdr.f-noel{background:#0E2A56}#app .hdr.f-an{background:#121A4A}
+.hdr.fete:after{display:none}
+#app .hdr.fete .sig,#app .hdr.fete .sig *,#app .hdr.fete .wel,#app .hdr.fete .sub,#app .hdr.fete .brand .b1,#app .hdr.fete .brand .b1 *{color:#fff!important;opacity:1}
+#app .hdr.fete .brand .b2,#app .hdr.fete .brand .b2 *{color:#F7CB63!important}
+#app .hdr.fete .brand span{background:none;-webkit-text-fill-color:currentColor}
+#app .hdr.fete .sub{max-width:min(236px,60vw);line-height:1.35}
+#app .hdr.fete>.fd{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fd svg{position:absolute;display:block}.fd .fg,.fd .fe{left:0;top:0}.fd .fn{left:109px;top:0}
+.fd .fs{right:0;bottom:0;width:min(100%,390px);height:auto}
+@media(max-width:340px){.fd .fn{display:none}}
+.f-noel .fd:before{content:'';position:absolute;left:0;right:0;bottom:0;height:28px;background:#0A2348}
+#app .ri-mot.fete{color:#fff}#app .ri-mot.f-noel{background:#A01D1C}#app .ri-mot.f-an{background:#121A4A}
+.ri-mot.fete small{font-size:calc(15px*var(--gts,1));font-weight:900;opacity:1;text-transform:uppercase}
+.rc-fete{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:12px 0 0;padding:10px 14px;border-radius:18px;background:#0E2A56;color:#fff;text-align:left}
+.rc-fete .e{font-size:28px;flex:none}.rc-fete .t{flex:1;min-width:0}.rc-fete b{display:block;font-size:calc(17px*var(--gts,1))}.rc-fete small{display:block;font-size:calc(14px*var(--gts,1));line-height:1.3}
+.rc-fete i{flex:none;width:56px;height:32px;border-radius:99px;background:#7C8CA3;position:relative}.rc-fete i:after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff}
+.rc-fete.on i{background:#C8932B}.rc-fete.on i:after{left:28px}
