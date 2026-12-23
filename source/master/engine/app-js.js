@@ -559,7 +559,13 @@ function riCasHTML(s,mid){s=String(s==null?'':s);if(s.indexOf('|')<0&&s.indexOf(
   txt.push(l);i++}
  flush();return out.join('')}
 (function(){const st=document.createElement('style');st.textContent='.ri-cast{white-space:pre-line}.ri-tabw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch}.ri-tab{border-collapse:collapse;width:100%;font-size:.92em;background:var(--card,#fff);color:var(--ink,#16231F)}.ri-tab th,.ri-tab td{border:1px solid #9aa8a3;padding:6px 8px;vertical-align:top;text-align:left}.ri-tab th{background:rgba(0,0,0,.06);font-weight:800;color:var(--ink,#16231F)}.qq .ri-tab{font-size:.78em;font-weight:600;line-height:1.35}.qq .ri-tab th{font-weight:800}.ri-casimg{margin:8px 0}.ri-casimg img{max-width:100%;height:auto;border-radius:8px;background:#fff;cursor:zoom-in}';(document.head||document.documentElement).appendChild(st)})();
-function qCard(q,body){return `<div class="card sf"><span class="qtype ${typeCls(q)}">${esc(typeLabel(q))}</span><span class="qch">${esc(chName(q.m,q.c))}</span>${q.s?`<div class="scen">${riCasHTML(q.s,q.m)}</div>`:''}${q._casRap||''}<div class="qq">${riCasHTML(q.q,q.m)}</div>${body}</div>`}
+/* question longue : texte plus petit et moins gras, pour voir les réponses sans défiler (accord de Daniel, 23/12/2026) */
+const QQ_MOYENNE=140,QQ_LONGUE=250;   /* nombre de caractères de l'énoncé */
+function qqTaille(q){const n=String(q.q==null?'':q.q).length;return n>QQ_LONGUE?' qq-l':n>QQ_MOYENNE?' qq-m':''}
+/* num : « Question 6/50 » à la place du chapitre, qui s'affiche alors avec la correction (qOrigine) */
+function qCard(q,body,num){return `<div class="card sf">${num?`<div class="qhead"><span class="qtype ${typeCls(q)}">${esc(typeLabel(q))}</span><span class="qnum">${num}</span></div>`:`<span class="qtype ${typeCls(q)}">${esc(typeLabel(q))}</span><span class="qch">${esc(chName(q.m,q.c))}</span>`}${q.s?`<div class="scen">${riCasHTML(q.s,q.m)}</div>`:''}${q._casRap||''}<div class="qq${qqTaille(q)}">${riCasHTML(q.q,q.m)}</div>${body}</div>`}
+/* chapitre ou sujet d'origine, montré avec la correction ; rien s'il répète le titre du sujet ouvert */
+function qOrigine(q){const n=String(chName(q.m,q.c)||'').trim();if(!n||(FILS&&String(FILS.label||'').includes(n)))return'';return `<div class="qorig">📚 ${esc(n)}</div>`}
 B('quiz.main','Question',()=>{if(!QZ)return'';if(QZ.idx>=QZ.ids.length)return'';const q=curQ(),a=QZ.ans[q.id],L='ABCDEFGH';let body='';
  if(q.t==='qcm'){const P=permOf(q);body=P.map((oi,k)=>{let c='';if(a){if(oi===q.a)c='ok';else if(oi===a.sel)c='ko'}return `<button class="opt ${c}" ${a?'disabled':''} onclick="ansQ(${oi})"><span class="k">${L[k]}</span><span>${esc(q.o[oi])}</span></button>`}).join('')}
  else if(q.t==='vf'){body=`<div class="vfrow">${[[1,Tx('quiz.true','Vrai')],[0,Tx('quiz.false','Faux')]].map(([v,l])=>{let c='';if(a){if(v===q.v)c='ok';else if(v===a.sel)c='ko'}return `<button class="opt ${c}" ${a?'disabled':''} onclick="ansQ(${v})">${esc(l)}</button>`}).join('')}</div>`}
@@ -939,7 +945,11 @@ function instAsk(force){try{if(isStandalone()||!/^https?:$/.test(location.protoc
 
 /* ---------- 5. TAILLE DU TEXTE (choix de l'étudiant) + type de recherche ---------- */
 const FZ=[.85,.92,1,1.1,1.2,1.3,1.45];
-function setFz(d){let i=FZ.indexOf(S.fz||1);if(i<0)i=2;i=Math.max(0,Math.min(FZ.length-1,i+d));S.fz=FZ[i];save();applyLook();render()}
+function fzPas(d){let i=FZ.indexOf(S.fz||1);if(i<0)i=2;i=Math.max(0,Math.min(FZ.length-1,i+d));S.fz=FZ[i];save();applyLook()}
+function setFz(d){fzPas(d);render()}
+/* A− / A+ dans un sujet : même réglage que le profil, sans redessiner la page (une réponse en cours d'écriture reste) */
+function filFz(d){const avant=S.fz||1;fzPas(d);const p=Math.round((S.fz||1)*100);
+ toast(S.fz===avant||(!S.fz&&avant===1)?(d>0?Tx('fil.fz.max','Texte au maximum : {p} %',{p}):Tx('fil.fz.min','Texte au minimum : {p} %',{p})):Tx('fil.fz','Texte : {p} %',{p}))}
 function setSrch(v){S.srch=v;save();render()}
 B('profile.text','Taille du texte & recherche',()=>`<div class="card sf"><h3>${T('pt.h','🔠 Taille du texte')}</h3><div class="fzrow"><button class="btn light" onclick="setFz(-1)" aria-label="Texte plus petit">A−</button><b>${Math.round((S.fz||1)*100)} %</b><button class="btn light" onclick="setFz(1)" aria-label="Texte plus grand">A+</button></div><div class="muted small">${T('pt.help','Agrandis ou réduis les textes de toute l’application.')}</div>
  <div class="lbl3">${T('pt.srch','🔍 Barre de recherche')}</div><div class="seg"><button class="${S.srch==='big'?'':'on'}" onclick="setSrch('icon')">${T('pt.srch.i','Icône en haut')}</button><button class="${S.srch==='big'?'on':''}" onclick="setSrch('big')">${T('pt.srch.b','Grande barre')}</button></div></div>`);
@@ -1005,7 +1015,8 @@ function gsPick(i,el){const x=GSR[i];if(!x)return;
  else d.innerHTML=`<div class="ra">${esc(x.b||'')}</div><div class="row2"><button class="btn light" onclick="gsClose();readCourse('${jsq(x.mid)}',${+x.c||0})">${esc(Tx('read.btn2','📖 Lire le cours'))}</button></div>`;
  el.after(d)}
 function gsSync(){const sp=SCREENS[VIEW]||{};const off=!S.onb||sp.onb;let b=$('#gsBtn');if(!b){b=document.createElement('button');b.id='gsBtn';b.className='gsbtn';b.setAttribute('aria-label',Tx('gs.btn','Rechercher'));b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';b.onclick=gsOpen;document.body.appendChild(b)}
- const big=S.srch==='big'&&!sp.raw;b.style.display=off||big?'none':'flex';const pb=$('#paneBtns');const vis=pb&&getComputedStyle(pb).display!=='none';let occ=vis?pb.offsetWidth+14:0;if(!off&&!big){b.style.right=(vis?pb.offsetWidth+22:14)+'px';occ=(vis?pb.offsetWidth+22:14)+44}document.documentElement.style.setProperty('--fixR',(occ?occ+6:0)+'px');
+ const big=S.srch==='big'&&!sp.raw;b.style.display=off||big?'none':'flex';b.classList.toggle('gsbtn-haut',VIEW==='fil');   /* dans un sujet : reste en haut de page, ne cache plus le numéro des questions */
+ const pb=$('#paneBtns');const vis=pb&&getComputedStyle(pb).display!=='none';let occ=vis?pb.offsetWidth+14:0;if(!off&&!big){b.style.right=(vis?pb.offsetWidth+22:14)+'px';occ=(vis?pb.offsetWidth+22:14)+44}document.documentElement.style.setProperty('--fixR',(occ?occ+6:0)+'px');
  const app=$('#app');if(!app)return;let bar=$('#app .gsbar');if(big&&!off){if(!bar){bar=document.createElement('button');bar.className='gsbar';bar.innerHTML=`<span>🔍</span><span>${esc(Tx('gs.ph','Rechercher dans tous les cours…'))}</span>`;bar.onclick=gsOpen;const h=$('#app > header');if(h)h.after(bar);else app.prepend(bar)}}else if(bar)bar.remove()}
 
 /* ---------- 7. LECTURE : titres et sous-titres des cours en gras ---------- */
@@ -2286,13 +2297,13 @@ function filCarte(q,i){const a=FILS.ans[q.id]||(FILS.expire?{ok:false,sel:-9,exp
    (multi&&!a?`<button class="btn" onclick="filValider('${jid}')">${T('qm.go','✔ Valider ma réponse ({n} cochée(s))',{n:s.length})}</button>`:'')}
  else if(q.t==='vf')body=`<div class="vfrow">${[[1,Tx('quiz.true','Vrai')],[0,Tx('quiz.false','Faux')]].map(([v,l])=>{let c='';if(a){if(v===q.v)c='ok';else if(v===a.sel)c='ko'}return `<button class="opt ${c}" ${a?'disabled':''} onclick="filQ('${jid}',${v})">${esc(l)}</button>`}).join('')}</div>`;
  else body=a?`<div class="fb neu"><b>${T('quiz.yours','Ta réponse :')}</b> ${esc(a.txt||'—')}</div>`:`<textarea class="tin" id="fo-${esc(q.id)}" rows="3" placeholder="${esc(Tx('quiz.open.ph','Écris ta réponse…'))}"></textarea><button class="btn" style="margin-top:10px" onclick="filOpen('${jid}')">${T('quiz.open.show','Voir la réponse')}</button>`;
- let fb='';if(a){fb=`<div class="fb ${a.pending?'neu':a.ok?'good':'bad'}"><div class="h">${a.expire?T('fil.exp','⏰ Pas répondu à temps'):a.pending?T('quiz.selfq','Avais-tu la bonne réponse ?'):a.ok?T('quiz.good','Bonne réponse ✅'):T('quiz.bad','Réponse incorrecte ❌')}</div><div class="pfr"><b>${T('quiz.answer','Réponse :')}</b> ${esc(filCorrect(q))}</div>${q.x?`<div class="ex">💡 ${riX(q.x)}</div>`:''}</div>${extrasHTML(q)}`;
+ let fb='';if(a){fb=`<div class="fb ${a.pending?'neu':a.ok?'good':'bad'}"><div class="h">${a.expire?T('fil.exp','⏰ Pas répondu à temps'):a.pending?T('quiz.selfq','Avais-tu la bonne réponse ?'):a.ok?T('quiz.good','Bonne réponse ✅'):T('quiz.bad','Réponse incorrecte ❌')}</div><div class="pfr"><b>${T('quiz.answer','Réponse :')}</b> ${esc(filCorrect(q))}</div>${q.x?`<div class="ex">💡 ${riX(q.x)}</div>`:''}${qOrigine(q)}</div>${extrasHTML(q)}`;
   if(a.pending)fb+=`<div class="row2"><button class="btn" style="background:var(--green)" onclick="filSelf('${jid}',1)">${T('quiz.knew','✅ Je savais')}</button><button class="btn" style="background:var(--red)" onclick="filSelf('${jid}',0)">${T('quiz.didnt','❌ À revoir')}</button></div>`}
  const rap=riCasRappel(q,i,meme),qc=meme||rap?Object.assign({},q,meme?{s:''}:{},{_casRap:rap}):q,qsrc=q.qi&&q.img!=null?imgSrc(q.img):'';
  if(qsrc)body=`<figure class="xfig qifig"><img src="${qsrc}" alt="" loading="lazy" onclick="zoomImg('${jsq(String(q.img))}','')"></figure>`+body;
  if(a&&qsrc)fb=fb.replace(extrasHTML(q),extrasHTML(q,1));
- return `<div class="filq" id="fq-${esc(q.id)}" style="margin-bottom:18px">${edOn()?`<div class="riedq">${qEdBtn(q.id)}</div>`:''}${qCard(qc,`<div class="muted small" style="margin:2px 0 6px">${T('fil.num','Question {i}/{n}',{i:i+1,n:FILS.ids.length})}</div>`+body)}${fb}</div>`}
-function filTopHTML(){const n=FILS.ids.length,r=Object.keys(FILS.ans).filter(id=>!FILS.ans[id].pending).length;return `<span>${T('fil.prog','{r}/{n} répondues · ✅ {ok}',{r,n,ok:FILS.ok})}</span>${FILS.end?`<span id="filTmr" class="timer">${FILS.expire?'⏰ 0:00':'⏱'}</span>`:''}<span>${esc(FILS.label||'')}</span>`}
+ return `<div class="filq" id="fq-${esc(q.id)}" style="margin-bottom:18px">${edOn()?`<div class="riedq">${qEdBtn(q.id)}</div>`:''}${qCard(qc,body,T('fil.num','Question {i}/{n}',{i:i+1,n:FILS.ids.length}))}${fb}</div>`}
+function filTopHTML(){const n=FILS.ids.length,r=Object.keys(FILS.ans).filter(id=>!FILS.ans[id].pending).length;return `<span>${T('fil.prog','{r}/{n} répondues · ✅ {ok}',{r,n,ok:FILS.ok})}</span>${FILS.end?`<span id="filTmr" class="timer">${FILS.expire?'⏰ 0:00':'⏱'}</span>`:''}<span class="fzfil"><button onclick="filFz(-1)" aria-label="${esc(Tx('fil.fz.m','Texte plus petit'))}">A−</button><button onclick="filFz(1)" aria-label="${esc(Tx('fil.fz.p','Texte plus grand'))}">A+</button></span>`}
 function filTermine(){const n=FILS.ids.length,r=Object.keys(FILS.ans).filter(id=>!FILS.ans[id].pending).length;return FILS.expire||r>=n}
 function filBilanHTML(){const n=FILS.ids.length,r=Object.keys(FILS.ans).filter(id=>!FILS.ans[id].pending).length;filFin();if(!filTermine())return `<div class="muted small center">${T('fil.reste','Encore {k} question(s) à faire dans ce sujet.',{k:n-r})}</div>`;
  const sc=Math.round(FILS.ok/n*200)/10;return `<div class="card sf center"><h3>${T('fil.fini','🏁 Sujet terminé')}</h3><div style="font-size:28px;font-weight:800">${sc}/20</div><div class="muted">${T('fil.score','{ok} bonne(s) réponse(s) sur {n}',{ok:FILS.ok,n})}</div><div class="row2" style="margin-top:10px"><button class="btn light" onclick="filRecommencer()">${T('fil.again','🔁 Recommencer')}</button><button class="btn coral" onclick="quitFil()">${T('fil.retour','← Retour')}</button></div></div>`}
@@ -2508,11 +2519,18 @@ const _recFil=rec;rec=function(q,ok){const r=_recFil.apply(this,arguments);try{c
 let NCA={},NCB={};
 const isNC=q=>!!(q&&q.nc&&!((q.t==='qcm'&&q.a!=null&&q.a>=0&&(q.o||[]).length>1)||(q.t==='vf'&&(q.v===0||q.v===1))||(q.t==='open'&&q.r)));
 function ncEdit(q){const c=E.content||{};return c.q&&c.q[q.id]?Object.assign({},q,c.q[q.id],{id:q.id,m:q.m,c:q.c}):q}
+/* correction partielle (réponse, explication, énoncé…) d'une question de plus.fix : posée par-dessus ses propositions. Avant le 23/12/2026,
+   une question corrigée perdait ses cases à cocher et montrait l'ancienne réponse */
+function fixCorrige(q,c){Object.keys(c).forEach(k=>{if(k.startsWith('__')||k==='a'||k==='am')return;if(c[k]==null)delete q[k];else q[k]=c[k]});
+ if(!('a' in c)&&!('am' in c))return;const L=Array.isArray(c.am)&&c.am.length?c.am.slice():null;
+ if(c.a!=null)q.a=c.a;else if(L)q.a=L[0];
+ if(L)q.am=L;else delete q.am}
 const _applyContentNC=applyContent;applyContent=function(){_applyContentNC.apply(this,arguments);NCA={};NCB={};const del=new Set((E.content||{}).qDel||[]);
  /* questions corrigées depuis l'appli d'origine (plus.fix : n° → champs ; ex. QCM / QCD de la Correction nationale importés en questions
-    ouvertes) ; une modification faite dans le Studio reste prioritaire */
- const cq=(E.content||{}).q||{};MAT.forEach(m=>{const P=plusOf(m.id);if(!P||!P.fix)return;Object.keys(P.fix).forEach(n=>{const id=m.id+'.'+n,q=QI[id];if(!q||cq[id])return;
-  Object.assign(q,{r:undefined,acc:undefined,a:undefined,am:undefined,v:undefined},P.fix[n]);['r','acc','a','am','v'].forEach(k=>{if(q[k]===undefined)delete q[k]})})});
+    ouvertes) ; une question entièrement réécrite dans le Studio (type choisi) reste prioritaire */
+ const cq=(E.content||{}).q||{};MAT.forEach(m=>{const P=plusOf(m.id);if(!P||!P.fix)return;Object.keys(P.fix).forEach(n=>{const id=m.id+'.'+n,q=QI[id],c=cq[id];if(!q||(c&&(c.t||c.r!=null)))return;
+  Object.assign(q,{r:undefined,acc:undefined,a:undefined,am:undefined,v:undefined},P.fix[n]);if(c)fixCorrige(q,c);
+  ['r','acc','a','am','v'].forEach(k=>{if(q[k]===undefined)delete q[k]})})});
  MAT.forEach(m=>{const P=plusOf(m.id);if(P&&P.prep&&del.size)P.prep.sujets.forEach(s=>{if(s.ids)s.ids=s.ids.filter(id=>!del.has(id))});if(!P||!Array.isArray(P.nc))return;P.nc.forEach((x,j)=>{const id=m.id+'.h'+j,an=m.id+'.'+x.a,A=QI[an];if(del.has(id)||!A)return;
   const q=Object.assign({},x,{id,m:m.id,c:A.c});delete q.a;delete q.av;QI[id]=ncEdit(q);const T=x.av?NCB:NCA;(T[an]=T[an]||[]).push(id)})})};
 /* sujet ou chapitre affiché en entier : les questions hors cours reprennent leur place ; ailleurs (tirages, examens) : retirées */
@@ -2528,8 +2546,8 @@ const _filBilNC=filBilanHTML;filBilanHTML=function(){return sansNC(_filBilNC,thi
 const _filFinNC=filFin;filFin=function(){return sansNC(_filFinNC,this,arguments)};
 const _filCarteNC=filCarte;filCarte=function(q,i){if(!isNC(q))return _filCarteNC.apply(this,arguments);const L='ABCDEFGH';
  const body=(q.t==='qcm'?(q.o||[]).map((o,oi)=>`<div class="opt ncopt"><span class="k">${L[oi]}</span><span>${esc(o)}</span></div>`).join(''):q.t==='vf'?`<div class="vfrow"><div class="opt ncopt">${esc(Tx('quiz.true','Vrai'))}</div><div class="opt ncopt">${esc(Tx('quiz.false','Faux'))}</div></div>`:'')+
-  `<div class="fb neu ncfb">${q.ncr?`<div class="h">${T('ncr.h','📎 Pas de proposition retenue dans le corrigé')}</div><div>${T('ncr.sub','Le corrigé ne valide aucune de ces propositions. Question non notée.')}</div>`:`<div class="h">${T('nc.h','📎 Hors des cours fournis')}</div><div>${T('nc.sub','Cette question du sujet n’est pas traitée dans les cours : aucun corrigé n’est proposé pour ne rien inventer. Elle n’est pas notée.')}</div>`}${q.why?`<div class="ex">${esc(q.why)}</div>`:''}</div>`;
- return `<div class="filq ncq" id="fq-${esc(q.id)}" style="margin-bottom:18px">${edOn()?`<div class="riedq">${qEdBtn(q.id)}</div>`:''}${qCard(Object.assign({},q,{c:q.c<0?-1:q.c}),`<div class="muted small" style="margin:2px 0 6px">${T('fil.num','Question {i}/{n}',{i:i+1,n:FILS.ids.length})}</div>`+body)}</div>`};
+  `<div class="fb neu ncfb">${q.ncr?`<div class="h">${T('ncr.h','📎 Pas de proposition retenue dans le corrigé')}</div><div>${T('ncr.sub','Le corrigé ne valide aucune de ces propositions. Question non notée.')}</div>`:`<div class="h">${T('nc.h','📎 Hors des cours fournis')}</div><div>${T('nc.sub','Cette question du sujet n’est pas traitée dans les cours : aucun corrigé n’est proposé pour ne rien inventer. Elle n’est pas notée.')}</div>`}${q.why?`<div class="ex">${esc(q.why)}</div>`:''}${qOrigine(Object.assign({},q,{c:q.c<0?-1:q.c}))}</div>`;
+ return `<div class="filq ncq" id="fq-${esc(q.id)}" style="margin-bottom:18px">${edOn()?`<div class="riedq">${qEdBtn(q.id)}</div>`:''}${qCard(Object.assign({},q,{c:q.c<0?-1:q.c}),body,T('fil.num','Question {i}/{n}',{i:i+1,n:FILS.ids.length}))}</div>`};
 (function(){const st=document.createElement('style');st.textContent='.ncq .card{opacity:.92;border-style:dashed}.ncopt{cursor:default;pointer-events:none}.ncfb .ex{margin-top:6px}';document.head.appendChild(st)})();
 /* ---------- 32. COUVERTURES de tous les cours et de tous les sujets (taille réglable : voir § 28) ----------
    cours : clé 'mat:<matière>' (fiche matière, cours complet) ; sujet : 'ch:<matière>:<chapitre>' quand le sujet est un chapitre

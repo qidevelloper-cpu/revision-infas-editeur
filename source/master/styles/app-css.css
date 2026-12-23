@@ -882,3 +882,15 @@ body.dark .ou-lab.dk{color:var(--oink,var(--ink))}
 .btn.ri-obb{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;margin-top:10px}
 .ri-obe{margin-top:6px;color:#c0392b}body.dark .ri-obe{color:#ff9a8d}
 .ri-att{background:#FFF6DD;color:#5A4300;border-radius:12px;padding:12px;margin-top:10px;font-size:15px;line-height:1.45}
+/* ===== TAILLE DU TEXTE DANS LES SUJETS (23/12/2026) : cas et aides plus lisibles, questions longues plus compactes ===== */
+.scen{font-size:calc(17px*var(--gts,1)*var(--ts,1));line-height:1.5}
+.qq.qq-m{font-size:calc(18.5px*var(--gts,1)*var(--ts,1));font-weight:600}
+.qq.qq-l{font-size:calc(17px*var(--gts,1)*var(--ts,1));font-weight:500;line-height:1.5}
+.xrow{font-size:calc(16px*var(--gts,1)*var(--ts,1))}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;margin-bottom:8px}.qhead .qtype{margin:0}
+.qnum{font-size:calc(14px*var(--gts,1)*var(--ts,1));color:var(--soft2)}
+.qorig{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:calc(14px*var(--gts,1)*var(--ts,1));font-weight:600;color:var(--soft2)}
+#filTop{gap:10px}
+.fzfil{display:inline-flex;gap:8px;margin-left:auto;flex:none}
+.fzfil button{min-width:46px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:15px}.fzfil button+button{font-size:20px}
+.gsbtn.gsbtn-haut{position:absolute}

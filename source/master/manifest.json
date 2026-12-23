@@ -1,8 +1,8 @@
 {
  "format": 1,
  "source": "version de travail (dérivée de la référence 62caed85)",
- "taille": 132123386,
- "sha256": "609b06e753f38cace5384b938460479033bf968e40e560e07f20b6caf0476040",
+ "taille": 132126650,
+ "sha256": "9f36cf34cc8cc9d3c5f4f12a10ccd90d4bc703691483a76a84632b1dd72cf2e8",
  "statistiques": {
   "blocs": 1160,
   "images_binaires": 1118,
@@ -18,8 +18,8 @@
   {
    "type": "bloc",
    "id": "app-css",
-   "octets": 87114,
-   "sha256": "eeb1b5552f7b24763138991d00b7a10f2bf5fb31a8a6e3a1926104af3cbd3892",
+   "octets": 88224,
+   "sha256": "29584ac58c1c6d3e433287138a78360a6b9b2d038d046ba128d49b78870d39ea",
    "fichier": "styles/app-css.css",
    "codage": "brut"
   },
@@ -70,8 +70,8 @@
   {
    "type": "bloc",
    "id": "app-js",
-   "octets": 1017793,
-   "sha256": "09ea9f3da53a612c36100daae428e0d483ebb2f8ef9580c3d0f95a3904c77a1d",
+   "octets": 1019947,
+   "sha256": "9648cdd1963c2101f2f58720912c1310bdbdcad8fe2c64c2a5b41ed0ddccdaed",
    "fichier": "engine/app-js.js",
    "codage": "brut"
   },
