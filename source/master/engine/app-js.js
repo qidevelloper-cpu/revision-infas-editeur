@@ -122,7 +122,33 @@ function typeCls(q){return q.s?'cas':q.t}
 let S;
 function load(){let d={};try{d=JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){}
  return Object.assign({name:'',avatar:'🧑🏾‍⚕️',fil:'',niv:'',extra:[],onb:false,start:'',xp:0,streak:{last:'',count:0},qs:{},diff:{},fav:{},exams:[],cur:null,hours:{},theme:null,lastMat:'',sujMode:'suj',lt:{},sess:{},done:[]},d)}
-function save(){try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
+function save(){const t=JSON.stringify(S);
+ try{localStorage.setItem(SKEY,t)}catch(e){SAUVEGARDE.enEchec(t,e);return}
+ SAUVEGARDE.reussie()}
+/* Mémoire du téléphone pleine (24/12/2026, audit n° 1) : la progression n'est plus perdue en silence.
+   1. les listes que l'appli sait redemander sont effacées, puis nouvel essai ;
+   2. sinon la progression est gardée dans IndexedDB (autre réserve du téléphone) et reprise à la prochaine ouverture ;
+   3. si cela échoue aussi, l'élève continue son sujet sans aucun affichage (choix de Daniel) ; l'erreur est notée. */
+const SAUVEGARDE=(function(){
+ const CLE='ri:progression-secours',RETELECHARGEABLES=['ri_corr','ri_corr_t','ri_contrib','ri_sug'];
+ let secours=false,verifiee=false,enCours=false,aEcrire=null;
+ const tracer=e=>{try{RIERR.noter('progression',e)}catch(x){}};
+ function enEchec(texte,erreur){
+  RETELECHARGEABLES.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  try{localStorage.setItem(SKEY,texte);reussie();return}catch(e){}
+  if(!secours)tracer(erreur);
+  secours=true;aEcrire=texte;ecrire()}
+ async function ecrire(){if(enCours)return;enCours=true;
+  try{while(aEcrire!==null){const t=aEcrire;aEcrire=null;await idbPut(CLE,t)}}catch(e){tracer(e)}
+  enCours=false}
+ /* l'enregistrement normal remarche : la copie de secours, plus ancienne, ne sert plus */
+ function reussie(){if(!secours||!verifiee)return;effacerCopie()}
+ /* même file d'attente que les écritures : l'effacement passe toujours en dernier */
+ function effacerCopie(){secours=false;aEcrire='';return ecrire()}
+ async function reprendre(){let t=null;try{t=await idbGet(CLE)}catch(e){}
+  try{const d=t?JSON.parse(t):null;if(d&&typeof d==='object'){S=Object.assign(load(),d);secours=true}}catch(e){tracer(e)}
+  verifiee=true;if(secours){save();applyLook();render()}}
+ return{enEchec,reussie,reprendre,oublier:effacerCopie}})();
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function touchStreak(){const t=today();if(S.streak.last===t)return;const y=new Date(Date.now()-864e5);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');S.streak.count=(S.streak.last===ys)?S.streak.count+1:1;S.streak.last=t;save()}
 function levels(){return[[0,Tx('level.1','Recrue')],[500,Tx('level.2','Externe')],[1500,Tx('level.3','Interne')],[3500,Tx('level.4','Major de promo')],[6000,Tx('level.5','Chef de clinique')],[10000,Tx('level.6','Professeur')],[16000,Tx('level.7','Légende de l’INFAS')]]}
@@ -766,7 +792,7 @@ B('profile.colors','Couleurs (étudiant)',()=>{const P=PALETTES();return `<div c
  ${iconesHTML()}</div>`},{after:r=>{$$('[data-th]',r).forEach(b=>b.onclick=()=>{S.theme={pal:+b.dataset.th};save();applyLook();render()});const d=$('#pDef',r);if(d)d.onclick=()=>{S.theme=null;save();applyLook();render()}}});
 B('profile.data','Mes données',()=>`<div class="card sf"><h3>${T('profile.data','💾 Mes données')}</h3><div class="small muted" style="margin-bottom:10px">${T('profile.data.help','Ta progression est enregistrée sur cet appareil. Exporte-la pour la transférer sur un autre téléphone.')}</div>
  <button class="btn" onclick="if(!EDITMODE)exportData()">${T('profile.export','⬇️ Exporter ma progression')}</button><button class="btn light" onclick="if(!EDITMODE)$('#imp').click()">${T('profile.import','⬆️ Importer une progression')}</button>
- <button class="btn ghost" onclick="if(!EDITMODE)askRI('${jsq(Tx('profile.reset.confirm','Effacer toute ta progression ?'))}',function(){localStorage.removeItem(SKEY);S=load();applyLook();tab('home')})">${T('profile.reset','🗑️ Réinitialiser')}</button></div>`);
+ <button class="btn ghost" onclick="if(!EDITMODE)askRI('${jsq(Tx('profile.reset.confirm','Effacer toute ta progression ?'))}',function(){localStorage.removeItem(SKEY);SAUVEGARDE.oublier();S=load();applyLook();tab('home')})">${T('profile.reset','🗑️ Réinitialiser')}</button></div>`);
 function download(name,text,type){const b=new Blob([text],{type:type||'application/octet-stream'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 function exportData(){download(APPID+'-progression-'+today()+'.json',JSON.stringify(S),'application/json')}
 
@@ -2251,7 +2277,7 @@ function bindStatic(){$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)ret
 function boot(){RO=!window.PORTAIL_EDITOR;S=load();E=normE(EMB);loadXDom();
  if(!RO){let loc=null;try{loc=JSON.parse(localStorage.getItem(EKEY)||'null')}catch(e){}if(loc&&(loc.base||0)>=(EMB.rev||0)){const ff=E.fontFiles;E=normE(loc);if((!E.fontFiles||!E.fontFiles.length)&&ff.length)E.fontFiles=ff}E.base=EMB.rev||0}
  try{const _f=E.studio&&+E.studio.format;if(_f>FORMAT_MAX)console.warn('Révision INFAS : configuration au format '+_f+', ce moteur (version '+MOTEUR_VERSION+') lit jusqu’au format '+FORMAT_MAX+' : réglages inconnus ignorés')}catch(e){}applyContent();document.body.insertAdjacentHTML('afterbegin',SHELL());iconSprite();buildNav();bindStatic();applyLook();touchStreak();VIEW=S.onb?'home':'welcome';render();
- if(!RO)window.PORTAIL_EDITOR.init();window.PORTAIL_READY=true;loadXIdb()}
+ if(!RO)window.PORTAIL_EDITOR.init();window.PORTAIL_READY=true;if(RO)SAUVEGARDE.reprendre();loadXIdb()}
 async function loadXIdb(){const miss=((E.content||{}).newMat||[]).filter(m=>!XD[m.id]);if(!miss.length)return;let n=0;for(const m of miss){try{const x=await idbGet(m.src+':x');if(x){const im=await idbGet(m.src+':img');if(im)Object.assign(IMGR,im);regX(m.id,x);n++}}catch(e){}}if(n){Object.keys(CARDC).forEach(k=>delete CARDC[k]);PLANC=null;applyContent();render()}}
 /* ---------- Sujets en entier, dans l'ordre d'origine ; matières « Sujets d'examen » ; sujets sur l'accueil ; cours sur plusieurs années ----------
    · un sujet s'affiche EN ENTIER (toutes ses questions, on défile) ; la correction apparaît sous la question dès la réponse ;
@@ -2876,7 +2902,7 @@ const RIC={
  RIC.syncCompte=async function(){if(!RIC.session||RIC.off()||!navigator.onLine)return;
   try{if(!RIC.session.email){const t=await token();if(t){const u=await authCall('user',null,t);RIC.session.email=u.email||'';LS.set(SK,RIC.session)}}
    const a=await RIC.rpc('enregistrer_appareil',{p_appareil:device(),p_nom:devName()});
-   if(a&&!a.ok){if(a.raison==='appareils'){logoutLocal();render();RIC.info('Compte déjà utilisé sur 2 appareils','Pour l’utiliser ici, demande à l’administrateur de retirer un ancien téléphone de ton compte.');return}
+   if(a&&!a.ok){if(a.raison==='appareils'){logoutLocal();render();RIC.info('Compte déjà utilisé sur un autre téléphone','Un compte marche sur un seul téléphone. Tu as changé de téléphone ? Demande à l’administrateur de retirer l’ancien.');return}
     if(a.raison==='bloque'){RIC.statut={statut:'bloque'};LS.set(STK,RIC.statut);render();toast('Compte bloqué : contacte l’administrateur.');return}}
    if(S&&S.onb){const nm=String(S.name||'').trim().split(/\s+/);await RIC.rpc('maj_mon_profil',{p_prenom:nm[0]||'',p_nom:nm.slice(1).join(' '),p_filiere:S.fil?filBase(S.fil):'',p_annee:S.niv||'',p_programme:null}).catch(()=>{})}
    const st=await RIC.rpc('mon_statut',{});RIC.statut=Object.assign({t:Date.now()},st||{});LS.set(STK,RIC.statut);
@@ -3692,16 +3718,19 @@ function riOuvrirResume(id){const m=MATI[id];if(!m)return;const key='matiere:'+i
 
  /* ---------- fin : note envoyée, « Voir d'autres sujets » ---------- */
  function nb(){const ids=FILS.ids.filter(id=>QI[id]&&!(typeof isNC==='function'&&isNC(QI[id])));return{n:ids.length,ok:ids.filter(id=>FILS.ans[id]&&FILS.ans[id].ok&&!FILS.ans[id].pending).length}}
- function file(){return LS.get(QK,[])}
+ /* mémoire du téléphone pleine : la copie attend dans l'appli ouverte, pour que la note parte quand même */
+ let attente=null;
+ function file(){return attente||LS.get(QK,[])}
+ function garder(L){try{localStorage.setItem(QK,JSON.stringify(L));attente=null}catch(e){attente=L;RIERR.noter('compo',e)}}
  let occupe=0,encore=0;
  async function vider(){if(occupe){encore=1;return}if(!file().length)return;occupe=1;try{do{encore=0;const L=file(),faits=new Set();
    for(const x of L){const moi=C&&C.envoi&&C.envoi.p_code===x.p_code;
     try{const r=await rpc(x.p_cle?'compo_envoyer_copie':'compo_envoyer',x);faits.add(x.p_code+'|'+x.p_appareil+'|'+(x.p_cle||''));if(moi)C.etat=r&&r.ok?(r.deja?'deja':'ok'):(r&&r.raison==='terminee'?'terminee':'refus')}
     catch(e){if(moi)C.etat='err'}}
-   if(faits.size)LS.set(QK,file().filter(x=>!faits.has(x.p_code+'|'+x.p_appareil+'|'+(x.p_cle||''))))}while(encore&&file().length)}finally{occupe=0}maj()}
+   if(faits.size)garder(file().filter(x=>!faits.has(x.p_code+'|'+x.p_appareil+'|'+(x.p_cle||''))))}while(encore&&file().length)}finally{occupe=0}maj()}
  function envoyer(){const s=nb();const x={p_code:C.code,p_appareil:RIC.device(),p_nom:C.nom,p_bonnes:s.ok,p_total:Math.max(1,s.n),p_duree_s:Math.round((Date.now()-C.t0)/1000)};
   if(C.v2)x.p_cle=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  C.envoi=x;C.etat='envoi';C.note=Math.round(s.ok/Math.max(1,s.n)*200)/10;LS.set(QK,file().filter(y=>C.recompo?y.p_cle!==x.p_cle:y.p_code!==x.p_code).concat([x]));vider()}
+  C.envoi=x;C.etat='envoi';C.note=Math.round(s.ok/Math.max(1,s.n)*200)/10;garder(file().filter(y=>C.recompo?y.p_cle!==x.p_cle:y.p_code!==x.p_code).concat([x]));vider()}
  function maj(){const b=document.getElementById('filBilan');if(b&&enFil())b.innerHTML=filBilanHTML()}
  window.riCompoRenvoyer=()=>{if(C)C.etat='envoi';maj();vider()};
  window.riCompoRemettre=()=>{if(!enFil()||FILS.fin)return;const o=$('#riremise');if(o)o.remove();FILS.expire=true;clearInterval(FILT);render()};
@@ -3910,7 +3939,7 @@ window.riAvertirNonValidees=function(suite){const L=riNonValidees();if(!L.length
   const e={t:Date.now(),mid:FILS.mid,k:FILS.k,lab:String(FILS.label||'').slice(0,120),mat:String(m.short||m.title||'').slice(0,60),ok:FILS.ok,n,sc,mode:FILS.mode,ko:koNote()};
   if(FILS.k==null&&FILS.ids.length<=300)e.ids=FILS.ids.slice();FILS.__note=e;S.notes.push(e);
   /* compo terminée : elle n'est plus « en cours » (sinon « Reprendre » proposait de continuer une compo finie) */
-  const EC=S.encours||{};Object.keys(EC).forEach(c=>{const x=EC[c];if(x&&x.mid===FILS.mid&&x.mode===FILS.mode&&(FILS.k!=null?x.k===FILS.k:x.label===FILS.label))delete EC[c]});if(S.notes.length>400)S.notes=S.notes.slice(-400);save()}catch(e){}}
+  const EC=S.encours||{};Object.keys(EC).forEach(c=>{const x=EC[c];if(x&&x.mid===FILS.mid&&x.mode===FILS.mode&&(FILS.k!=null?x.k===FILS.k:x.label===FILS.label))delete EC[c]});if(S.notes.length>400)S.notes=S.notes.slice(-400);save()}catch(e){RIERR.noter('notes',e)}}
  const _fin=filFin;filFin=function(){const avant=FILS&&FILS.fin;const r=_fin.apply(this,arguments);if(FILS&&FILS.fin&&!avant)noter();return r};
  /* résultat final */
  const _bil=filBilanHTML;filBilanHTML=function(){if(!actif())return _bil.apply(this,arguments);return typeof sansNC==='function'?sansNC(bilan,this,arguments):bilan()};
