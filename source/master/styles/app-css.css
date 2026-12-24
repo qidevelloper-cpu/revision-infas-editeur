@@ -761,7 +761,7 @@ html,body{max-width:100%;overflow-x:clip}
 .ri-sujoff-b{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#fff1e6;color:#b45309;font-size:11.5px;font-weight:800;white-space:nowrap;vertical-align:middle}
 
 /* ---------- lisibilité et confort pendant un sujet (22/12/2026) ---------- */
-#riOutils{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:240;display:none;align-items:center;gap:7px;height:48px;padding:0 16px;border-radius:99px;background:#0B3A6E;color:#fff;border:2px solid #fff;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#riOutils{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:240;display:none;align-items:center;gap:7px;height:48px;padding:0 16px;border-radius:99px;background:var(--h2);color:#fff;border:2px solid #fff;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 body.appnav #riOutils{bottom:min(calc(var(--navH,92px) + 8px),180px)}   /* appli intégrée : la barre du bas reste visible, le bouton passe au-dessus */
 #riOutils.on{display:inline-flex}
 #riOutils:focus-visible{outline:3px solid #F7931E;outline-offset:2px}
@@ -771,13 +771,13 @@ body.ri-outils #app{padding-bottom:96px}
 .ri-nonval{background:#FFF4E8;color:#16231F;border:2px solid #E8772E;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.45;margin:10px 0 0}
 body:not(.nocol) #app.matc .hdr.mini{color:var(--mink,#fff);--sigB:var(--msig,#fff)}
 body:not(.nocol) #app.matc .hdr.mini .tt small,body:not(.nocol) #app.matc .hdr.mini .sig{opacity:1}
-body.dark .gsbtn,body.dark .rivo-btn,body.dark .panebtns .panebtn2{background:#fff;color:#0B3A6E}
+body.dark .gsbtn,body.dark .rivo-btn,body.dark .panebtns .panebtn2{background:#fff;color:#00693E}
 body.ri-vo #app .hdr .sig.top{padding-top:44px;padding-right:0}
 @media(max-width:576px){.nav button{min-width:0;font-size:min(calc(12.5px*var(--gts,1)*var(--ts,1)),3.35vw)}.nav button .i{width:min(52px,100%)}}
 
 /* ---------- accueil plus court, même ordre et mêmes cartes (22/12/2026) ----------
    !important : ces blocs ont une taille réglée dans l'éditeur (style posé sur le bloc) */
-.ri-mot{background:linear-gradient(120deg,#0B3A6E,#2563EB);color:#fff;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:calc(17px*var(--gts,1));line-height:1.35;font-weight:600;text-align:left}
+.ri-mot{background:var(--h2);color:#fff;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:calc(17px*var(--gts,1));line-height:1.35;font-weight:600;text-align:left}
 .ri-mot .e{font-size:calc(30px*var(--gts,1));flex:none}.ri-mot small{display:block;font-size:calc(13.5px*var(--gts,1));font-weight:700;opacity:.9;margin-bottom:2px}.card .ri-mot{margin:14px 0 0}[data-bid="home.motiv"] .ri-mot{margin-bottom:14px}
 @media(max-width:640px){
 [data-bid="home.de"] .li{padding-top:9px!important;padding-bottom:9px!important;min-height:0!important}[data-bid="home.de"] .li .tx b{font-size:calc(17px*var(--gts,1))!important;line-height:1.2!important}[data-bid="home.de"] .li .tx small{font-size:calc(14px*var(--gts,1))!important}
@@ -901,7 +901,7 @@ body.dark .ou-lab.dk{color:var(--oink,var(--ink))}
 .nivh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 2px 10px;font-weight:900;font-size:calc(17px*var(--gts,1));color:var(--ink)}.nivh:first-child{margin-top:2px}.nivh small{font-size:calc(14px*var(--gts,1));font-weight:700;color:var(--soft2)}
 .nivf{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .nivf button{min-height:44px;min-width:50px;padding:0 15px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:calc(15px*var(--gts,1))}
-.nivf button.on{background:#0B3A6E;border-color:#0B3A6E;color:#fff}
+.nivf button.on{background:var(--h2);border-color:var(--h2);color:#fff}
 /* matière ouverte : le bloc des cours est plus clair que la tuile touchée */
 #app .blk[data-bid="home.mat"]>details.grp>.grid{background:color-mix(in srgb,var(--pl) 24%,var(--card));border:2px solid color-mix(in srgb,var(--pl) 55%,var(--card))}
 html body .blk[data-bid="home.mat"]>details.grp.multi[open]{background:color-mix(in srgb,var(--pl) 24%,var(--card))!important}
@@ -935,7 +935,7 @@ body.dark #app .rbt{background:var(--rbf);background:color-mix(in srgb,var(--rbf
 
 /* ===== DÉCOR DE FÊTE : en-tête de l'accueil et message du jour (23/12/2026) ===== */
 #app .hdr.fete{color:#fff;box-shadow:none;padding-bottom:130px}
-#app .hdr.f-noel{background:#0E2A56}#app .hdr.f-an{background:#121A4A}
+#app .hdr.f-noel,#app .hdr.f-an{background:#00452C}
 .hdr.fete:after{display:none}
 #app .hdr.fete .sig,#app .hdr.fete .sig *,#app .hdr.fete .wel,#app .hdr.fete .sub,#app .hdr.fete .brand .b1,#app .hdr.fete .brand .b1 *{color:#fff!important;opacity:1}
 #app .hdr.fete .brand .b2,#app .hdr.fete .brand .b2 *{color:#F7CB63!important}
@@ -945,8 +945,8 @@ body.dark #app .rbt{background:var(--rbf);background:color-mix(in srgb,var(--rbf
 .fd svg{position:absolute;display:block}.fd .fg,.fd .fe{left:0;top:0}.fd .fn{left:109px;top:0}
 .fd .fs{right:0;bottom:0;width:min(100%,390px);height:auto}
 @media(max-width:340px){.fd .fn{display:none}}
-.f-noel .fd:before{content:'';position:absolute;left:0;right:0;bottom:0;height:28px;background:#0A2348}
-#app .ri-mot.fete{color:#fff}#app .ri-mot.f-noel{background:#A01D1C}#app .ri-mot.f-an{background:#121A4A}
+.f-noel .fd:before{content:'';position:absolute;left:0;right:0;bottom:0;height:28px;background:#00301E}
+#app .ri-mot.fete{color:#fff}#app .ri-mot.f-noel{background:#A01D1C}#app .ri-mot.f-an{background:#00452C}
 .ri-mot.fete small{font-size:calc(15px*var(--gts,1));font-weight:900;opacity:1;text-transform:uppercase}
 .rc-fete{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:12px 0 0;padding:10px 14px;border-radius:18px;background:#0E2A56;color:#fff;text-align:left}
 .rc-fete .e{font-size:28px;flex:none}.rc-fete .t{flex:1;min-width:0}.rc-fete b{display:block;font-size:calc(17px*var(--gts,1))}.rc-fete small{display:block;font-size:calc(14px*var(--gts,1));line-height:1.3}
