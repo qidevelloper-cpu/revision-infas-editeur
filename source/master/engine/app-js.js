@@ -957,14 +957,14 @@ function iosGuideHTML(){const et=(n,t)=>`<div style="display:flex;gap:8px;align-
  if(iosNavigateur()!=='safari')return `<div><b>${esc(Tx('in.sf0','⚠️ Ouvre d’abord ce lien dans Safari'))}</b></div>`+et(1,esc(Tx('in.sf1','Ici, l’installation n’est pas possible : il faut l’appli Safari (la boussole bleue).')))
   +et(2,esc(Tx('in.sf2','Touche ⋯ ou le menu de cette appli, puis « Ouvrir dans Safari ». Sinon, copie le lien et colle-le dans Safari.')))
   +`<button class="btn coral" style="width:100%;margin-top:6px" onclick="iosCopier()">${esc(Tx('in.cp','📋 Copier le lien'))}</button>`;
- return et(1,esc(Tx('in.i1','Touche le bouton Partager ⬆️ (carré avec une flèche vers le haut), en bas de Safari ou à côté de l’adresse.')))
+ return et(1,esc(Tx('in.i1','Touche le bouton Partager ⬆️ (carré avec une flèche vers le haut), en bas de Safari ou à côté de l’adresse. Sur un iPhone récent, touche d’abord ••• en bas à droite.')))
   +et(2,esc(Tx('in.i2','Fais défiler la liste vers le bas et touche « Sur l’écran d’accueil » ⊞.')))+et(3,esc(Tx('in.i3','Touche « Ajouter » en haut à droite : l’icône Révision INFAS apparaît sur ton écran.')))
   +`<div class="small" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff7ed;color:#9a3412">${esc(Tx('in.warn','⚠️ Ne touche aucun autre choix de cette liste (par exemple « R↓Download » ou d’autres raccourcis) : ils ne viennent pas de Révision INFAS et ouvrent des publicités. Seul « Sur l’écran d’accueil » installe l’appli.'))}</div>`}
 function instAsk(force){try{if(isStandalone()||!/^https?:$/.test(location.protocol)||EDITMODE)return;const RI2=window.riInstallee?riInstallee():{};const man=!BIP&&!isIOS()&&RI2.related===false&&/android/i.test(navigator.userAgent);   /* Android : pas d'installation proposée par Chrome mais appli non installée → mode d'emploi */
  if(!BIP&&!isIOS()&&!man)return;if(!force&&(RI2.related===true||(S.installed&&!BIP)))return;   /* déjà installée sur ce téléphone */
  if(!force&&window.riCompo&&riCompo()&&riCompo().lance)return;   /* jamais pendant une compo */
  if(!force&&S.instAsk&&Date.now()-S.instAsk<6e5)return;   /* « Plus tard » : nouveau rappel 10 minutes après */
- if($('#instAsk'))return;if(!force&&($('#relNote')||$('#rkup')||$('#updBar')||$('#nfAsk'))){setTimeout(()=>instAsk(),4000);return}
+ if($('#instAsk')||$('#riInst'))return;if(!force&&($('#relNote')||$('#rkup')||$('#updBar')||$('#nfAsk'))){setTimeout(()=>instAsk(),4000);return}
  const d=document.createElement('div');d.id='instAsk';d.className='nfask instask';const ios=!BIP&&(isIOS()||man);
  d.innerHTML=`<div class="nfab"><img src="icons/icon-192.png" alt="" class="instic" onerror="this.style.display='none'"><div><b>${esc(Tx('in.t','📲 Installe l’application Révision INFAS'))}</b><div class="muted small">${esc(Tx('in.s','Installe-la pour y avoir accès en permanence : un seul appui depuis ton écran d’accueil, même sans internet, avec tes rappels de révision. C’est gratuit et léger.'))}</div></div></div>${ios?`<div class="insios">${man?esc(Tx('in.and','Dans Chrome : touche les trois points ⋮ en haut à droite, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».')):iosGuideHTML()}</div><div class="nfab2"><button class="btn light" id="inN" style="width:100%">${esc(Tx('in.okios','J’ai compris'))}</button></div>`:`<div class="nfab2"><button class="btn coral" id="inY">${esc(Tx('in.y','Installer'))}</button><button class="btn light" id="inN">${esc(Tx('in.n','Plus tard'))}</button></div>`}`;
  document.body.appendChild(d);const y=$('#inY',d);if(y)y.onclick=()=>{d.remove();instDo()};$('#inN',d).onclick=()=>{S.instAsk=Date.now();save();d.remove()}}catch(e){}}
@@ -4764,6 +4764,55 @@ function riXtxt(s){return String(s==null?'':s).replace(/\[\/?(?:b|i|u|g|tg|p)\]/
    if(!riSujOff(mid,k))return;el.classList.add('ri-sujoff');const key=mid+'|'+k;if(vus[key]||el.querySelector('.ri-sujoff-b'))return;vus[key]=1;
    const b=document.createElement('span');b.className='ri-sujoff-b';b.textContent=Tx('suj.offb','🛠️ En correction');el.appendChild(b)})}
  const _r=render;render=function(){const x=_r.apply(this,arguments);try{marquer()}catch(e){}return x};
+})();
+/* ---------- ÉCRAN D'INSTALLATION, ouvert par « Télécharger l'application » du site vitrine (…?installer=1) ----------
+   24/12/2026, photos approuvées par Daniel. Un navigateur n'installe jamais sans un appui de l'élève : cet écran réduit tout à un grand bouton
+   (Android) ou aux gestes exacts de sa version d'iPhone. Il passe avant l'accueil : sur iPhone, l'appli installée a sa propre mémoire. */
+(function(){
+ let demande=false;try{const u=new URL(location.href);demande=u.searchParams.get('installer')==='1';
+  if(demande){u.searchParams.delete('installer');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}   /* navigateur trop ancien pour URL : pas d'écran, l'appli s'ouvre normalement */
+ const ATTENTE_CHROME=8000;   /* Chrome propose l'installation après avoir lu l'appli ; au-delà : mode d'emploi */
+ const FLECHE='<svg class="ri-fle" width="54" height="58" viewBox="0 0 54 58" fill="none" stroke="#FFCB5C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5C36 6 38 26 33 49M20 39l12.5 13L47 41"/></svg>';
+ const FLECHE_BAS='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>';
+ const PARTAGER='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0A66E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7 12 2.5 16.5 7M7 10.5H5v11h14v-11h-2"/></svg>';
+ const PLUS='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>';
+ /* Tx retire les balises : *mot* devient du gras */
+ const gras=(cle,t)=>esc(Tx(cle,t)).replace(/\*([^*]+)\*/g,'<b>$1</b>');
+ const etape=(n,texte,signe)=>`<li><i>${n}</i><span>${texte}</span>${signe?`<em>${signe}</em>`:''}</li>`;
+ const logo='<img src="icons/icon-192.png" alt="">',continuer=()=>`<button type="button" class="ri-suite" data-i="fermer">${Tx('is.non','Continuer sans installer')}</button>`;
+ const grand=(texte,action,inactif)=>`<button type="button" class="ri-grand" data-i="${action}"${inactif?' disabled':''}>${FLECHE_BAS}<span>${texte}</span></button>`;
+ const appel=t=>`<div class="ri-appel" aria-hidden="true"><span>${t}</span>${FLECHE}</div>`;
+ const autreAndroid=()=>/SamsungBrowser|; wv\)|FBAN|FBAV|Instagram|OPR\/|UCBrowser|MiuiBrowser|HuaweiBrowser|Firefox|TikTok|musical_ly/i.test(navigator.userAgent||'');
+ const versionSafari=()=>{const m=(navigator.userAgent||'').match(/Version\/(\d+)/);return m?+m[1]:0};
+ const ATOUTS=()=>`<ul class="ri-atouts"><li><span>📱</span><span>${Tx('is.a1','Un seul appui depuis ton écran d’accueil')}</span></li><li><span>📶</span><span>${Tx('is.a2','Marche même sans internet')}</span></li><li><span>🔔</span><span>${Tx('is.a3','Tes rappels de révision')}</span></li></ul>`;
+ function lienChrome(){const l=location.host+location.pathname.replace(/index\.html$/,'')+'?installer=1';return 'intent://'+l+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end'}
+ function iphone(){
+  if(iosNavigateur()!=='safari')return `${logo}<h2>${Tx('is.sf','Ouvre l’appli dans Safari')}</h2><p>${Tx('is.sf2','L’iPhone installe seulement depuis Safari (la boussole bleue).')}</p><ol>${etape(1,gras('is.sf3','Touche *Copier le lien*'))}${etape(2,gras('is.sf4','Ouvre *Safari* et colle le lien'))}</ol><div class="ri-vide"></div>${grand(Tx('is.cp','Copier le lien'),'copier')}${continuer()}`;
+  const haut=/ipad|macintosh/i.test(navigator.userAgent),points=!haut&&versionSafari()>=26;
+  const L=[];if(points)L.push([gras('is.i0','Touche *•••* en bas à droite'),'<b>•••</b>']);
+  L.push([points?gras('is.i1','Touche *Partager*'):haut?gras('is.i1h','Touche *Partager* en haut'):gras('is.i1b','Touche *Partager* en bas'),PARTAGER],[gras('is.i2','Descends et choisis *Sur l’écran d’accueil*'),PLUS],[gras('is.i3','Touche *Ajouter*'),`<span>${Tx('is.aj','Ajouter')}</span>`]);
+  return `${logo}<h2>${Tx('is.ti','Mets l’appli sur ton iPhone')}</h2><p>${haut?Tx('is.ts2','C’est rapide.'):Tx('is.ts','Suis la flèche, c’est rapide.')}</p><ol>${L.map((x,i)=>etape(i+1,x[0],x[1])).join('')}</ol>${continuer()}<div class="ri-vide"></div>${haut?'':`<div class="ri-bas ${points?'droite':'milieu'}">${appel(Tx('is.ici','Commence ici'))}</div>`}`}
+ function android(etat){const tete=`${logo}<h2>${Tx('is.t','Télécharge Révision INFAS')}</h2><p>${Tx('is.s','Gratuit et léger.')}</p>`;
+  if(etat==='deja')return `${logo}<h2>${Tx('is.d','L’appli est déjà sur ton téléphone')}</h2><p>${Tx('is.d2','Cherche l’icône Révision INFAS sur ton écran d’accueil.')}</p><div class="ri-vide"></div><button type="button" class="ri-suite" data-i="fermer">${Tx('is.ouvrir','Continuer ici')}</button>`;
+  if(etat==='lancee')return `${logo}<h2>${Tx('is.l','Installation en cours…')}</h2><p>${Tx('is.l2','L’icône Révision INFAS arrive sur ton écran d’accueil.')}</p><div class="ri-vide"></div><button type="button" class="ri-suite" data-i="fermer">${Tx('is.ouvrir','Continuer ici')}</button>`;
+  if(etat==='finie')return `${logo}<h2>${Tx('is.f','C’est installé ✅')}</h2><p>${Tx('is.f2','Ouvre Révision INFAS avec son icône, sur ton écran d’accueil.')}</p><div class="ri-vide"></div><button type="button" class="ri-suite" data-i="fermer">${Tx('is.ouvrir','Continuer ici')}</button>`;
+  if(etat==='chrome')return `${tete}${ATOUTS()}<p class="ri-note">${Tx('is.ch','Pour l’installer sans blocage, ouvre-la dans Chrome.')}</p><div class="ri-vide"></div>${appel(Tx('is.ici2','Appuie ici'))}<a class="ri-grand" href="${esc(lienChrome())}">${FLECHE_BAS}<span>${Tx('is.chb','Ouvrir dans Chrome')}</span></a>${continuer()}`;
+  if(etat==='main')return `${tete}<ol>${etape(1,gras('is.m1','Touche les *3 points* en haut à droite'),'<b>⋮</b>')}${etape(2,gras('is.m2','Choisis *Installer l’application* ou *Ajouter à l’écran d’accueil*'))}${etape(3,gras('is.m3','Touche *Installer*'))}</ol><div class="ri-vide"></div>${continuer()}`;
+  return `${tete}${ATOUTS()}<div class="ri-vide"></div>${etat==='pret'?appel(Tx('is.der','Dernier appui')):''}${etat==='pret'?grand(Tx('is.go','Installer maintenant'),'installer'):grand(Tx('is.att','Un instant…'),'installer',1)}${continuer()}`}
+ let boite=null,etat='';
+ function montrer(e){etat=e;if(!boite)return;boite.innerHTML=isIOS()?iphone():android(e)}
+ function fermer(){if(boite){boite.remove();boite=null}S.instAsk=Date.now();save()}   /* pas de deuxième proposition tout de suite */
+ async function installer(){const p=BIP;if(!p)return montrer('main');BIP=null;
+  try{await p.prompt();const c=await p.userChoice;if(c&&c.outcome==='accepted')montrer(etat==='finie'?'finie':'lancee');else fermer()}catch(e){RIERR.noter('installation',e);montrer('main')}}
+ function ouvrir(){if(boite||isStandalone()||(typeof EDITMODE!=='undefined'&&EDITMODE))return;
+  const d=$('#instAsk');if(d)d.remove();boite=document.createElement('div');boite.id='riInst';boite.setAttribute('role','dialog');boite.setAttribute('aria-modal','true');boite.setAttribute('aria-label',Tx('is.t','Télécharge Révision INFAS'));
+  boite.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const a=b.dataset.i;if(a==='fermer')fermer();else if(a==='copier'){iosCopier();b.lastElementChild.textContent=Tx('is.cpo','Lien copié ✅ Ouvre Safari')}else if(a==='installer')installer()};
+  document.body.appendChild(boite);
+  if(isIOS())return montrer('');if(autreAndroid())return montrer('chrome');if(BIP)return montrer('pret');montrer('attente');
+  setTimeout(()=>{if(boite&&etat==='attente')montrer(window.riInstallee&&riInstallee().related===true?'deja':'main')},ATTENTE_CHROME)}
+ window.addEventListener('beforeinstallprompt',()=>{if(boite&&(etat==='attente'||etat==='main'))montrer('pret')});
+ window.addEventListener('appinstalled',()=>{if(boite&&!isIOS())montrer('finie')});
+ if(demande)(function attendre(n){if(window.PORTAIL_READY&&typeof S!=='undefined')ouvrir();else if(n<240)setTimeout(()=>attendre(n+1),250)})(0);
 })();
 /* ---------- TÉLÉCHARGER ET PARTAGER L'APPLICATION (bas de l'accueil, juste avant « Rejoins la communauté ») ----------
    « Télécharger » : Android/ordinateur avec Chrome → fenêtre d'installation du navigateur ; iPhone → mode d'emploi Safari

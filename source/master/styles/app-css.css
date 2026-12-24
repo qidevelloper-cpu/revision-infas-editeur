@@ -952,3 +952,25 @@ body.dark #app .rbt{background:var(--rbf);background:color-mix(in srgb,var(--rbf
 .rc-fete .e{font-size:28px;flex:none}.rc-fete .t{flex:1;min-width:0}.rc-fete b{display:block;font-size:calc(17px*var(--gts,1))}.rc-fete small{display:block;font-size:calc(14px*var(--gts,1));line-height:1.3}
 .rc-fete i{flex:none;width:56px;height:32px;border-radius:99px;background:#7C8CA3;position:relative}.rc-fete i:after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff}
 .rc-fete.on i{background:#C8932B}.rc-fete.on i:after{left:28px}
+
+/* ===== ÉCRAN D'INSTALLATION (venu du site vitrine, 24/12/2026) ===== */
+#riInst{position:fixed;inset:0;z-index:2147483000;overflow:auto;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:calc(36px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(160deg,#072A20,#0B3D2E 50%,#11573F);color:#fff;text-align:center;font-size:17px}
+#riInst>*{flex:none;width:100%;max-width:460px;box-sizing:border-box}
+#riInst>img{width:92px;height:92px;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+#riInst h2{margin:18px 0 6px;font-size:27px;line-height:1.15;font-weight:900;color:#fff}
+#riInst p{margin:0;line-height:1.45;color:#D7E8E0}#riInst p.ri-note{margin-top:20px;color:#FFD27A;font-weight:700}
+#riInst ul,#riInst ol{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:11px;text-align:left}
+#riInst .ri-atouts li{display:flex;gap:10px;font-weight:600;line-height:1.4}
+#riInst b{font-weight:900;color:inherit}
+#riInst ol li{display:flex;align-items:center;gap:14px;padding:13px 15px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);line-height:1.3}
+#riInst ol i{flex:none;width:36px;height:36px;border-radius:12px;background:#F4B63F;color:#2B1B00;font:900 18px/36px Inter,sans-serif;text-align:center}
+#riInst ol em{margin-left:auto;flex:none;display:flex;align-items:center;min-height:36px;padding:0 11px;border-radius:12px;background:#fff;color:#111;font:700 15px Inter,sans-serif}#riInst ol em span{color:#0A66E8}
+#riInst .ri-vide{flex:1 1 18px;min-height:18px}
+#riInst .ri-grand{all:unset;box-sizing:border-box;width:100%;max-width:460px;min-height:62px;padding:8px 18px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:99px;background:linear-gradient(180deg,#FFCB5C,#F4B63F);color:#2B1B00;font-weight:900;font-size:18px;cursor:pointer;box-shadow:0 0 0 6px rgba(244,182,63,.28),0 14px 30px -8px rgba(0,0,0,.6)}
+#riInst .ri-grand:disabled{opacity:.65;box-shadow:none;cursor:default}
+#riInst .ri-suite{all:unset;box-sizing:border-box;width:auto;min-height:48px;margin-top:14px;padding:0 14px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#riInst .ri-grand:focus-visible,#riInst .ri-suite:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#riInst .ri-appel{display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:10px;color:#FFD27A;font-weight:800}
+#riInst .ri-bas.droite .ri-appel{justify-content:flex-end}#riInst .ri-bas.milieu .ri-appel{padding-right:92px}#riInst .ri-bas .ri-appel{margin:0}
+#riInst .ri-fle{animation:riFle 1.1s ease-in-out infinite}@keyframes riFle{50%{transform:translateY(7px)}}
+@media(prefers-reduced-motion:reduce){#riInst .ri-fle{animation:none}}
