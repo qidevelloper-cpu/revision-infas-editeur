@@ -1,8 +1,8 @@
 {
  "format": 1,
  "source": "version de travail (dérivée de la référence 62caed85)",
- "taille": 132183723,
- "sha256": "c956fd2a44234f0b96ae3645ecee1e399a20a27c757f89fefff8a77b14deee13",
+ "taille": 132327932,
+ "sha256": "1bdaf0d94deb9598e341be4c14e0c92dbac93a964bfcb5beb6207f5b955f9898",
  "statistiques": {
   "blocs": 1160,
   "images_binaires": 1118,
@@ -18,8 +18,8 @@
   {
    "type": "bloc",
    "id": "app-css",
-   "octets": 97671,
-   "sha256": "82d3fceda021ae9d9e0a0ba85e2ce3dad6b4d8a720722a5cf2144a10d6450964",
+   "octets": 101515,
+   "sha256": "4aa977b8567e6fc3af0efd3dc040c87240e3fd9ead20dd9541e917a53cae5e6a",
    "fichier": "styles/app-css.css",
    "codage": "brut"
   },
@@ -70,8 +70,8 @@
   {
    "type": "bloc",
    "id": "app-js",
-   "octets": 1067573,
-   "sha256": "0310632f1ea836c02065b2c736e08ba59036a6b768f87c660db7d3f337d405b6",
+   "octets": 1207739,
+   "sha256": "ec3f7cfb63422fc73012f85d544ccae6069fffd489c308db6985d6e92d79aedf",
    "fichier": "engine/app-js.js",
    "codage": "brut"
   },
@@ -83,8 +83,8 @@
   {
    "type": "bloc",
    "id": "ed-js",
-   "octets": 299951,
-   "sha256": "0237363a749c4adea8d336ab4c9e4a01cbea88fab05221b48f98f9e747ca70e2",
+   "octets": 300126,
+   "sha256": "433a16e200824d8dad96535fadfc455a7d51df43f1e7856defd875518d62df95",
    "fichier": "editor/ed-js.js",
    "codage": "brut"
   },
@@ -16749,8 +16749,8 @@
   {
    "type": "bloc",
    "id": "app-xdata-ajout-xauxsrpf",
-   "octets": 1025,
-   "sha256": "14ca4bd7ab25410100729c06fa76b7619036e0d3e8e142a903e20145db38aa09",
+   "octets": 1049,
+   "sha256": "e0f509ce929ba05edea5129fecc17fab2f1310c8d941d02b6d8b357fc38401b6",
    "fichier": "ajouts/xauxsrpf.json",
    "codage": "brut"
   },
