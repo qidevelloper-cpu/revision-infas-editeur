@@ -1004,3 +1004,9 @@ button.ri-notes{min-height:44px;padding-top:10px;padding-bottom:10px}
 .sess .sck{width:44px;height:44px;border-radius:12px}
 .sbar[onclick]{min-height:44px}
 .avlock small{font-size:13px}
+/* paiement Wave dans l'écran « Continuer avec Premium » (01/01/2027) */
+.ri-wcarte{border:2px solid var(--primary,#0a7a48);border-radius:16px;padding:12px 14px;margin-top:10px}
+.ri-wtete{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ri-wpx{font-size:20px;white-space:nowrap}
+a.btn.ri-wave{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:10px;background:#1DC8FF;color:#06243a;border:0;font-weight:800;text-decoration:none}
+a.btn.ri-wab[data-cap]{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;margin-top:6px;text-decoration:none}
