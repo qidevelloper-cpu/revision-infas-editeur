@@ -5879,8 +5879,23 @@ const RIATLAS=(function(){
  const reprendre=()=>{if(reveil)reveil()};
  const patienter=n=>new Promise(suite=>{const t=n<REPRISES?setTimeout(()=>reveil(),DELAI):0;reveil=()=>{clearTimeout(t);reveil=null;suite()}});
  /* la première page est dans l'appli : elle s'affiche tout de suite, et la barre avance en bas pendant que l'accueil (1,4 Mo) arrive */
+ /* message d'attente sous la barre de téléchargement (photo approuvée par Daniel, 30/12/2026) : l'élève va réviser ailleurs, le téléchargement continue */
+ const ATTENTE_CSS='.dla{margin-top:6px}.dla[hidden]{display:none}.dla p{margin:0;font-size:14px;line-height:1.35}.dla div{display:flex;gap:8px;margin-top:10px}'
+  +'#dl .dla button{flex:1;margin:0;min-height:44px;border-radius:12px;font-weight:700;font-size:14px;font-family:inherit;white-space:nowrap;border:2px solid #007A48;cursor:pointer}#dl .dla .p{background:#007A48;color:#fff}#dl .dla .s{background:#fff;color:#007A48}';
+ const HAUT_LIBRE=96;   /* place des boutons ronds du haut, pour que le titre des examens reste visible */
+ function allerReviser(ou){fermer();setTimeout(()=>{go('home');if(ou!=='de')return;
+  setTimeout(()=>{const t=document.querySelector('[data-t="rbt.de"]'),c=t&&t.closest('.card');if(c)scrollTo({top:c.getBoundingClientRect().top+scrollY-HAUT_LIBRE,behavior:'smooth'})},300)},250)}
+ function conseilAttente(f){try{const D=f.contentDocument,E=D&&D.querySelector('#dl');if(!E||E.querySelector('.dla'))return;
+   const st=D.createElement('style');st.textContent=ATTENTE_CSS;D.head.appendChild(st);
+   const a=D.createElement('div');a.className='dla';a.hidden=true;
+   a.innerHTML=`<p>${esc(Tx('atl.att','Ça peut prendre quelques minutes. En attendant, va réviser ailleurs : le téléchargement continue tout seul.'))}</p>`
+    +`<div><button type="button" class="p">📝 ${esc(Tx('atl.att.de','Examens blancs'))}</button><button type="button" class="s">🏠 ${esc(Tx('atl.att.acc','Accueil'))}</button></div>`;
+   E.appendChild(a);const[bD,bA]=a.querySelectorAll('button');bD.onclick=()=>allerReviser('de');bA.onclick=()=>allerReviser('home');
+   const voir=()=>{const j=E.querySelector('.dlj'),v=!E.hidden&&E.classList.contains('plein')&&!!j&&!j.hidden;if(a.hidden===v)a.hidden=!v};
+   new f.contentWindow.MutationObserver(voir).observe(E,{attributes:true,subtree:true,attributeFilter:['class','hidden']});voir()}
+  catch(e){RIERR.noter('atlas:attente',e)}}   /* sans ce message, la barre reste comme avant */
  function montrerPremiere(){const e=boite.querySelector('.atl-e');entree=document.createElement('iframe');entree.className='atl-c';entree.title='Atlas anatomie 3D';
-  entree.onload=()=>{e.hidden=true;e.innerHTML='';annoncer(etat)};entree.srcdoc=PREMIERE;boite.appendChild(entree)}
+  entree.onload=()=>{e.hidden=true;e.innerHTML='';conseilAttente(entree);annoncer(etat)};entree.srcdoc=PREMIERE;boite.appendChild(entree)}
  async function montrer(){const ici=boite;oublier();const n=tour;
   ecran('<div class="atl-i" aria-hidden="true">🦴</div><h2>Ouverture de l’atlas…</h2>');
   let b=await lire(P.base);if(boite!==ici||n!==tour)return;
@@ -5893,7 +5908,7 @@ const RIATLAS=(function(){
  function oublier(){tour++;envoyees=new Set();ouvert='';dernier=null;if(cadre)cadre.remove();cadre=null;if(entree)entree.remove();entree=null;voulu='';etat='';reprendre();if(adresse)URL.revokeObjectURL(adresse);adresse='';fermeOutils()}
  function afficher(blob){const e=boite.querySelector('.atl-e');ouvert=mode()==='c'?'complet':'gratuit';
   adresse=URL.createObjectURL(blob);cadre=document.createElement('iframe');cadre.className='atl-c';cadre.title='Atlas anatomie 3D';cadre.allow='autoplay; fullscreen';cadre.src=adresse;
-  cadre.onload=()=>{e.hidden=true;e.innerHTML='';relayer();try{cadre.contentWindow.focus()}catch(x){/* l'élève touche l'écran */}livrer()};boite.insertBefore(cadre,entree)}
+  cadre.onload=()=>{e.hidden=true;e.innerHTML='';relayer();conseilAttente(cadre);try{cadre.contentWindow.focus()}catch(x){/* l'élève touche l'écran */}livrer()};boite.insertBefore(cadre,entree)}
  /* le vrai atlas prend la place de la première page : même endroit, même mot cherché, et la rubrique touchée s'ouvre */
  function relayer(){if(!entree)return;const p=entree;entree=null;
   try{const V=p.contentWindow,N=cadre.contentWindow,mot=V.document.querySelector('#q').value;N.scrollTo(0,V.scrollY);
